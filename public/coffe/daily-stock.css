@@ -27,3 +27,30 @@
 .voice-tip b{font-weight:700}
 
 .modal-form-grid input[readonly],.modal-form-grid select:disabled{background:#f5f7fa;color:#526174;cursor:not-allowed}
+
+/* 一句话/语音识别后的二次确认面板 */
+.pending-panel{border:1px solid #d6e6fb;background:linear-gradient(180deg,#f8fbff,#fff);margin-top:16px}
+.pending-panel>header span{color:#6b7c92;font-size:12px}
+.pending-hint{margin:0 0 12px;color:#5b6b7e;font-size:13px;line-height:1.7}
+.pending-hint strong{color:#1769dc}
+.pending-table-wrap{overflow:auto;border:1px solid #e7edf5;border-radius:10px;background:#fff}
+.pending-table{width:100%;min-width:1020px;border-collapse:collapse}
+.pending-table th{background:#f5f8fc;color:#4b5662;font-weight:600;font-size:13px;padding:10px 12px;text-align:left;border-bottom:1px solid #e7edf5;white-space:nowrap}
+.pending-table td{padding:10px 12px;border-bottom:1px solid #eff3f8;vertical-align:top;font-size:13px}
+.pending-table tr:last-child td{border-bottom:0}
+.pending-table input,.pending-table select{height:36px;border:1px solid #dce5ef;border-radius:8px;padding:0 9px;background:#fff;font-size:13px;outline:none;max-width:100%;color:#1d2733}
+.pending-table input[type=number]{width:86px}
+.pending-table input[data-f=date]{width:140px}
+.pending-table select[data-f=direction]{width:86px}
+.pending-table input[data-f=receiver]{width:112px}
+.pending-table input:focus,.pending-table select:focus{border-color:#6fa5cf;box-shadow:0 0 0 3px #e6f2ff}
+.pending-table .inv-cell select{width:100%;min-width:280px}
+.pending-table select.low{border-color:#f0b26b;background:#fffaf3}
+.pending-table tr.need-confirm td{background:#fffdf8}
+.match-line{margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:#8a96a3;font-size:12px}
+.match-badge{padding:1px 8px;border-radius:999px;font-size:11px;white-space:nowrap}
+.match-badge.ok{background:#e9f8f1;color:#17865b}
+.match-badge.warn{background:#fff3e0;color:#b56a00}
+.pending-table td.amount{font-weight:600;color:#18314b;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pending-actions{display:flex;align-items:center;gap:10px;margin-top:14px}
+.pending-actions #pendingSummary{margin-right:auto;color:#7b8794;font-size:12px}

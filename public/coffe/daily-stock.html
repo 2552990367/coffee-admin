@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="styles.css?v=20261231e">
 <link rel="stylesheet" href="coffee-card-analysis.css?v=20260924a">
 <link rel="stylesheet" href="cost-management.css?v=20260907a">
-<link rel="stylesheet" href="daily-stock.css?v=20261231d">
+<link rel="stylesheet" href="daily-stock.css?v=20261231e">
 </head>
 <body>
 <header class="topbar"><div class="brand"><span class="brand-mark">☕</span>日出咖啡馆管理平台</div><div class="top-actions"><span class="user-chip" id="topUserChip" title="当前登录账号">已登录</span></div></header>
@@ -42,6 +42,24 @@
         <button class="chip" type="button" data-example="12-30 入库 牛奶 2瓶 单价4.9 金额9.8 收货人吕庆庆">带金额</button>
       </div>
       <div class="quick-feedback" id="voiceFeedback" hidden></div>
+    </section>
+
+    <section class="panel pending-panel" id="pendingPanel" hidden>
+      <header><h2>待确认的识别结果</h2><span id="pendingCount"></span></header>
+      <p class="pending-hint">核对下方识别结果，<strong>点「确认保存」后才会写入出入库记录</strong>；相似度较低或未匹配的条目需要手动选择对应的库存商品，不需要的条目可点「忽略」。</p>
+      <div class="pending-table-wrap">
+        <table class="pending-table">
+          <thead>
+            <tr><th>日期</th><th>入库/出库</th><th>库存商品（匹配结果）</th><th>数量</th><th>单价</th><th>金额</th><th>收货人</th><th>操作</th></tr>
+          </thead>
+          <tbody id="pendingRows"></tbody>
+        </table>
+      </div>
+      <footer class="pending-actions">
+        <span id="pendingSummary"></span>
+        <button class="btn" id="pendingCancelBtn" type="button">取消</button>
+        <button class="btn primary" id="pendingSaveBtn" type="button">确认保存</button>
+      </footer>
     </section>
 
     <div class="toolbar stock-toolbar">
@@ -98,7 +116,7 @@
 
 <script src="../vendor/supabase-2.112.3.js"></script>
 <script src="coffee-database.js?v=20260908c"></script>
-<script src="daily-stock-parser.js?v=20261231b"></script>
-<script src="daily-stock.js?v=20261231e"></script>
+<script src="daily-stock-parser.js?v=20261231c"></script>
+<script src="daily-stock.js?v=20261231f"></script>
 </body>
 </html>

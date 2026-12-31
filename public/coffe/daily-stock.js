@@ -13,6 +13,8 @@
     materials: [],
     products: [],
     inventory: [],
+    pending: [],
+    pendingFailed: [],
     editingId: null,
     lastAddedIds: [],
   };
@@ -95,7 +97,7 @@
       <td>${esc(x.spec)}</td>
       <td>${esc(x.unit)}</td>
       <td class="num">${esc(x.quantity)}</td>
-      <td class="num">${Number(x.unitPrice) ? money(x.unitPrice) : ''}</td>
+      <td class="num">${Number(x.unitPrice) ? money(x.unitPrice) : '<span style="color:#b8c2cf">—</span>'}</td>
       <td class="num amount">${money(x.amount)}</td>
       <td>${esc(x.receiver)}</td>
       <td class="actions"><button class="text-btn" data-edit="${esc(x.id)}">编辑</button><button class="text-btn danger" data-del="${esc(x.id)}">删除</button></td>
@@ -184,40 +186,273 @@
     }
   }
 
+  /* ---------- 相似度匹配（库存与成本）与二次确认 ---------- */
+  function normName(v) {
+    return String(v || '').replace(/[\s·・,，。;；:：()（）\[\]【】'"“”‘’\/]/g, '').toLowerCase();
+  }
+  function charBigrams(v) {
+    const out = [];
+    for (let i = 0; i < v.length - 1; i++) out.push(v.slice(i, i + 2));
+    return out;
+  }
+  function nameSimilarity(a, b) {
+    const x = normName(a), y = normName(b);
+    if (!x || !y) return 0;
+    if (x === y) return 1;
+    if (x.includes(y) || y.includes(x)) {
+      const shorter = Math.min(x.length, y.length), longer = Math.max(x.length, y.length);
+      return Math.min(0.95, 0.55 + 0.42 * (shorter / longer));
+    }
+    const A = charBigrams(x), B = charBigrams(y);
+    let dice = 0;
+    if (A.length && B.length) {
+      const map = new Map();
+      A.forEach(g => map.set(g, (map.get(g) || 0) + 1));
+      let inter = 0;
+      B.forEach(g => { const c = map.get(g) || 0; if (c > 0) { inter++; map.set(g, c - 1); } });
+      dice = (2 * inter) / (A.length + B.length);
+    }
+    const sa = new Set(x.split('')), sb = new Set(y.split(''));
+    let common = 0;
+    sb.forEach(ch => { if (sa.has(ch)) common++; });
+    const jac = common / Math.max(sa.size, sb.size);
+    return Math.max(dice, jac * 0.75);
+  }
+  // 相似度 >= 0.8 自动匹配；低于阈值不预选，必须由人工确认（二次确认）
+  const MATCH_AUTO_THRESHOLD = 0.8;
+  function matchInventory(rawName, rawSpec) {
+    const scored = [];
+    for (const item of state.inventory) {
+      const base = nameSimilarity(rawName, item.name);
+      if (base <= 0) continue;
+      let score = base;
+      if (rawSpec && item.spec && normName(rawSpec) === normName(item.spec)) score = Math.min(1, score + 0.03);
+      scored.push({ item, score });
+    }
+    scored.sort((a, b) => b.score - a.score || (Number(a.item.sortOrder) || 0) - (Number(b.item.sortOrder) || 0));
+    return scored;
+  }
+  function inventoryDefaultPrice(item) {
+    if (!item) return 0;
+    const v = item.purchasePrice ?? item.salePrice ?? 0;
+    return Number(v) > 0 ? Number(v) : 0;
+  }
+  function pendingOptionsHtml(matches, selectedId) {
+    const top = matches.slice(0, 8);
+    const topIds = new Set(top.map(m => m.item.id));
+    let html = `<option value="">${top.length ? '请选择匹配的库存商品（不选则不保存）' : '库存中无相近商品，请手动选择'}</option>`;
+    if (top.length) {
+      html += '<optgroup label="相似候选（按相似度排序）">' + top.map(m =>
+        `<option value="${esc(m.item.id)}"${m.item.id === selectedId ? ' selected' : ''}>${esc(invOptionLabel(m.item))}（相似度 ${Math.round(m.score * 100)}%）</option>`).join('') + '</optgroup>';
+    }
+    const sorted = state.inventory.slice().sort((a, b) => {
+      const za = INV_ZONES.indexOf(a.zone), zb = INV_ZONES.indexOf(b.zone);
+      return (za < 0 ? 99 : za) - (zb < 0 ? 99 : zb) || (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0);
+    });
+    for (const zone of INV_ZONES) {
+      const items = sorted.filter(x => x.zone === zone && !topIds.has(x.id));
+      if (!items.length) continue;
+      html += `<optgroup label="全部 · ${esc(zone)}">` + items.map(x =>
+        `<option value="${esc(x.id)}"${x.id === selectedId ? ' selected' : ''}>${esc(invOptionLabel(x))}</option>`).join('') + '</optgroup>';
+    }
+    const rest = sorted.filter(x => !INV_ZONES.includes(x.zone) && !topIds.has(x.id));
+    if (rest.length) {
+      html += '<optgroup label="全部 · 其他">' + rest.map(x =>
+        `<option value="${esc(x.id)}"${x.id === selectedId ? ' selected' : ''}>${esc(invOptionLabel(x))}</option>`).join('') + '</optgroup>';
+    }
+    return html;
+  }
+  function updatePendingSummary() {
+    const need = state.pending.filter(p => !p.inventoryId).length;
+    const summary = $('pendingSummary');
+    if (summary) summary.textContent = need ? `${need} 条商品匹配待确认，确认后才会保存` : '全部已匹配库存商品，确认后保存';
+    const btn = $('pendingSaveBtn');
+    if (btn) btn.textContent = `确认保存（${state.pending.length} 条）`;
+    const cnt = $('pendingCount');
+    if (cnt) cnt.textContent = `共 ${state.pending.length} 条`;
+  }
+  function clearPending() {
+    state.pending = [];
+    state.pendingFailed = [];
+    const panel = $('pendingPanel');
+    if (panel) panel.hidden = true;
+    const rows = $('pendingRows');
+    if (rows) rows.innerHTML = '';
+  }
+  function renderPending() {
+    const panel = $('pendingPanel');
+    if (!panel) return;
+    if (!state.pending.length) { clearPending(); return; }
+    panel.hidden = false;
+    $('pendingRows').innerHTML = state.pending.map((p, idx) => {
+      const matches = matchInventory(p.rawName, p.spec || '');
+      const top = matches[0] || null;
+      const needConfirm = !p.inventoryId;
+      const scoreShown = p.inventoryId
+        ? (matches.find(m => m.item.id === p.inventoryId)?.score ?? p.bestScore ?? 0)
+        : (top ? top.score : 0);
+      const badge = p.inventoryId
+        ? (scoreShown >= 0.999
+          ? '<span class="match-badge ok">✓ 已匹配（完全一致）</span>'
+          : scoreShown >= MATCH_AUTO_THRESHOLD
+            ? `<span class="match-badge ok">✓ 已自动匹配（相似度 ${Math.round(scoreShown * 100)}%）</span>`
+            : '<span class="match-badge ok">✓ 已手动确认</span>')
+        : `<span class="match-badge warn">${top ? `相似度 ${Math.round(top.score * 100)}%，请确认` : '未匹配，请手动选择'}</span>`;
+      return `<tr data-idx="${idx}" class="${needConfirm ? 'need-confirm' : ''}">
+        <td><input type="date" data-f="date" value="${esc(p.date)}"></td>
+        <td><select data-f="direction"><option value="入库"${p.direction === '入库' ? ' selected' : ''}>入库</option><option value="出库"${p.direction === '出库' ? ' selected' : ''}>出库</option></select></td>
+        <td class="inv-cell">
+          <select data-f="inventoryId" class="pending-inv${needConfirm ? ' low' : ''}">${pendingOptionsHtml(matches, p.inventoryId)}</select>
+          <div class="match-line"><span class="raw-name">识别文本：${esc(p.rawName || '—')}</span>${badge}</div>
+        </td>
+        <td><input type="number" data-f="quantity" min="0" step="0.001" value="${p.quantity}"></td>
+        <td><input type="number" data-f="unitPrice" min="0" step="0.01" value="${p.unitPrice || ''}"></td>
+        <td class="num amount">${money(p.amount)}</td>
+        <td><input data-f="receiver" value="${esc(p.receiver || '')}" placeholder="选填"></td>
+        <td><button type="button" class="text-btn danger" data-drop="${idx}">忽略</button></td>
+      </tr>`;
+    }).join('');
+    updatePendingSummary();
+  }
+
   async function handleParse() {
     const text = $('sentenceInput').value.trim();
     if (!text) { toast('请先用语音或文字输入一句话'); return; }
     // 解析词表以「库存与成本」商品优先，其次兼容历史记录
     const invCatalog = state.inventory.map(x => ({ name: x.name, spec: x.spec || '', unit: x.unit || '', code: '', unitPrice: 0 }));
     const parsed = window.parseStockSentence(text, [invCatalog, state.records, state.materials, state.products]);
-    const resolved = [];
-    const missing = [];
-    for (const r of parsed.records) {
-      const name = String(r.name || '').trim();
-      const candidates = state.inventory.filter(x => x.name === name);
-      const hit = (r.spec && candidates.find(x => (x.spec || '') === r.spec)) || candidates[0] || null;
-      if (!hit) { if (name) missing.push(name); continue; }
-      resolved.push({ ...r, inventoryId: hit.id, code: hit.barcode || '', name: hit.name, spec: hit.spec || '', unit: hit.unit || '' });
-    }
-    if (!resolved.length) {
-      if (missing.length) {
-        showFeedback('warn', `未在「库存与成本」中找到：${esc([...new Set(missing)].join('、'))}。请先到「库存与成本」新增该商品，或点「新增记录」从列表中选择。`);
-        return;
-      }
+    if (!parsed.records.length) {
       showFeedback('warn', '未能自动识别完整记录，已为你打开填写表单，请从库存列表中选择产品并补充数量后保存。');
       openModal({ date: dateLocal(), direction: /出库|领用|发出/.test(text) ? '出库' : '入库', note: '待补充' });
       return;
     }
+    state.pendingFailed = parsed.failed || [];
+    state.pending = parsed.records.map((r, i) => {
+      const matches = matchInventory(r.name, r.spec);
+      const top = matches[0] || null;
+      const autoItem = top && top.score >= MATCH_AUTO_THRESHOLD ? top.item : null;
+      let unitPrice = Number(r.unitPrice) || 0;
+      const priceAuto = !(unitPrice > 0);
+      if (priceAuto && autoItem) unitPrice = inventoryDefaultPrice(autoItem);
+      const quantity = Number(r.quantity) || 0;
+      return {
+        key: 'p' + i + '_' + Date.now(),
+        date: r.date, direction: r.direction,
+        rawName: r.name || '', spec: r.spec || '', note: r.note || '一句话录入',
+        inventoryId: autoItem ? autoItem.id : '',
+        bestScore: top ? top.score : 0,
+        bestItem: top ? top.item : null,
+        quantity, unitPrice, priceAuto,
+        amount: Math.round(quantity * unitPrice * 100) / 100,
+        receiver: r.receiver || '',
+      };
+    });
+    state.lastAddedIds = [];
+    renderPending();
+    $('voiceFeedback').hidden = true;
+    toast(`已识别 ${state.pending.length} 条，请核对后点「确认保存」`);
+    $('pendingPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function bindPendingEvents() {
+    const rows = $('pendingRows');
+    if (!rows) return;
+    rows.addEventListener('input', e => {
+      const tr = e.target.closest('tr[data-idx]');
+      if (!tr) return;
+      const p = state.pending[Number(tr.dataset.idx)];
+      if (!p) return;
+      const f = e.target.dataset.f;
+      if (f === 'date') p.date = e.target.value;
+      else if (f === 'receiver') p.receiver = e.target.value;
+      else if (f === 'quantity' || f === 'unitPrice') {
+        p[f] = Number(e.target.value) || 0;
+        if (f === 'unitPrice') p.priceAuto = false;
+        p.amount = Math.round(p.quantity * p.unitPrice * 100) / 100;
+        const cell = tr.querySelector('td.amount');
+        if (cell) cell.textContent = money(p.amount);
+      }
+    });
+    rows.addEventListener('change', e => {
+      const tr = e.target.closest('tr[data-idx]');
+      if (!tr) return;
+      const p = state.pending[Number(tr.dataset.idx)];
+      if (!p) return;
+      const f = e.target.dataset.f;
+      if (f === 'direction') { p.direction = e.target.value; return; }
+      if (f !== 'inventoryId') return;
+      p.inventoryId = e.target.value;
+      const item = state.inventory.find(x => x.id === p.inventoryId) || null;
+      if (item && p.priceAuto) {
+        p.unitPrice = inventoryDefaultPrice(item);
+        p.amount = Math.round(p.quantity * p.unitPrice * 100) / 100;
+      }
+      const matches = matchInventory(p.rawName, p.spec);
+      const score = item ? (matches.find(m => m.item.id === item.id)?.score ?? p.bestScore) : 0;
+      e.target.classList.toggle('low', !item);
+      tr.classList.toggle('need-confirm', !item);
+      const badge = tr.querySelector('.match-badge');
+      if (badge) {
+        badge.className = 'match-badge ' + (item ? 'ok' : 'warn');
+        badge.textContent = item
+          ? (score >= 0.999 ? '✓ 已匹配（完全一致）'
+            : score >= MATCH_AUTO_THRESHOLD ? `✓ 已自动匹配（相似度 ${Math.round(score * 100)}%）`
+            : '✓ 已手动确认')
+          : `请确认最接近的商品${p.bestItem ? '：' + p.bestItem.name : ''}`;
+      }
+      const priceInput = tr.querySelector('input[data-f="unitPrice"]');
+      if (priceInput) priceInput.value = p.unitPrice || '';
+      const cell = tr.querySelector('td.amount');
+      if (cell) cell.textContent = money(p.amount);
+      if (item) p.bestScore = Math.max(p.bestScore || 0, score);
+      updatePendingSummary();
+    });
+    rows.addEventListener('click', e => {
+      const drop = e.target.closest('[data-drop]');
+      if (!drop) return;
+      state.pending.splice(Number(drop.dataset.drop), 1);
+      if (state.pending.length) renderPending(); else clearPending();
+    });
+    $('pendingCancelBtn').addEventListener('click', () => { clearPending(); toast('已取消本次录入'); });
+    $('pendingSaveBtn').addEventListener('click', confirmPendingSave);
+  }
+
+  async function confirmPendingSave() {
+    if (!state.pending.length) return;
+    const out = [];
+    for (let i = 0; i < state.pending.length; i++) {
+      const p = state.pending[i];
+      const item = state.inventory.find(x => x.id === p.inventoryId);
+      if (!item) {
+        toast(`第 ${i + 1} 条还没有选择匹配的库存商品，请先确认`);
+        const sel = document.querySelector(`#pendingRows tr[data-idx="${i}"] select[data-f="inventoryId"]`);
+        if (sel) sel.focus();
+        return;
+      }
+      if (!p.date) { toast(`第 ${i + 1} 条日期无效`); return; }
+      if (!Number.isFinite(p.quantity) || p.quantity <= 0) { toast(`第 ${i + 1} 条数量无效`); return; }
+      out.push({
+        id: 'stock_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+        inventoryId: item.id,
+        date: p.date, direction: p.direction === '出库' ? '出库' : '入库',
+        code: item.barcode || '', name: item.name, spec: item.spec || '', unit: item.unit || '',
+        quantity: p.quantity,
+        unitPrice: Number(p.unitPrice) || 0,
+        amount: Math.round(p.quantity * (Number(p.unitPrice) || 0) * 100) / 100,
+        receiver: p.receiver || '',
+        note: p.note || '一句话录入',
+      });
+    }
+    const failedCount = (state.pendingFailed || []).length;
+    const btn = $('pendingSaveBtn');
+    btn.disabled = true;
     try {
-      await CoffeeDB.upsertStockMovements(resolved);
+      await CoffeeDB.upsertStockMovements(out);
       await load();
-      state.lastAddedIds = resolved.map(x => x.id);
-      const desc = resolved.map(r => `${r.date} ${r.direction} ${r.name}${r.quantity}${r.unit}${money(r.amount)}`).join('；');
-      const extra = [
-        parsed.failed.length ? `${parsed.failed.length} 句未识别` : '',
-        missing.length ? `库存中未找到：${[...new Set(missing)].join('、')}` : '',
-      ].filter(Boolean).join('，');
-      showFeedback('ok', `已自动录入 ${resolved.length} 笔：${esc(desc)}${extra ? `（${esc(extra)}）` : ''}<button class="undo" id="undoBtn" type="button">撤销本次录入</button>`);
+      state.lastAddedIds = out.map(x => x.id);
+      clearPending();
+      const desc = out.map(r => `${r.date} ${r.direction} ${r.name}${r.quantity}${r.unit}${money(r.amount)}`).join('；');
+      showFeedback('ok', `已保存 ${out.length} 笔：${esc(desc)}${failedCount ? `（${failedCount} 句未识别）` : ''}<button class="undo" id="undoBtn" type="button">撤销本次录入</button>`);
       $('undoBtn').onclick = async () => {
         for (const id of state.lastAddedIds) await CoffeeDB.removeStockMovement(id);
         state.lastAddedIds = [];
@@ -226,9 +461,11 @@
         toast('已撤销本次录入');
       };
       $('sentenceInput').value = '';
-      toast(`已自动录入 ${resolved.length} 笔出入库记录`);
-    } catch (e) {
-      showFeedback('warn', '自动保存失败：' + esc(e.message || '请重试'));
+      toast(`已保存 ${out.length} 笔出入库记录`);
+    } catch (err) {
+      showFeedback('warn', '保存失败：' + esc(err.message || '请重试'));
+    } finally {
+      btn.disabled = false;
     }
   }
 
@@ -494,7 +731,15 @@
     $('closeModalBtn').addEventListener('click', closeModal);
     $('cancelModalBtn').addEventListener('click', closeModal);
     $('stockModal').addEventListener('click', e => { if (e.target === $('stockModal')) closeModal(); });
-    $('fName').addEventListener('change', () => { applyInventoryForm(selectedInventory()); });
+    $('fName').addEventListener('change', () => {
+      const item = selectedInventory();
+      applyInventoryForm(item);
+      if (item && !Number($('fUnitPrice').value)) {
+        const autoPrice = inventoryDefaultPrice(item);
+        if (autoPrice) { $('fUnitPrice').value = autoPrice; autoAmount(); }
+      }
+    });
+    bindPendingEvents();
     $('fQuantity').addEventListener('input', autoAmount);
     $('fUnitPrice').addEventListener('input', autoAmount);
     $('stockForm').addEventListener('submit', async e => {
