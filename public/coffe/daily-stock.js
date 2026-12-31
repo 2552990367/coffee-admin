@@ -12,6 +12,7 @@
     records: [],
     materials: [],
     products: [],
+    inventory: [],
     editingId: null,
     lastAddedIds: [],
   };
@@ -34,15 +35,17 @@
   let loadSeq = 0;
   async function load() {
     const seq = ++loadSeq;
-    const [records, materials, products] = await Promise.all([
+    const [records, materials, products, inventory] = await Promise.all([
       CoffeeDB.listStockMovements(),
       CoffeeDB.listMaterials(),
       CoffeeDB.listProducts(),
+      CoffeeDB.listInventory(),
     ]);
     if (seq !== loadSeq) return;
     state.records = records || [];
     state.materials = materials || [];
     state.products = products || [];
+    state.inventory = inventory || [];
     render();
   }
 
@@ -99,12 +102,53 @@
     </tr>`).join('');
     $('stockEmpty').hidden = rows.length > 0;
     $('recordCount').textContent = `共 ${rows.length} 条`;
-    const nameSet = new Set([
-      ...state.records.map(x => x.name),
-      ...state.materials.map(x => x.name),
-      ...state.products.map(x => x.name),
-    ].filter(Boolean));
-    $('stockNameList').innerHTML = [...nameSet].map(n => `<option value="${esc(n)}"></option>`).join('');
+  }
+
+  /* ---------- 产品编码 / 名称 / 规格型号 / 单位：以「库存与成本」为准，自动带出且不可修改 ---------- */
+  const INV_ZONES = ['吧台库存', '厨房库存', '仓库库存'];
+  function invOptionLabel(x) {
+    return [x.name, x.spec || '', x.unit || ''].filter(Boolean).join(' · ');
+  }
+  function fillInventorySelect(selectedId) {
+    const sorted = state.inventory.slice().sort((a, b) => {
+      const za = INV_ZONES.indexOf(a.zone), zb = INV_ZONES.indexOf(b.zone);
+      return (za < 0 ? 99 : za) - (zb < 0 ? 99 : zb) || (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0);
+    });
+    let html = '<option value="">请选择库存中的产品</option>';
+    for (const zone of INV_ZONES) {
+      const items = sorted.filter(x => x.zone === zone);
+      if (!items.length) continue;
+      html += `<optgroup label="${esc(zone)}">` + items.map(x =>
+        `<option value="${esc(x.id)}"${x.id === selectedId ? ' selected' : ''}>${esc(invOptionLabel(x))}</option>`).join('') + '</optgroup>';
+    }
+    const rest = sorted.filter(x => !INV_ZONES.includes(x.zone));
+    if (rest.length) {
+      html += '<optgroup label="其他">' + rest.map(x =>
+        `<option value="${esc(x.id)}"${x.id === selectedId ? ' selected' : ''}>${esc(invOptionLabel(x))}</option>`).join('') + '</optgroup>';
+    }
+    $('fName').innerHTML = html;
+  }
+  function applyInventoryForm(item) {
+    $('fCode').value = item ? (item.barcode || '') : '';
+    $('fSpec').value = item ? (item.spec || '') : '';
+    $('fUnit').value = item ? (item.unit || '') : '';
+  }
+  function findInventoryForRecord(record) {
+    if (!record) return null;
+    const list = state.inventory;
+    if (record.inventoryId) {
+      const hit = list.find(x => x.id === record.inventoryId);
+      if (hit) return hit;
+    }
+    const name = String(record.name || '').trim();
+    if (!name) return null;
+    const sameName = list.filter(x => x.name === name);
+    if (!sameName.length) return null;
+    const spec = String(record.spec || '').trim();
+    return (spec && sameName.find(x => (x.spec || '') === spec)) || sameName[0];
+  }
+  function selectedInventory() {
+    return state.inventory.find(x => x.id === $('fName').value) || null;
   }
 
   function openModal(record) {
@@ -112,10 +156,15 @@
     $('modalTitle').textContent = record ? '编辑出入库记录' : '新增出入库记录';
     $('fDate').value = record ? record.date : dateLocal();
     $('fDirection').value = record ? record.direction : '入库';
-    $('fCode').value = record ? record.code || '' : '';
-    $('fName').value = record ? record.name || '' : '';
-    $('fSpec').value = record ? record.spec || '' : '';
-    $('fUnit').value = record ? record.unit || '' : '';
+    const inv = findInventoryForRecord(record);
+    fillInventorySelect(inv ? inv.id : '');
+    if (inv) applyInventoryForm(inv);
+    else if (record) {
+      // 历史记录未关联库存：先只读展示原值，保存时须重新从库存中选择
+      $('fCode').value = record.code || '';
+      $('fSpec').value = record.spec || '';
+      $('fUnit').value = record.unit || '';
+    } else applyInventoryForm(null);
     $('fQuantity').value = record ? record.quantity ?? '' : '';
     $('fUnitPrice').value = record && record.unitPrice ? record.unitPrice : '';
     $('fAmount').value = record ? record.amount ?? '' : '';
@@ -138,18 +187,37 @@
   async function handleParse() {
     const text = $('sentenceInput').value.trim();
     if (!text) { toast('请先用语音或文字输入一句话'); return; }
-    const parsed = window.parseStockSentence(text, [state.records, state.materials, state.products]);
-    if (!parsed.records.length) {
-      showFeedback('warn', '未能自动识别完整记录，已为你打开填写表单，请补充产品与数量后保存。');
-      openModal({ date: dateLocal(), direction: /出库|领用|发出/.test(text) ? '出库' : '入库', name: text.slice(0, 30), note: '待补充' });
+    // 解析词表以「库存与成本」商品优先，其次兼容历史记录
+    const invCatalog = state.inventory.map(x => ({ name: x.name, spec: x.spec || '', unit: x.unit || '', code: '', unitPrice: 0 }));
+    const parsed = window.parseStockSentence(text, [invCatalog, state.records, state.materials, state.products]);
+    const resolved = [];
+    const missing = [];
+    for (const r of parsed.records) {
+      const name = String(r.name || '').trim();
+      const candidates = state.inventory.filter(x => x.name === name);
+      const hit = (r.spec && candidates.find(x => (x.spec || '') === r.spec)) || candidates[0] || null;
+      if (!hit) { if (name) missing.push(name); continue; }
+      resolved.push({ ...r, inventoryId: hit.id, code: hit.barcode || '', name: hit.name, spec: hit.spec || '', unit: hit.unit || '' });
+    }
+    if (!resolved.length) {
+      if (missing.length) {
+        showFeedback('warn', `未在「库存与成本」中找到：${esc([...new Set(missing)].join('、'))}。请先到「库存与成本」新增该商品，或点「新增记录」从列表中选择。`);
+        return;
+      }
+      showFeedback('warn', '未能自动识别完整记录，已为你打开填写表单，请从库存列表中选择产品并补充数量后保存。');
+      openModal({ date: dateLocal(), direction: /出库|领用|发出/.test(text) ? '出库' : '入库', note: '待补充' });
       return;
     }
     try {
-      await CoffeeDB.upsertStockMovements(parsed.records);
+      await CoffeeDB.upsertStockMovements(resolved);
       await load();
-      state.lastAddedIds = parsed.records.map(x => x.id);
-      const desc = parsed.records.map(r => `${r.date} ${r.direction} ${r.name}${r.quantity}${r.unit}${money(r.amount)}`).join('；');
-      showFeedback('ok', `已自动录入 ${parsed.records.length} 笔：${esc(desc)}${parsed.failed.length ? `（${parsed.failed.length} 句未识别）` : ''}<button class="undo" id="undoBtn" type="button">撤销本次录入</button>`);
+      state.lastAddedIds = resolved.map(x => x.id);
+      const desc = resolved.map(r => `${r.date} ${r.direction} ${r.name}${r.quantity}${r.unit}${money(r.amount)}`).join('；');
+      const extra = [
+        parsed.failed.length ? `${parsed.failed.length} 句未识别` : '',
+        missing.length ? `库存中未找到：${[...new Set(missing)].join('、')}` : '',
+      ].filter(Boolean).join('，');
+      showFeedback('ok', `已自动录入 ${resolved.length} 笔：${esc(desc)}${extra ? `（${esc(extra)}）` : ''}<button class="undo" id="undoBtn" type="button">撤销本次录入</button>`);
       $('undoBtn').onclick = async () => {
         for (const id of state.lastAddedIds) await CoffeeDB.removeStockMovement(id);
         state.lastAddedIds = [];
@@ -158,7 +226,7 @@
         toast('已撤销本次录入');
       };
       $('sentenceInput').value = '';
-      toast(`已自动录入 ${parsed.records.length} 笔出入库记录`);
+      toast(`已自动录入 ${resolved.length} 笔出入库记录`);
     } catch (e) {
       showFeedback('warn', '自动保存失败：' + esc(e.message || '请重试'));
     }
@@ -426,26 +494,30 @@
     $('closeModalBtn').addEventListener('click', closeModal);
     $('cancelModalBtn').addEventListener('click', closeModal);
     $('stockModal').addEventListener('click', e => { if (e.target === $('stockModal')) closeModal(); });
+    $('fName').addEventListener('change', () => { applyInventoryForm(selectedInventory()); });
     $('fQuantity').addEventListener('input', autoAmount);
     $('fUnitPrice').addEventListener('input', autoAmount);
     $('stockForm').addEventListener('submit', async e => {
       e.preventDefault();
+      const item = selectedInventory();
+      if (!item) { toast('请从列表选择「库存与成本」中的产品'); $('fName').focus(); return; }
       const rec = {
         id: state.editingId || 'stock_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+        inventoryId: item.id,
         date: $('fDate').value,
         direction: $('fDirection').value,
-        code: $('fCode').value.trim(),
-        name: $('fName').value.trim(),
-        spec: $('fSpec').value.trim(),
-        unit: $('fUnit').value.trim(),
+        code: item.barcode || '',
+        name: item.name,
+        spec: item.spec || '',
+        unit: item.unit || '',
         quantity: Number($('fQuantity').value),
         unitPrice: Number($('fUnitPrice').value) || 0,
         amount: Number($('fAmount').value) || 0,
         receiver: $('fReceiver').value.trim(),
         note: $('fNote').value.trim(),
       };
-      if (!rec.date || !rec.name || !Number.isFinite(rec.quantity) || rec.quantity <= 0) {
-        toast('请填写日期、产品名称与有效数量');
+      if (!rec.date || !Number.isFinite(rec.quantity) || rec.quantity <= 0) {
+        toast('请填写日期与有效数量');
         return;
       }
       if (!rec.amount && rec.unitPrice) rec.amount = Math.round(rec.quantity * rec.unitPrice * 100) / 100;

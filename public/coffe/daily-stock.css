@@ -25,3 +25,5 @@
 .voice-tip{margin-top:12px;border-radius:9px;padding:10px 14px;font-size:13px;line-height:1.75;background:#fff7ed;border:1px solid #f6dcb5;color:#a35c0a}
 .voice-tip.info{background:#edf5ff;border-color:#d3e6fb;color:#1b538f}
 .voice-tip b{font-weight:700}
+
+.modal-form-grid input[readonly],.modal-form-grid select:disabled{background:#f5f7fa;color:#526174;cursor:not-allowed}

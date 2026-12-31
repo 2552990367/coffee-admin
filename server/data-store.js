@@ -43,6 +43,7 @@ create table if not exists coffee_stock_movements(
   id text primary key, moved_on text not null, direction text not null,
   product_code text, product_name text not null, specification text, unit text,
   quantity real not null, unit_price real, amount real, receiver text, note text,
+  inventory_id text,
   created_at text, updated_at text
 );
 create index if not exists idx_stock_movements_moved_on on coffee_stock_movements(moved_on);
@@ -118,6 +119,9 @@ function createDataStore(dbPath) {
   const db = new DatabaseSync(file);
   db.exec('pragma foreign_keys = on;');
   db.exec(SCHEMA);
+  // 旧库迁移：每日出入库增加「关联库存商品」字段
+  const stockCols = db.prepare('pragma table_info(coffee_stock_movements)').all().map(c => c.name);
+  if (!stockCols.includes('inventory_id')) db.exec('alter table coffee_stock_movements add column inventory_id text;');
 
   const expenseFromDb = x => ({
     id: x.id,
@@ -179,12 +183,20 @@ function createDataStore(dbPath) {
     net_sales_amount: num(x.netSalesAmount ?? x.net_sales_amount),
   });
 
-  const stockFromDb = x => ({
-    id: x.id, date: x.moved_on, direction: x.direction,
-    code: x.product_code || '', name: x.product_name, spec: x.specification || '',
-    unit: x.unit || '', quantity: num(x.quantity), unitPrice: num(x.unit_price),
-    amount: num(x.amount), receiver: x.receiver || '', note: x.note || '',
-  });
+  // 已关联库存商品的出入库记录：编码/名称/规格/单位以库存与成本（coffee_inventory_items）为准
+  const stockFromDb = x => {
+    const linked = Boolean(x.inventory_id) && x.inv_name !== null && x.inv_name !== undefined;
+    return {
+      id: x.id, date: x.moved_on, direction: x.direction,
+      inventoryId: x.inventory_id || '',
+      code: linked ? (x.inv_barcode || '') : (x.product_code || ''),
+      name: linked ? x.inv_name : x.product_name,
+      spec: linked ? (x.inv_spec || '') : (x.specification || ''),
+      unit: linked ? (x.inv_unit || '') : (x.unit || ''),
+      quantity: num(x.quantity), unitPrice: num(x.unit_price),
+      amount: num(x.amount), receiver: x.receiver || '', note: x.note || '',
+    };
+  };
   const stockToDb = x => ({
     id: String(x.id || crypto.randomUUID()),
     moved_on: str(x.date),
@@ -316,7 +328,9 @@ function createDataStore(dbPath) {
     const materials = db.prepare('select * from coffee_materials order by created_at asc').all().map(materialFromDb);
     const products = db.prepare('select * from coffee_products order by created_at asc').all().map(productFromDb);
     const sales = db.prepare('select * from coffee_sales_records order by sales_month asc').all().map(saleFromDb);
-    const stockMovements = db.prepare('select * from coffee_stock_movements order by moved_on desc, created_at desc').all().map(stockFromDb);
+    const stockMovements = db.prepare(`select m.*, i.name as inv_name, i.barcode as inv_barcode, i.spec as inv_spec, i.unit as inv_unit
+      from coffee_stock_movements m left join coffee_inventory_items i on i.id = m.inventory_id
+      order by m.moved_on desc, m.created_at desc`).all().map(stockFromDb);
     const inventory = listInventory();
     const types = listTypes();
     const rawTypes = listRawTypes();
@@ -472,20 +486,39 @@ function createDataStore(dbPath) {
         return { ok: true, count: rows.length };
       }
       case 'upsertStockMovements': {
-        const rows = requireRecords(records, 2000).map(stockToDb);
+        const rows = requireRecords(records, 2000).map(r => ({ ...stockToDb(r), inventory_id: str(r.inventoryId ?? r.inventory_id) }));
+        // 以库存与成本为准：关联了库存商品时，编码/名称/规格/单位全部取自库存表，忽略前端传入值
+        const invStmt = db.prepare('select id,name,spec,unit,barcode from coffee_inventory_items where id = ?');
+        const invByName = db.prepare('select id,name,spec,unit,barcode from coffee_inventory_items where name = ? order by sort_order asc nulls last limit 1');
         const stmt = db.prepare(`insert into coffee_stock_movements(
-          id,moved_on,direction,product_code,product_name,specification,unit,quantity,unit_price,amount,receiver,note,created_at,updated_at
-        ) values(?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+          id,moved_on,direction,product_code,product_name,specification,unit,quantity,unit_price,amount,receiver,note,inventory_id,created_at,updated_at
+        ) values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         on conflict(id) do update set moved_on=excluded.moved_on,direction=excluded.direction,
           product_code=excluded.product_code,product_name=excluded.product_name,
           specification=excluded.specification,unit=excluded.unit,quantity=excluded.quantity,
           unit_price=excluded.unit_price,amount=excluded.amount,receiver=excluded.receiver,
-          note=excluded.note,updated_at=excluded.updated_at`);
+          note=excluded.note,inventory_id=excluded.inventory_id,updated_at=excluded.updated_at`);
         db.exec('begin immediate;');
         try {
-          for (const r of rows) stmt.run(r.id, r.moved_on, r.direction, r.product_code,
-            r.product_name, r.specification, r.unit, r.quantity, r.unit_price, r.amount,
-            r.receiver, r.note, now, now);
+          for (const r of rows) {
+            let inv = null;
+            if (r.inventory_id) {
+              inv = invStmt.get(r.inventory_id) || null;
+              if (!inv) throw Errors.badRequest('所选库存商品不存在，请重新选择');
+            } else {
+              inv = invByName.get(r.product_name) || null;
+              if (inv) r.inventory_id = inv.id;
+            }
+            if (inv) {
+              r.product_code = inv.barcode || '';
+              r.product_name = inv.name;
+              r.specification = inv.spec || '';
+              r.unit = inv.unit || '';
+            }
+            stmt.run(r.id, r.moved_on, r.direction, r.product_code,
+              r.product_name, r.specification, r.unit, r.quantity, r.unit_price, r.amount,
+              r.receiver, r.note, r.inventory_id || null, now, now);
+          }
           db.exec('commit;');
         } catch (e) { db.exec('rollback;'); throw e; }
         return { ok: true, count: rows.length };

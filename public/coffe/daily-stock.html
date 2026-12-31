@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="styles.css?v=20261231e">
 <link rel="stylesheet" href="coffee-card-analysis.css?v=20260924a">
 <link rel="stylesheet" href="cost-management.css?v=20260907a">
-<link rel="stylesheet" href="daily-stock.css?v=20261231c">
+<link rel="stylesheet" href="daily-stock.css?v=20261231d">
 </head>
 <body>
 <header class="topbar"><div class="brand"><span class="brand-mark">☕</span>日出咖啡馆管理平台</div><div class="top-actions"><span class="user-chip" id="topUserChip" title="当前登录账号">已登录</span></div></header>
@@ -31,15 +31,15 @@
       <header><h2>一句话 / 语音快速录入</h2><span id="todayLine"></span></header>
       <div class="quick-entry-row">
         <button class="btn" id="voiceBtn" type="button" title="点击开始语音输入">🎙 语音输入</button>
-        <textarea id="sentenceInput" rows="1" placeholder="输入或说出：12-30 入库 鲜牛奶 20瓶 单价6.95 收货人吕庆庆；也可换行一次录多笔"></textarea>
+        <textarea id="sentenceInput" rows="1" placeholder="输入或说出：12-30 入库 牛奶 2瓶 单价4.9 收货人吕庆庆；名称需先在「库存与成本」中维护，可换行一次录多笔"></textarea>
         <button class="btn primary" id="parseBtn" type="button">识别并录入</button>
       </div>
       <div class="voice-tip" id="voiceTip" hidden></div>
       <div class="quick-examples">
         <span>示例：</span>
-        <button class="chip" type="button" data-example="今天入库鲜牛奶20瓶单价6.95收货人吕庆庆">今天入库鲜牛奶20瓶单价6.95收货人吕庆庆</button>
-        <button class="chip" type="button" data-example="出库拿铁5杯收货人吕庆庆">出库拿铁5杯收货人吕庆庆</button>
-        <button class="chip" type="button" data-example="12-30 入库 鲜牛奶 20瓶 950ml 单价6.95 金额139 收货人吕庆庆">带规格与金额</button>
+        <button class="chip" type="button" data-example="今天入库牛奶2瓶单价4.9收货人吕庆庆">今天入库牛奶2瓶单价4.9收货人吕庆庆</button>
+        <button class="chip" type="button" data-example="出库牛奶1瓶收货人吕庆庆">出库牛奶1瓶收货人吕庆庆</button>
+        <button class="chip" type="button" data-example="12-30 入库 牛奶 2瓶 单价4.9 金额9.8 收货人吕庆庆">带金额</button>
       </div>
       <div class="quick-feedback" id="voiceFeedback" hidden></div>
     </section>
@@ -70,17 +70,17 @@
 <div class="manage-modal" id="stockModal">
   <div class="manage-modal-panel small">
     <header>
-      <div><h2 id="modalTitle">新增出入库记录</h2><p>填写进销存明细，金额可按数量 × 单价自动计算</p></div>
+      <div><h2 id="modalTitle">新增出入库记录</h2><p>产品名称 / 编码 / 规格型号 / 单位自动取自「库存与成本」，不可修改；金额可按数量 × 单价自动计算</p></div>
       <button type="button" class="modal-x" id="closeModalBtn">×</button>
     </header>
     <form id="stockForm">
       <div class="modal-form-grid">
         <label>日期 *<input id="fDate" type="date" required></label>
         <label>入库/出库 *<select id="fDirection" required><option value="入库">入库</option><option value="出库">出库</option></select></label>
-        <label>产品编码<input id="fCode" placeholder="例如：XNXN"></label>
-        <label>产品名称 *<input id="fName" required list="stockNameList" placeholder="例如：鲜牛奶"><datalist id="stockNameList"></datalist></label>
-        <label>规格型号<input id="fSpec" placeholder="例如：950ml"></label>
-        <label>单位<input id="fUnit" list="stockUnitList" placeholder="例如：瓶"><datalist id="stockUnitList"><option value="瓶"><option value="袋"><option value="盒"><option value="份"><option value="个"><option value="箱"><option value="包"><option value="杯"><option value="桶"><option value="组"><option value="kg"><option value="斤"></datalist></label>
+        <label>产品编码<input id="fCode" readonly tabindex="-1" placeholder="选择产品后自动带出"></label>
+        <label>产品名称 *<select id="fName" required><option value="">请选择库存中的产品</option></select></label>
+        <label>规格型号<input id="fSpec" readonly tabindex="-1" placeholder="选择产品后自动带出"></label>
+        <label>单位<input id="fUnit" readonly tabindex="-1" placeholder="选择产品后自动带出"></label>
         <label>数量 *<input id="fQuantity" type="number" min="0" step="0.01" required></label>
         <label>单价（元）<input id="fUnitPrice" type="number" min="0" step="0.01"></label>
         <label>金额（元）<input id="fAmount" type="number" min="0" step="0.01"></label>
@@ -98,7 +98,7 @@
 
 <script src="../vendor/supabase-2.112.3.js"></script>
 <script src="coffee-database.js?v=20260908c"></script>
-<script src="daily-stock-parser.js?v=20261231a"></script>
-<script src="daily-stock.js?v=20261231d"></script>
+<script src="daily-stock-parser.js?v=20261231b"></script>
+<script src="daily-stock.js?v=20261231e"></script>
 </body>
 </html>
