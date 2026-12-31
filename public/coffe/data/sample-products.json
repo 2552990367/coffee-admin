@@ -1,0 +1,521 @@
+{
+  "source": "虚拟演示数据",
+  "records": [
+    {
+      "id": "P001",
+      "name": "美式咖啡",
+      "group": "咖啡",
+      "price": 22,
+      "cost": 6.71,
+      "recipes": [
+        {
+          "materialId": "M001",
+          "name": "咖啡豆（拼配）",
+          "unit": "克",
+          "unitCost": 0.28,
+          "amount": 18,
+          "cost": 5.04
+        },
+        {
+          "materialId": "M015",
+          "name": "冷饮杯",
+          "unit": "个",
+          "unitCost": 1.2,
+          "amount": 1,
+          "cost": 1.2
+        },
+        {
+          "materialId": "M017",
+          "name": "杯盖",
+          "unit": "个",
+          "unitCost": 0.35,
+          "amount": 1,
+          "cost": 0.35
+        },
+        {
+          "materialId": "M018",
+          "name": "吸管",
+          "unit": "份",
+          "unitCost": 0.12,
+          "amount": 1,
+          "cost": 0.12
+        }
+      ],
+      "updatedAt": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "P002",
+      "name": "拿铁咖啡",
+      "group": "咖啡",
+      "price": 28,
+      "cost": 9.13,
+      "recipes": [
+        {
+          "materialId": "M001",
+          "name": "咖啡豆（拼配）",
+          "unit": "克",
+          "unitCost": 0.28,
+          "amount": 18,
+          "cost": 5.04
+        },
+        {
+          "materialId": "M002",
+          "name": "全脂牛奶",
+          "unit": "毫升",
+          "unitCost": 0.012,
+          "amount": 220,
+          "cost": 2.64
+        },
+        {
+          "materialId": "M016",
+          "name": "热饮杯",
+          "unit": "个",
+          "unitCost": 1.1,
+          "amount": 1,
+          "cost": 1.1
+        },
+        {
+          "materialId": "M017",
+          "name": "杯盖",
+          "unit": "个",
+          "unitCost": 0.35,
+          "amount": 1,
+          "cost": 0.35
+        }
+      ],
+      "updatedAt": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "P003",
+      "name": "澳白",
+      "group": "咖啡",
+      "price": 30,
+      "cost": 8.5,
+      "recipes": [
+        {
+          "materialId": "M001",
+          "name": "咖啡豆（拼配）",
+          "unit": "克",
+          "unitCost": 0.28,
+          "amount": 20,
+          "cost": 5.6
+        },
+        {
+          "materialId": "M002",
+          "name": "全脂牛奶",
+          "unit": "毫升",
+          "unitCost": 0.012,
+          "amount": 150,
+          "cost": 1.8
+        },
+        {
+          "materialId": "M016",
+          "name": "热饮杯",
+          "unit": "个",
+          "unitCost": 1.1,
+          "amount": 1,
+          "cost": 1.1
+        }
+      ],
+      "updatedAt": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "P004",
+      "name": "生椰拿铁",
+      "group": "咖啡",
+      "price": 30,
+      "cost": 11.56,
+      "recipes": [
+        {
+          "materialId": "M001",
+          "name": "咖啡豆（拼配）",
+          "unit": "克",
+          "unitCost": 0.28,
+          "amount": 18,
+          "cost": 5.04
+        },
+        {
+          "materialId": "M003",
+          "name": "厚椰乳",
+          "unit": "毫升",
+          "unitCost": 0.026,
+          "amount": 200,
+          "cost": 5.2
+        },
+        {
+          "materialId": "M015",
+          "name": "冷饮杯",
+          "unit": "个",
+          "unitCost": 1.2,
+          "amount": 1,
+          "cost": 1.2
+        },
+        {
+          "materialId": "M018",
+          "name": "吸管",
+          "unit": "份",
+          "unitCost": 0.12,
+          "amount": 1,
+          "cost": 0.12
+        }
+      ],
+      "updatedAt": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "P005",
+      "name": "燕麦拿铁",
+      "group": "咖啡",
+      "price": 32,
+      "cost": 12.3,
+      "recipes": [
+        {
+          "materialId": "M001",
+          "name": "咖啡豆（拼配）",
+          "unit": "克",
+          "unitCost": 0.28,
+          "amount": 18,
+          "cost": 5.04
+        },
+        {
+          "materialId": "M004",
+          "name": "燕麦奶",
+          "unit": "毫升",
+          "unitCost": 0.028,
+          "amount": 220,
+          "cost": 6.16
+        },
+        {
+          "materialId": "M016",
+          "name": "热饮杯",
+          "unit": "个",
+          "unitCost": 1.1,
+          "amount": 1,
+          "cost": 1.1
+        }
+      ],
+      "updatedAt": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "P006",
+      "name": "焦糖玛奇朵",
+      "group": "咖啡",
+      "price": 32,
+      "cost": 9.14,
+      "recipes": [
+        {
+          "materialId": "M001",
+          "name": "咖啡豆（拼配）",
+          "unit": "克",
+          "unitCost": 0.28,
+          "amount": 18,
+          "cost": 5.04
+        },
+        {
+          "materialId": "M002",
+          "name": "全脂牛奶",
+          "unit": "毫升",
+          "unitCost": 0.012,
+          "amount": 200,
+          "cost": 2.4
+        },
+        {
+          "materialId": "M005",
+          "name": "浓缩糖浆",
+          "unit": "毫升",
+          "unitCost": 0.03,
+          "amount": 20,
+          "cost": 0.6
+        },
+        {
+          "materialId": "M016",
+          "name": "热饮杯",
+          "unit": "个",
+          "unitCost": 1.1,
+          "amount": 1,
+          "cost": 1.1
+        }
+      ],
+      "updatedAt": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "P007",
+      "name": "抹茶拿铁",
+      "group": "茶饮",
+      "price": 30,
+      "cost": 6.29,
+      "recipes": [
+        {
+          "materialId": "M006",
+          "name": "抹茶粉",
+          "unit": "克",
+          "unitCost": 0.35,
+          "amount": 6,
+          "cost": 2.1
+        },
+        {
+          "materialId": "M002",
+          "name": "全脂牛奶",
+          "unit": "毫升",
+          "unitCost": 0.012,
+          "amount": 220,
+          "cost": 2.64
+        },
+        {
+          "materialId": "M005",
+          "name": "浓缩糖浆",
+          "unit": "毫升",
+          "unitCost": 0.03,
+          "amount": 15,
+          "cost": 0.45
+        },
+        {
+          "materialId": "M016",
+          "name": "热饮杯",
+          "unit": "个",
+          "unitCost": 1.1,
+          "amount": 1,
+          "cost": 1.1
+        }
+      ],
+      "updatedAt": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "P008",
+      "name": "桂花乌龙拿铁",
+      "group": "茶饮",
+      "price": 32,
+      "cost": 5.05,
+      "recipes": [
+        {
+          "materialId": "M008",
+          "name": "茶叶（乌龙）",
+          "unit": "克",
+          "unitCost": 0.22,
+          "amount": 5,
+          "cost": 1.1
+        },
+        {
+          "materialId": "M002",
+          "name": "全脂牛奶",
+          "unit": "毫升",
+          "unitCost": 0.012,
+          "amount": 200,
+          "cost": 2.4
+        },
+        {
+          "materialId": "M005",
+          "name": "浓缩糖浆",
+          "unit": "毫升",
+          "unitCost": 0.03,
+          "amount": 15,
+          "cost": 0.45
+        },
+        {
+          "materialId": "M016",
+          "name": "热饮杯",
+          "unit": "个",
+          "unitCost": 1.1,
+          "amount": 1,
+          "cost": 1.1
+        }
+      ],
+      "updatedAt": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "P009",
+      "name": "冰摇柠檬茶",
+      "group": "茶饮",
+      "price": 24,
+      "cost": 4.05,
+      "recipes": [
+        {
+          "materialId": "M008",
+          "name": "茶叶（乌龙）",
+          "unit": "克",
+          "unitCost": 0.22,
+          "amount": 4,
+          "cost": 0.88
+        },
+        {
+          "materialId": "M009",
+          "name": "青柠",
+          "unit": "个",
+          "unitCost": 2.5,
+          "amount": 0.5,
+          "cost": 1.25
+        },
+        {
+          "materialId": "M005",
+          "name": "浓缩糖浆",
+          "unit": "毫升",
+          "unitCost": 0.03,
+          "amount": 20,
+          "cost": 0.6
+        },
+        {
+          "materialId": "M015",
+          "name": "冷饮杯",
+          "unit": "个",
+          "unitCost": 1.2,
+          "amount": 1,
+          "cost": 1.2
+        },
+        {
+          "materialId": "M018",
+          "name": "吸管",
+          "unit": "份",
+          "unitCost": 0.12,
+          "amount": 1,
+          "cost": 0.12
+        }
+      ],
+      "updatedAt": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "P010",
+      "name": "热可可",
+      "group": "茶饮",
+      "price": 26,
+      "cost": 5.9,
+      "recipes": [
+        {
+          "materialId": "M007",
+          "name": "可可粉",
+          "unit": "克",
+          "unitCost": 0.18,
+          "amount": 12,
+          "cost": 2.16
+        },
+        {
+          "materialId": "M002",
+          "name": "全脂牛奶",
+          "unit": "毫升",
+          "unitCost": 0.012,
+          "amount": 220,
+          "cost": 2.64
+        },
+        {
+          "materialId": "M016",
+          "name": "热饮杯",
+          "unit": "个",
+          "unitCost": 1.1,
+          "amount": 1,
+          "cost": 1.1
+        }
+      ],
+      "updatedAt": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "P011",
+      "name": "可颂",
+      "group": "轻食",
+      "price": 18,
+      "cost": 7.95,
+      "recipes": [
+        {
+          "materialId": "M010",
+          "name": "可颂",
+          "unit": "个",
+          "unitCost": 7.5,
+          "amount": 1,
+          "cost": 7.5
+        },
+        {
+          "materialId": "M019",
+          "name": "单杯袋",
+          "unit": "个",
+          "unitCost": 0.45,
+          "amount": 1,
+          "cost": 0.45
+        }
+      ],
+      "updatedAt": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "P012",
+      "name": "贝果",
+      "group": "轻食",
+      "price": 20,
+      "cost": 7.25,
+      "recipes": [
+        {
+          "materialId": "M011",
+          "name": "贝果",
+          "unit": "个",
+          "unitCost": 6.8,
+          "amount": 1,
+          "cost": 6.8
+        },
+        {
+          "materialId": "M019",
+          "name": "单杯袋",
+          "unit": "个",
+          "unitCost": 0.45,
+          "amount": 1,
+          "cost": 0.45
+        }
+      ],
+      "updatedAt": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "P013",
+      "name": "芝士蛋糕",
+      "group": "轻食",
+      "price": 28,
+      "cost": 12.16,
+      "recipes": [
+        {
+          "materialId": "M012",
+          "name": "芝士蛋糕",
+          "unit": "份",
+          "unitCost": 12.0,
+          "amount": 1,
+          "cost": 12.0
+        },
+        {
+          "materialId": "M020",
+          "name": "餐巾纸",
+          "unit": "份",
+          "unitCost": 0.08,
+          "amount": 2,
+          "cost": 0.16
+        }
+      ],
+      "updatedAt": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "P014",
+      "name": "鸡翅薯条套餐",
+      "group": "轻食",
+      "price": 36,
+      "cost": 14.24,
+      "recipes": [
+        {
+          "materialId": "M013",
+          "name": "鸡翅",
+          "unit": "份",
+          "unitCost": 9.5,
+          "amount": 1,
+          "cost": 9.5
+        },
+        {
+          "materialId": "M014",
+          "name": "薯条",
+          "unit": "份",
+          "unitCost": 4.5,
+          "amount": 1,
+          "cost": 4.5
+        },
+        {
+          "materialId": "M020",
+          "name": "餐巾纸",
+          "unit": "份",
+          "unitCost": 0.08,
+          "amount": 3,
+          "cost": 0.24
+        }
+      ],
+      "updatedAt": "2026-12-30T00:00:00.000Z"
+    }
+  ]
+}

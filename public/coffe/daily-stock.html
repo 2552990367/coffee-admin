@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script src="real-data-client.js"></script>
+<script src="config.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日出入库 - 日出咖啡馆管理平台</title>
+<link rel="stylesheet" href="styles.css?v=20260908a">
+<link rel="stylesheet" href="coffee-card-analysis.css?v=20260924a">
+<link rel="stylesheet" href="cost-management.css?v=20260907a">
+<link rel="stylesheet" href="daily-stock.css?v=20261231b">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark">☕</span>日出咖啡馆管理平台</div><div class="top-actions"><span class="user-chip">每日出入库</span></div></header>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="nav-title">管理中心</div>
+    <a class="nav-link" href="./">⌂　工作台</a>
+    <a class="nav-link active" href="daily-stock.html">▤　每日出入库</a>
+    <a class="nav-link" href="cost-management.html">￥　成本管理</a>
+    <a class="nav-link" href="purchase-analysis.html">▣　采购管理</a>
+    <a class="nav-link disabled" href="#" data-pending>□　库存管理</a>
+  </aside>
+  <main class="main">
+    <div class="page-head">
+      <div><h1>每日出入库</h1><p>进销存明细查询统计表 · 单位名称：麦达果-日出咖啡（华侨城店）</p></div>
+    </div>
+
+    <section class="card-kpis">
+      <article><span>今日入库数</span><strong id="kpiTodayInCount">0</strong><small id="kpiTodayInAmount">¥0.00</small></article>
+      <article><span>今日出库数</span><strong id="kpiTodayOutCount">0</strong><small id="kpiTodayOutAmount">¥0.00</small></article>
+      <article><span>本月入库数</span><strong id="kpiMonthInCount">0</strong><small id="kpiMonthInAmount">¥0.00</small></article>
+      <article><span>本月出库数</span><strong id="kpiMonthOutCount">0</strong><small id="kpiMonthOutAmount">¥0.00</small></article>
+    </section>
+
+    <section class="panel quick-entry">
+      <header><h2>一句话 / 语音快速录入</h2><span id="todayLine"></span></header>
+      <div class="quick-entry-row">
+        <button class="btn" id="voiceBtn" type="button" title="点击开始语音输入">🎙 语音输入</button>
+        <textarea id="sentenceInput" rows="1" placeholder="输入或说出：12-30 入库 鲜牛奶 20瓶 单价6.95 收货人吕庆庆；也可换行一次录多笔"></textarea>
+        <button class="btn primary" id="parseBtn" type="button">识别并录入</button>
+      </div>
+      <div class="quick-examples">
+        <span>示例：</span>
+        <button class="chip" type="button" data-example="今天入库鲜牛奶20瓶单价6.95收货人吕庆庆">今天入库鲜牛奶20瓶单价6.95收货人吕庆庆</button>
+        <button class="chip" type="button" data-example="出库拿铁5杯收货人吕庆庆">出库拿铁5杯收货人吕庆庆</button>
+        <button class="chip" type="button" data-example="12-30 入库 鲜牛奶 20瓶 950ml 单价6.95 金额139 收货人吕庆庆">带规格与金额</button>
+      </div>
+      <div class="quick-feedback" id="voiceFeedback" hidden></div>
+    </section>
+
+    <div class="toolbar stock-toolbar">
+      <input class="search" id="filterKeyword" placeholder="搜索产品名称 / 编码 / 收货人">
+      <label>日期<input type="date" id="filterDate"></label>
+      <label>类型<select id="filterType"><option value="">全部</option><option value="入库">入库</option><option value="出库">出库</option></select></label>
+      <button class="btn" id="clearFilterBtn" type="button">重置</button>
+      <div><span id="recordCount" class="stock-count"></span><button class="btn" id="exportBtn" type="button">导出 CSV</button><button class="btn primary" id="addRecordBtn" type="button">＋ 新增记录</button></div>
+    </div>
+
+    <div class="table-card stock-card">
+      <table>
+        <thead>
+          <tr>
+            <th>日期</th><th>入库/出库</th><th>产品编码</th><th>产品名称</th><th>规格型号</th>
+            <th>单位</th><th>数量</th><th>单价</th><th>金额</th><th>收货人</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="stockRows"></tbody>
+      </table>
+      <div class="empty" id="stockEmpty" hidden>暂无出入库记录，可通过上方一句话录入或点击「新增记录」添加</div>
+    </div>
+  </main>
+</div>
+
+<div class="manage-modal" id="stockModal">
+  <div class="manage-modal-panel small">
+    <header>
+      <div><h2 id="modalTitle">新增出入库记录</h2><p>填写进销存明细，金额可按数量 × 单价自动计算</p></div>
+      <button type="button" class="modal-x" id="closeModalBtn">×</button>
+    </header>
+    <form id="stockForm">
+      <div class="modal-form-grid">
+        <label>日期 *<input id="fDate" type="date" required></label>
+        <label>入库/出库 *<select id="fDirection" required><option value="入库">入库</option><option value="出库">出库</option></select></label>
+        <label>产品编码<input id="fCode" placeholder="例如：XNXN"></label>
+        <label>产品名称 *<input id="fName" required list="stockNameList" placeholder="例如：鲜牛奶"><datalist id="stockNameList"></datalist></label>
+        <label>规格型号<input id="fSpec" placeholder="例如：950ml"></label>
+        <label>单位<input id="fUnit" list="stockUnitList" placeholder="例如：瓶"><datalist id="stockUnitList"><option value="瓶"><option value="袋"><option value="盒"><option value="份"><option value="个"><option value="箱"><option value="包"><option value="杯"><option value="桶"><option value="组"><option value="kg"><option value="斤"></datalist></label>
+        <label>数量 *<input id="fQuantity" type="number" min="0" step="0.01" required></label>
+        <label>单价（元）<input id="fUnitPrice" type="number" min="0" step="0.01"></label>
+        <label>金额（元）<input id="fAmount" type="number" min="0" step="0.01"></label>
+        <label>收货人<input id="fReceiver" placeholder="例如：吕庆庆"></label>
+        <label class="full">备注<input id="fNote" placeholder="选填"></label>
+      </div>
+      <footer>
+        <button class="btn" id="cancelModalBtn" type="button">取消</button>
+        <button class="btn primary" type="submit">保存记录</button>
+      </footer>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../vendor/supabase-2.112.3.js"></script>
+<script src="coffee-database.js?v=20260908c"></script>
+<script src="daily-stock-parser.js?v=20261231a"></script>
+<script src="daily-stock.js?v=20261231b"></script>
+</body>
+</html>

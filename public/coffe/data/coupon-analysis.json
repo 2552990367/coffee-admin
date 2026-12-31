@@ -1,0 +1,6305 @@
+{
+  "generatedAt": "2026-12-30",
+  "couponOrders": [
+    {
+      "orderId": "CP00001",
+      "month": "2026-10",
+      "date": "2026-10-21",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810006165",
+      "phone": "13810006165",
+      "nickname": "小鱼45",
+      "products": [
+        {
+          "name": "可颂",
+          "qty": 2
+        },
+        {
+          "name": "燕麦拿铁",
+          "qty": 2
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 1
+        }
+      ],
+      "receivable": 135,
+      "discount": 5,
+      "productAmount": 135,
+      "paidAmount": 130
+    },
+    {
+      "orderId": "CP00002",
+      "month": "2026-12",
+      "date": "2026-12-22",
+      "store": "粤海店",
+      "coupon": "会员生日券",
+      "customerId": "13810006576",
+      "phone": "13810006576",
+      "nickname": "阿May",
+      "products": [
+        {
+          "name": "卡布奇诺",
+          "qty": 2
+        },
+        {
+          "name": "贝果",
+          "qty": 1
+        }
+      ],
+      "receivable": 76,
+      "discount": 5,
+      "productAmount": 76,
+      "paidAmount": 71
+    },
+    {
+      "orderId": "CP00003",
+      "month": "2026-10",
+      "date": "2026-10-25",
+      "store": "粤海店",
+      "coupon": "7日回流券",
+      "customerId": "13810000274",
+      "phone": "13810000274",
+      "nickname": "程程",
+      "products": [
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 1
+        },
+        {
+          "name": "燕麦拿铁",
+          "qty": 1
+        },
+        {
+          "name": "芝士蛋糕",
+          "qty": 1
+        }
+      ],
+      "receivable": 92,
+      "discount": 12,
+      "productAmount": 92,
+      "paidAmount": 80
+    },
+    {
+      "orderId": "CP00004",
+      "month": "2026-01",
+      "date": "2026-01-28",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810004384",
+      "phone": "13810004384",
+      "nickname": "老张",
+      "products": [
+        {
+          "name": "燕麦拿铁",
+          "qty": 1
+        },
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 2
+        },
+        {
+          "name": "澳白",
+          "qty": 1
+        }
+      ],
+      "receivable": 126,
+      "discount": 12,
+      "productAmount": 126,
+      "paidAmount": 114
+    },
+    {
+      "orderId": "CP00005",
+      "month": "2026-05",
+      "date": "2026-05-23",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810000274",
+      "phone": "13810000274",
+      "nickname": "程程",
+      "products": [
+        {
+          "name": "贝果",
+          "qty": 2
+        },
+        {
+          "name": "芝士蛋糕",
+          "qty": 2
+        }
+      ],
+      "receivable": 96,
+      "discount": 8,
+      "productAmount": 96,
+      "paidAmount": 88
+    },
+    {
+      "orderId": "CP00006",
+      "month": "2026-09",
+      "date": "2026-09-13",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810001370",
+      "phone": "13810001370",
+      "nickname": "阿May10",
+      "products": [
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        },
+        {
+          "name": "美式咖啡",
+          "qty": 2
+        },
+        {
+          "name": "抹茶拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 164,
+      "discount": 6,
+      "productAmount": 164,
+      "paidAmount": 158
+    },
+    {
+      "orderId": "CP00007",
+      "month": "2026-12",
+      "date": "2026-12-04",
+      "store": "粤海店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810003151",
+      "phone": "13810003151",
+      "nickname": "安安23",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 2
+        },
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 2
+        },
+        {
+          "name": "热可可",
+          "qty": 2
+        }
+      ],
+      "receivable": 160,
+      "discount": 12,
+      "productAmount": 160,
+      "paidAmount": 148
+    },
+    {
+      "orderId": "CP00008",
+      "month": "2026-04",
+      "date": "2026-04-10",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810007261",
+      "phone": "13810007261",
+      "nickname": "程程",
+      "products": [
+        {
+          "name": "卡布奇诺",
+          "qty": 2
+        },
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 1
+        },
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        }
+      ],
+      "receivable": 116,
+      "discount": 10,
+      "productAmount": 116,
+      "paidAmount": 106
+    },
+    {
+      "orderId": "CP00009",
+      "month": "2026-05",
+      "date": "2026-05-04",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810007398",
+      "phone": "13810007398",
+      "nickname": "Momo54",
+      "products": [
+        {
+          "name": "热可可",
+          "qty": 2
+        },
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 1
+        },
+        {
+          "name": "澳白",
+          "qty": 2
+        }
+      ],
+      "receivable": 144,
+      "discount": 8,
+      "productAmount": 144,
+      "paidAmount": 136
+    },
+    {
+      "orderId": "CP00010",
+      "month": "2026-10",
+      "date": "2026-10-22",
+      "store": "粤海店",
+      "coupon": "7日回流券",
+      "customerId": "13810007809",
+      "phone": "13810007809",
+      "nickname": "陈先生57",
+      "products": [
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 2
+        },
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        }
+      ],
+      "receivable": 100,
+      "discount": 8,
+      "productAmount": 100,
+      "paidAmount": 92
+    },
+    {
+      "orderId": "CP00011",
+      "month": "2026-04",
+      "date": "2026-04-24",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810005754",
+      "phone": "13810005754",
+      "nickname": "糖糖42",
+      "products": [
+        {
+          "name": "课堂饮品预约",
+          "qty": 2
+        }
+      ],
+      "receivable": 70,
+      "discount": 8,
+      "productAmount": 70,
+      "paidAmount": 62
+    },
+    {
+      "orderId": "CP00012",
+      "month": "2026-11",
+      "date": "2026-11-25",
+      "store": "粤海店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810005480",
+      "phone": "13810005480",
+      "nickname": "程程",
+      "products": [
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 1
+        },
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 2
+        },
+        {
+          "name": "芝士蛋糕",
+          "qty": 1
+        }
+      ],
+      "receivable": 108,
+      "discount": 12,
+      "productAmount": 108,
+      "paidAmount": 96
+    },
+    {
+      "orderId": "CP00013",
+      "month": "2026-03",
+      "date": "2026-03-24",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810001096",
+      "phone": "13810001096",
+      "nickname": "安安",
+      "products": [
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 1
+        }
+      ],
+      "receivable": 32,
+      "discount": 12,
+      "productAmount": 32,
+      "paidAmount": 20
+    },
+    {
+      "orderId": "CP00014",
+      "month": "2026-09",
+      "date": "2026-09-19",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810000411",
+      "phone": "13810000411",
+      "nickname": "阿琳",
+      "products": [
+        {
+          "name": "美式咖啡",
+          "qty": 1
+        }
+      ],
+      "receivable": 22,
+      "discount": 8.8,
+      "productAmount": 22,
+      "paidAmount": 13.2
+    },
+    {
+      "orderId": "CP00015",
+      "month": "2026-09",
+      "date": "2026-09-27",
+      "store": "华侨城店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810006713",
+      "phone": "13810006713",
+      "nickname": "小周",
+      "products": [
+        {
+          "name": "卡布奇诺",
+          "qty": 2
+        },
+        {
+          "name": "美式咖啡",
+          "qty": 2
+        }
+      ],
+      "receivable": 100,
+      "discount": 5,
+      "productAmount": 100,
+      "paidAmount": 95
+    },
+    {
+      "orderId": "CP00016",
+      "month": "2026-06",
+      "date": "2026-06-25",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810005343",
+      "phone": "13810005343",
+      "nickname": "阿琳39",
+      "products": [
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 2
+        },
+        {
+          "name": "可颂",
+          "qty": 2
+        }
+      ],
+      "receivable": 100,
+      "discount": 8,
+      "productAmount": 100,
+      "paidAmount": 92
+    },
+    {
+      "orderId": "CP00017",
+      "month": "2026-07",
+      "date": "2026-07-25",
+      "store": "华侨城店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810007946",
+      "phone": "13810007946",
+      "nickname": "嘉豪58",
+      "products": [
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        },
+        {
+          "name": "抹茶拿铁",
+          "qty": 2
+        },
+        {
+          "name": "澳白",
+          "qty": 1
+        }
+      ],
+      "receivable": 150,
+      "discount": 6,
+      "productAmount": 150,
+      "paidAmount": 144
+    },
+    {
+      "orderId": "CP00018",
+      "month": "2026-02",
+      "date": "2026-02-24",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810003151",
+      "phone": "13810003151",
+      "nickname": "安安23",
+      "products": [
+        {
+          "name": "美式咖啡",
+          "qty": 1
+        }
+      ],
+      "receivable": 22,
+      "discount": 8,
+      "productAmount": 22,
+      "paidAmount": 14
+    },
+    {
+      "orderId": "CP00019",
+      "month": "2026-12",
+      "date": "2026-12-10",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810003151",
+      "phone": "13810003151",
+      "nickname": "安安23",
+      "products": [
+        {
+          "name": "贝果",
+          "qty": 1
+        },
+        {
+          "name": "燕麦拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 84,
+      "discount": 8,
+      "productAmount": 84,
+      "paidAmount": 76
+    },
+    {
+      "orderId": "CP00020",
+      "month": "2026-04",
+      "date": "2026-04-09",
+      "store": "粤海店",
+      "coupon": "会员生日券",
+      "customerId": "13810005206",
+      "phone": "13810005206",
+      "nickname": "王女士38",
+      "products": [
+        {
+          "name": "热可可",
+          "qty": 2
+        },
+        {
+          "name": "芝士蛋糕",
+          "qty": 1
+        }
+      ],
+      "receivable": 80,
+      "discount": 10,
+      "productAmount": 80,
+      "paidAmount": 70
+    },
+    {
+      "orderId": "CP00021",
+      "month": "2026-11",
+      "date": "2026-11-04",
+      "store": "华侨城店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810001233",
+      "phone": "13810001233",
+      "nickname": "程程9",
+      "products": [
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        },
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 68,
+      "discount": 8,
+      "productAmount": 68,
+      "paidAmount": 60
+    },
+    {
+      "orderId": "CP00022",
+      "month": "2026-04",
+      "date": "2026-04-12",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810002329",
+      "phone": "13810002329",
+      "nickname": "老张",
+      "products": [
+        {
+          "name": "热可可",
+          "qty": 2
+        }
+      ],
+      "receivable": 52,
+      "discount": 12,
+      "productAmount": 52,
+      "paidAmount": 40
+    },
+    {
+      "orderId": "CP00023",
+      "month": "2026-08",
+      "date": "2026-08-12",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810005754",
+      "phone": "13810005754",
+      "nickname": "糖糖42",
+      "products": [
+        {
+          "name": "卡布奇诺",
+          "qty": 1
+        }
+      ],
+      "receivable": 28,
+      "discount": 5,
+      "productAmount": 28,
+      "paidAmount": 23
+    },
+    {
+      "orderId": "CP00024",
+      "month": "2026-09",
+      "date": "2026-09-12",
+      "store": "粤海店",
+      "coupon": "7日回流券",
+      "customerId": "13810000822",
+      "phone": "13810000822",
+      "nickname": "糖糖",
+      "products": [
+        {
+          "name": "可颂",
+          "qty": 2
+        },
+        {
+          "name": "卡布奇诺",
+          "qty": 1
+        }
+      ],
+      "receivable": 64,
+      "discount": 5,
+      "productAmount": 64,
+      "paidAmount": 59
+    },
+    {
+      "orderId": "CP00025",
+      "month": "2026-10",
+      "date": "2026-10-02",
+      "store": "粤海店",
+      "coupon": "7日回流券",
+      "customerId": "13810005343",
+      "phone": "13810005343",
+      "nickname": "阿琳39",
+      "products": [
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 2
+        }
+      ],
+      "receivable": 106,
+      "discount": 6,
+      "productAmount": 106,
+      "paidAmount": 100
+    },
+    {
+      "orderId": "CP00026",
+      "month": "2026-03",
+      "date": "2026-03-27",
+      "store": "粤海店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810002603",
+      "phone": "13810002603",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "拿铁咖啡",
+          "qty": 2
+        },
+        {
+          "name": "贝果",
+          "qty": 1
+        },
+        {
+          "name": "可颂",
+          "qty": 1
+        }
+      ],
+      "receivable": 94,
+      "discount": 5,
+      "productAmount": 94,
+      "paidAmount": 89
+    },
+    {
+      "orderId": "CP00027",
+      "month": "2026-10",
+      "date": "2026-10-13",
+      "store": "华侨城店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810006028",
+      "phone": "13810006028",
+      "nickname": "王女士44",
+      "products": [
+        {
+          "name": "拿铁咖啡",
+          "qty": 1
+        }
+      ],
+      "receivable": 28,
+      "discount": 8,
+      "productAmount": 28,
+      "paidAmount": 20
+    },
+    {
+      "orderId": "CP00028",
+      "month": "2026-03",
+      "date": "2026-03-19",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810004795",
+      "phone": "13810004795",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "抹茶拿铁",
+          "qty": 2
+        },
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 2
+        },
+        {
+          "name": "美式咖啡",
+          "qty": 1
+        }
+      ],
+      "receivable": 130,
+      "discount": 5,
+      "productAmount": 130,
+      "paidAmount": 125
+    },
+    {
+      "orderId": "CP00029",
+      "month": "2026-01",
+      "date": "2026-01-10",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810007124",
+      "phone": "13810007124",
+      "nickname": "Lily",
+      "products": [
+        {
+          "name": "燕麦拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 64,
+      "discount": 6,
+      "productAmount": 64,
+      "paidAmount": 58
+    },
+    {
+      "orderId": "CP00030",
+      "month": "2026-12",
+      "date": "2026-12-19",
+      "store": "华侨城店",
+      "coupon": "满25减5券",
+      "customerId": "13810007261",
+      "phone": "13810007261",
+      "nickname": "程程",
+      "products": [
+        {
+          "name": "热可可",
+          "qty": 2
+        },
+        {
+          "name": "卡布奇诺",
+          "qty": 2
+        }
+      ],
+      "receivable": 108,
+      "discount": 8,
+      "productAmount": 108,
+      "paidAmount": 100
+    },
+    {
+      "orderId": "CP00031",
+      "month": "2026-05",
+      "date": "2026-05-03",
+      "store": "粤海店",
+      "coupon": "新客立减8元",
+      "customerId": "13810005754",
+      "phone": "13810005754",
+      "nickname": "糖糖42",
+      "products": [
+        {
+          "name": "抹茶拿铁",
+          "qty": 1
+        },
+        {
+          "name": "拿铁咖啡",
+          "qty": 2
+        }
+      ],
+      "receivable": 86,
+      "discount": 10,
+      "productAmount": 86,
+      "paidAmount": 76
+    },
+    {
+      "orderId": "CP00032",
+      "month": "2026-11",
+      "date": "2026-11-22",
+      "store": "粤海店",
+      "coupon": "7日回流券",
+      "customerId": "13810000685",
+      "phone": "13810000685",
+      "nickname": "王女士",
+      "products": [
+        {
+          "name": "燕麦拿铁",
+          "qty": 2
+        },
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 2
+        },
+        {
+          "name": "拿铁咖啡",
+          "qty": 1
+        }
+      ],
+      "receivable": 164,
+      "discount": 8,
+      "productAmount": 164,
+      "paidAmount": 156
+    },
+    {
+      "orderId": "CP00033",
+      "month": "2026-06",
+      "date": "2026-06-12",
+      "store": "粤海店",
+      "coupon": "7日回流券",
+      "customerId": "13810003973",
+      "phone": "13810003973",
+      "nickname": "Daisy",
+      "products": [
+        {
+          "name": "美式咖啡",
+          "qty": 2
+        },
+        {
+          "name": "卡布奇诺",
+          "qty": 1
+        }
+      ],
+      "receivable": 72,
+      "discount": 8,
+      "productAmount": 72,
+      "paidAmount": 64
+    },
+    {
+      "orderId": "CP00034",
+      "month": "2026-06",
+      "date": "2026-06-21",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810000685",
+      "phone": "13810000685",
+      "nickname": "王女士",
+      "products": [
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 2
+        },
+        {
+          "name": "燕麦拿铁",
+          "qty": 2
+        },
+        {
+          "name": "热可可",
+          "qty": 2
+        }
+      ],
+      "receivable": 164,
+      "discount": 8,
+      "productAmount": 164,
+      "paidAmount": 156
+    },
+    {
+      "orderId": "CP00035",
+      "month": "2026-10",
+      "date": "2026-10-22",
+      "store": "华侨城店",
+      "coupon": "满25减5券",
+      "customerId": "13810004795",
+      "phone": "13810004795",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "可颂",
+          "qty": 2
+        }
+      ],
+      "receivable": 36,
+      "discount": 6,
+      "productAmount": 36,
+      "paidAmount": 30
+    },
+    {
+      "orderId": "CP00036",
+      "month": "2026-06",
+      "date": "2026-06-18",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810007535",
+      "phone": "13810007535",
+      "nickname": "陈先生",
+      "products": [
+        {
+          "name": "贝果",
+          "qty": 2
+        }
+      ],
+      "receivable": 40,
+      "discount": 12,
+      "productAmount": 40,
+      "paidAmount": 28
+    },
+    {
+      "orderId": "CP00037",
+      "month": "2026-01",
+      "date": "2026-01-26",
+      "store": "粤海店",
+      "coupon": "会员生日券",
+      "customerId": "13810008083",
+      "phone": "13810008083",
+      "nickname": "Momo",
+      "products": [
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 64,
+      "discount": 6,
+      "productAmount": 64,
+      "paidAmount": 58
+    },
+    {
+      "orderId": "CP00038",
+      "month": "2026-12",
+      "date": "2026-12-02",
+      "store": "粤海店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810000548",
+      "phone": "13810000548",
+      "nickname": "陈先生",
+      "products": [
+        {
+          "name": "燕麦拿铁",
+          "qty": 1
+        },
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 92,
+      "discount": 5,
+      "productAmount": 92,
+      "paidAmount": 87
+    },
+    {
+      "orderId": "CP00039",
+      "month": "2026-05",
+      "date": "2026-05-08",
+      "store": "粤海店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810008083",
+      "phone": "13810008083",
+      "nickname": "Momo",
+      "products": [
+        {
+          "name": "美式咖啡",
+          "qty": 2
+        }
+      ],
+      "receivable": 44,
+      "discount": 8,
+      "productAmount": 44,
+      "paidAmount": 36
+    },
+    {
+      "orderId": "CP00040",
+      "month": "2026-07",
+      "date": "2026-07-04",
+      "store": "粤海店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810004384",
+      "phone": "13810004384",
+      "nickname": "老张",
+      "products": [
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 1
+        }
+      ],
+      "receivable": 32,
+      "discount": 8,
+      "productAmount": 32,
+      "paidAmount": 24
+    },
+    {
+      "orderId": "CP00041",
+      "month": "2026-11",
+      "date": "2026-11-13",
+      "store": "粤海店",
+      "coupon": "会员生日券",
+      "customerId": "13810003288",
+      "phone": "13810003288",
+      "nickname": "糖糖",
+      "products": [
+        {
+          "name": "拿铁咖啡",
+          "qty": 1
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 1
+        }
+      ],
+      "receivable": 63,
+      "discount": 6,
+      "productAmount": 63,
+      "paidAmount": 57
+    },
+    {
+      "orderId": "CP00042",
+      "month": "2026-02",
+      "date": "2026-02-03",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810001918",
+      "phone": "13810001918",
+      "nickname": "程程14",
+      "products": [
+        {
+          "name": "可颂",
+          "qty": 1
+        }
+      ],
+      "receivable": 18,
+      "discount": 7.2,
+      "productAmount": 18,
+      "paidAmount": 10.8
+    },
+    {
+      "orderId": "CP00043",
+      "month": "2026-11",
+      "date": "2026-11-27",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810001096",
+      "phone": "13810001096",
+      "nickname": "安安",
+      "products": [
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 1
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 2
+        }
+      ],
+      "receivable": 94,
+      "discount": 8,
+      "productAmount": 94,
+      "paidAmount": 86
+    },
+    {
+      "orderId": "CP00044",
+      "month": "2026-02",
+      "date": "2026-02-14",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810007124",
+      "phone": "13810007124",
+      "nickname": "Lily",
+      "products": [
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 2
+        }
+      ],
+      "receivable": 64,
+      "discount": 8,
+      "productAmount": 64,
+      "paidAmount": 56
+    },
+    {
+      "orderId": "CP00045",
+      "month": "2026-10",
+      "date": "2026-10-21",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810004795",
+      "phone": "13810004795",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "贝果",
+          "qty": 1
+        }
+      ],
+      "receivable": 20,
+      "discount": 8.0,
+      "productAmount": 20,
+      "paidAmount": 12.0
+    },
+    {
+      "orderId": "CP00046",
+      "month": "2026-07",
+      "date": "2026-07-23",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810007809",
+      "phone": "13810007809",
+      "nickname": "陈先生57",
+      "products": [
+        {
+          "name": "美式咖啡",
+          "qty": 2
+        },
+        {
+          "name": "澳白",
+          "qty": 1
+        }
+      ],
+      "receivable": 74,
+      "discount": 12,
+      "productAmount": 74,
+      "paidAmount": 62
+    },
+    {
+      "orderId": "CP00047",
+      "month": "2026-01",
+      "date": "2026-01-16",
+      "store": "粤海店",
+      "coupon": "会员生日券",
+      "customerId": "13810006165",
+      "phone": "13810006165",
+      "nickname": "小鱼45",
+      "products": [
+        {
+          "name": "美式咖啡",
+          "qty": 1
+        },
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 2
+        }
+      ],
+      "receivable": 70,
+      "discount": 10,
+      "productAmount": 70,
+      "paidAmount": 60
+    },
+    {
+      "orderId": "CP00048",
+      "month": "2026-04",
+      "date": "2026-04-22",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810003288",
+      "phone": "13810003288",
+      "nickname": "糖糖",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 1
+        },
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 1
+        },
+        {
+          "name": "芝士蛋糕",
+          "qty": 2
+        }
+      ],
+      "receivable": 110,
+      "discount": 10,
+      "productAmount": 110,
+      "paidAmount": 100
+    },
+    {
+      "orderId": "CP00049",
+      "month": "2026-04",
+      "date": "2026-04-03",
+      "store": "粤海店",
+      "coupon": "会员生日券",
+      "customerId": "13810001233",
+      "phone": "13810001233",
+      "nickname": "程程9",
+      "products": [
+        {
+          "name": "热可可",
+          "qty": 1
+        },
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 1
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 2
+        }
+      ],
+      "receivable": 128,
+      "discount": 8,
+      "productAmount": 128,
+      "paidAmount": 120
+    },
+    {
+      "orderId": "CP00050",
+      "month": "2026-12",
+      "date": "2026-12-15",
+      "store": "华侨城店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810003562",
+      "phone": "13810003562",
+      "nickname": "小鱼",
+      "products": [
+        {
+          "name": "燕麦拿铁",
+          "qty": 2
+        },
+        {
+          "name": "美式咖啡",
+          "qty": 2
+        }
+      ],
+      "receivable": 108,
+      "discount": 10,
+      "productAmount": 108,
+      "paidAmount": 98
+    },
+    {
+      "orderId": "CP00051",
+      "month": "2026-10",
+      "date": "2026-10-13",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810005754",
+      "phone": "13810005754",
+      "nickname": "糖糖42",
+      "products": [
+        {
+          "name": "贝果",
+          "qty": 1
+        }
+      ],
+      "receivable": 20,
+      "discount": 8.0,
+      "productAmount": 20,
+      "paidAmount": 12.0
+    },
+    {
+      "orderId": "CP00052",
+      "month": "2026-02",
+      "date": "2026-02-06",
+      "store": "粤海店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810002055",
+      "phone": "13810002055",
+      "nickname": "程程",
+      "products": [
+        {
+          "name": "燕麦拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 32,
+      "discount": 6,
+      "productAmount": 32,
+      "paidAmount": 26
+    },
+    {
+      "orderId": "CP00053",
+      "month": "2026-11",
+      "date": "2026-11-28",
+      "store": "粤海店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810004247",
+      "phone": "13810004247",
+      "nickname": "陈先生",
+      "products": [
+        {
+          "name": "贝果",
+          "qty": 2
+        }
+      ],
+      "receivable": 40,
+      "discount": 10,
+      "productAmount": 40,
+      "paidAmount": 30
+    },
+    {
+      "orderId": "CP00054",
+      "month": "2026-07",
+      "date": "2026-07-18",
+      "store": "粤海店",
+      "coupon": "7日回流券",
+      "customerId": "13810002466",
+      "phone": "13810002466",
+      "nickname": "静静18",
+      "products": [
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 2
+        },
+        {
+          "name": "可颂",
+          "qty": 2
+        }
+      ],
+      "receivable": 100,
+      "discount": 10,
+      "productAmount": 100,
+      "paidAmount": 90
+    },
+    {
+      "orderId": "CP00055",
+      "month": "2026-01",
+      "date": "2026-01-27",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810005617",
+      "phone": "13810005617",
+      "nickname": "晓雯41",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 2
+        },
+        {
+          "name": "抹茶拿铁",
+          "qty": 1
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 1
+        }
+      ],
+      "receivable": 125,
+      "discount": 8,
+      "productAmount": 125,
+      "paidAmount": 117
+    },
+    {
+      "orderId": "CP00056",
+      "month": "2026-03",
+      "date": "2026-03-18",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810002055",
+      "phone": "13810002055",
+      "nickname": "程程",
+      "products": [
+        {
+          "name": "可颂",
+          "qty": 1
+        }
+      ],
+      "receivable": 18,
+      "discount": 7.2,
+      "productAmount": 18,
+      "paidAmount": 10.8
+    },
+    {
+      "orderId": "CP00057",
+      "month": "2026-05",
+      "date": "2026-05-17",
+      "store": "粤海店",
+      "coupon": "新客立减8元",
+      "customerId": "13810006713",
+      "phone": "13810006713",
+      "nickname": "小周",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 1
+        }
+      ],
+      "receivable": 30,
+      "discount": 10,
+      "productAmount": 30,
+      "paidAmount": 20
+    },
+    {
+      "orderId": "CP00058",
+      "month": "2026-02",
+      "date": "2026-02-26",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810003562",
+      "phone": "13810003562",
+      "nickname": "小鱼",
+      "products": [
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 1
+        }
+      ],
+      "receivable": 24,
+      "discount": 9.6,
+      "productAmount": 24,
+      "paidAmount": 14.4
+    },
+    {
+      "orderId": "CP00059",
+      "month": "2026-08",
+      "date": "2026-08-09",
+      "store": "华侨城店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810004384",
+      "phone": "13810004384",
+      "nickname": "老张",
+      "products": [
+        {
+          "name": "课堂饮品预约",
+          "qty": 2
+        }
+      ],
+      "receivable": 70,
+      "discount": 8,
+      "productAmount": 70,
+      "paidAmount": 62
+    },
+    {
+      "orderId": "CP00060",
+      "month": "2026-04",
+      "date": "2026-04-05",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810004384",
+      "phone": "13810004384",
+      "nickname": "老张",
+      "products": [
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 2
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 2
+        },
+        {
+          "name": "燕麦拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 166,
+      "discount": 12,
+      "productAmount": 166,
+      "paidAmount": 154
+    },
+    {
+      "orderId": "CP00061",
+      "month": "2026-10",
+      "date": "2026-10-20",
+      "store": "华侨城店",
+      "coupon": "满25减5券",
+      "customerId": "13810000000",
+      "phone": "13810000000",
+      "nickname": "阿聪",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 1
+        }
+      ],
+      "receivable": 30,
+      "discount": 5,
+      "productAmount": 30,
+      "paidAmount": 25
+    },
+    {
+      "orderId": "CP00062",
+      "month": "2026-08",
+      "date": "2026-08-19",
+      "store": "粤海店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810007535",
+      "phone": "13810007535",
+      "nickname": "陈先生",
+      "products": [
+        {
+          "name": "热可可",
+          "qty": 2
+        },
+        {
+          "name": "燕麦拿铁",
+          "qty": 2
+        },
+        {
+          "name": "美式咖啡",
+          "qty": 1
+        }
+      ],
+      "receivable": 138,
+      "discount": 5,
+      "productAmount": 138,
+      "paidAmount": 133
+    },
+    {
+      "orderId": "CP00063",
+      "month": "2026-06",
+      "date": "2026-06-16",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810006713",
+      "phone": "13810006713",
+      "nickname": "小周",
+      "products": [
+        {
+          "name": "可颂",
+          "qty": 2
+        },
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 1
+        }
+      ],
+      "receivable": 68,
+      "discount": 8,
+      "productAmount": 68,
+      "paidAmount": 60
+    },
+    {
+      "orderId": "CP00064",
+      "month": "2026-07",
+      "date": "2026-07-24",
+      "store": "粤海店",
+      "coupon": "7日回流券",
+      "customerId": "13810004384",
+      "phone": "13810004384",
+      "nickname": "老张",
+      "products": [
+        {
+          "name": "课堂饮品预约",
+          "qty": 2
+        },
+        {
+          "name": "贝果",
+          "qty": 1
+        }
+      ],
+      "receivable": 90,
+      "discount": 10,
+      "productAmount": 90,
+      "paidAmount": 80
+    },
+    {
+      "orderId": "CP00065",
+      "month": "2026-12",
+      "date": "2026-12-05",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810004658",
+      "phone": "13810004658",
+      "nickname": "小周",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 2
+        }
+      ],
+      "receivable": 60,
+      "discount": 5,
+      "productAmount": 60,
+      "paidAmount": 55
+    },
+    {
+      "orderId": "CP00066",
+      "month": "2026-03",
+      "date": "2026-03-01",
+      "store": "粤海店",
+      "coupon": "新客立减8元",
+      "customerId": "13810005480",
+      "phone": "13810005480",
+      "nickname": "程程",
+      "products": [
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        },
+        {
+          "name": "美式咖啡",
+          "qty": 1
+        }
+      ],
+      "receivable": 58,
+      "discount": 12,
+      "productAmount": 58,
+      "paidAmount": 46
+    },
+    {
+      "orderId": "CP00067",
+      "month": "2026-02",
+      "date": "2026-02-06",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810001507",
+      "phone": "13810001507",
+      "nickname": "小鱼",
+      "products": [
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 2
+        },
+        {
+          "name": "生椰拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 102,
+      "discount": 10,
+      "productAmount": 102,
+      "paidAmount": 92
+    },
+    {
+      "orderId": "CP00068",
+      "month": "2026-01",
+      "date": "2026-01-21",
+      "store": "粤海店",
+      "coupon": "7日回流券",
+      "customerId": "13810006987",
+      "phone": "13810006987",
+      "nickname": "Momo",
+      "products": [
+        {
+          "name": "可颂",
+          "qty": 2
+        }
+      ],
+      "receivable": 36,
+      "discount": 12,
+      "productAmount": 36,
+      "paidAmount": 24
+    },
+    {
+      "orderId": "CP00069",
+      "month": "2026-03",
+      "date": "2026-03-03",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810008083",
+      "phone": "13810008083",
+      "nickname": "Momo",
+      "products": [
+        {
+          "name": "抹茶拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 30,
+      "discount": 8,
+      "productAmount": 30,
+      "paidAmount": 22
+    },
+    {
+      "orderId": "CP00070",
+      "month": "2026-10",
+      "date": "2026-10-06",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810000959",
+      "phone": "13810000959",
+      "nickname": "老张",
+      "products": [
+        {
+          "name": "贝果",
+          "qty": 2
+        },
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 1
+        },
+        {
+          "name": "卡布奇诺",
+          "qty": 1
+        }
+      ],
+      "receivable": 100,
+      "discount": 10,
+      "productAmount": 100,
+      "paidAmount": 90
+    },
+    {
+      "orderId": "CP00071",
+      "month": "2026-11",
+      "date": "2026-11-02",
+      "store": "粤海店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810002740",
+      "phone": "13810002740",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "卡布奇诺",
+          "qty": 2
+        },
+        {
+          "name": "抹茶拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 86,
+      "discount": 5,
+      "productAmount": 86,
+      "paidAmount": 81
+    },
+    {
+      "orderId": "CP00072",
+      "month": "2026-01",
+      "date": "2026-01-21",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810001370",
+      "phone": "13810001370",
+      "nickname": "阿May10",
+      "products": [
+        {
+          "name": "热可可",
+          "qty": 1
+        },
+        {
+          "name": "燕麦拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 58,
+      "discount": 5,
+      "productAmount": 58,
+      "paidAmount": 53
+    },
+    {
+      "orderId": "CP00073",
+      "month": "2026-07",
+      "date": "2026-07-12",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810001644",
+      "phone": "13810001644",
+      "nickname": "Daisy",
+      "products": [
+        {
+          "name": "抹茶拿铁",
+          "qty": 2
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 1
+        }
+      ],
+      "receivable": 95,
+      "discount": 6,
+      "productAmount": 95,
+      "paidAmount": 89
+    },
+    {
+      "orderId": "CP00074",
+      "month": "2026-04",
+      "date": "2026-04-19",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810004384",
+      "phone": "13810004384",
+      "nickname": "老张",
+      "products": [
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 2
+        },
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 108,
+      "discount": 6,
+      "productAmount": 108,
+      "paidAmount": 102
+    },
+    {
+      "orderId": "CP00075",
+      "month": "2026-10",
+      "date": "2026-10-03",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810001781",
+      "phone": "13810001781",
+      "nickname": "豪仔",
+      "products": [
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 2
+        },
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 2
+        }
+      ],
+      "receivable": 136,
+      "discount": 8,
+      "productAmount": 136,
+      "paidAmount": 128
+    },
+    {
+      "orderId": "CP00076",
+      "month": "2026-05",
+      "date": "2026-05-23",
+      "store": "粤海店",
+      "coupon": "新客立减8元",
+      "customerId": "13810001096",
+      "phone": "13810001096",
+      "nickname": "安安",
+      "products": [
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 60,
+      "discount": 8,
+      "productAmount": 60,
+      "paidAmount": 52
+    },
+    {
+      "orderId": "CP00077",
+      "month": "2026-12",
+      "date": "2026-12-17",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810003973",
+      "phone": "13810003973",
+      "nickname": "Daisy",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 1
+        },
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 2
+        },
+        {
+          "name": "美式咖啡",
+          "qty": 1
+        }
+      ],
+      "receivable": 100,
+      "discount": 8,
+      "productAmount": 100,
+      "paidAmount": 92
+    },
+    {
+      "orderId": "CP00078",
+      "month": "2026-05",
+      "date": "2026-05-15",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810002740",
+      "phone": "13810002740",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "拿铁咖啡",
+          "qty": 2
+        },
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 1
+        },
+        {
+          "name": "卡布奇诺",
+          "qty": 1
+        }
+      ],
+      "receivable": 116,
+      "discount": 6,
+      "productAmount": 116,
+      "paidAmount": 110
+    },
+    {
+      "orderId": "CP00079",
+      "month": "2026-01",
+      "date": "2026-01-23",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810005069",
+      "phone": "13810005069",
+      "nickname": "Momo",
+      "products": [
+        {
+          "name": "贝果",
+          "qty": 1
+        },
+        {
+          "name": "抹茶拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 80,
+      "discount": 12,
+      "productAmount": 80,
+      "paidAmount": 68
+    },
+    {
+      "orderId": "CP00080",
+      "month": "2026-08",
+      "date": "2026-08-01",
+      "store": "粤海店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810001507",
+      "phone": "13810001507",
+      "nickname": "小鱼",
+      "products": [
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 1
+        }
+      ],
+      "receivable": 71,
+      "discount": 12,
+      "productAmount": 71,
+      "paidAmount": 59
+    },
+    {
+      "orderId": "CP00081",
+      "month": "2026-11",
+      "date": "2026-11-21",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810007535",
+      "phone": "13810007535",
+      "nickname": "陈先生",
+      "products": [
+        {
+          "name": "拿铁咖啡",
+          "qty": 1
+        },
+        {
+          "name": "卡布奇诺",
+          "qty": 2
+        }
+      ],
+      "receivable": 84,
+      "discount": 6,
+      "productAmount": 84,
+      "paidAmount": 78
+    },
+    {
+      "orderId": "CP00082",
+      "month": "2026-01",
+      "date": "2026-01-27",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810000685",
+      "phone": "13810000685",
+      "nickname": "王女士",
+      "products": [
+        {
+          "name": "热可可",
+          "qty": 1
+        }
+      ],
+      "receivable": 26,
+      "discount": 6,
+      "productAmount": 26,
+      "paidAmount": 20
+    },
+    {
+      "orderId": "CP00083",
+      "month": "2026-11",
+      "date": "2026-11-17",
+      "store": "华侨城店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810006713",
+      "phone": "13810006713",
+      "nickname": "小周",
+      "products": [
+        {
+          "name": "抹茶拿铁",
+          "qty": 1
+        },
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        },
+        {
+          "name": "贝果",
+          "qty": 2
+        }
+      ],
+      "receivable": 106,
+      "discount": 8,
+      "productAmount": 106,
+      "paidAmount": 98
+    },
+    {
+      "orderId": "CP00084",
+      "month": "2026-11",
+      "date": "2026-11-25",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810000685",
+      "phone": "13810000685",
+      "nickname": "王女士",
+      "products": [
+        {
+          "name": "卡布奇诺",
+          "qty": 1
+        }
+      ],
+      "receivable": 28,
+      "discount": 10,
+      "productAmount": 28,
+      "paidAmount": 18
+    },
+    {
+      "orderId": "CP00085",
+      "month": "2026-12",
+      "date": "2026-12-18",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810002329",
+      "phone": "13810002329",
+      "nickname": "老张",
+      "products": [
+        {
+          "name": "美式咖啡",
+          "qty": 1
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 1
+        }
+      ],
+      "receivable": 57,
+      "discount": 5,
+      "productAmount": 57,
+      "paidAmount": 52
+    },
+    {
+      "orderId": "CP00086",
+      "month": "2026-11",
+      "date": "2026-11-12",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810002192",
+      "phone": "13810002192",
+      "nickname": "嘉豪",
+      "products": [
+        {
+          "name": "热可可",
+          "qty": 2
+        }
+      ],
+      "receivable": 52,
+      "discount": 10,
+      "productAmount": 52,
+      "paidAmount": 42
+    },
+    {
+      "orderId": "CP00087",
+      "month": "2026-12",
+      "date": "2026-12-26",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810002740",
+      "phone": "13810002740",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 64,
+      "discount": 12,
+      "productAmount": 64,
+      "paidAmount": 52
+    },
+    {
+      "orderId": "CP00088",
+      "month": "2026-09",
+      "date": "2026-09-25",
+      "store": "粤海店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810006850",
+      "phone": "13810006850",
+      "nickname": "小鱼",
+      "products": [
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 1
+        }
+      ],
+      "receivable": 24,
+      "discount": 8,
+      "productAmount": 24,
+      "paidAmount": 16
+    },
+    {
+      "orderId": "CP00089",
+      "month": "2026-07",
+      "date": "2026-07-28",
+      "store": "华侨城店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810005206",
+      "phone": "13810005206",
+      "nickname": "王女士38",
+      "products": [
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        }
+      ],
+      "receivable": 36,
+      "discount": 12,
+      "productAmount": 36,
+      "paidAmount": 24
+    },
+    {
+      "orderId": "CP00090",
+      "month": "2026-05",
+      "date": "2026-05-13",
+      "store": "华侨城店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810000959",
+      "phone": "13810000959",
+      "nickname": "老张",
+      "products": [
+        {
+          "name": "抹茶拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 30,
+      "discount": 8,
+      "productAmount": 30,
+      "paidAmount": 22
+    },
+    {
+      "orderId": "CP00091",
+      "month": "2026-10",
+      "date": "2026-10-18",
+      "store": "粤海店",
+      "coupon": "新客立减8元",
+      "customerId": "13810001233",
+      "phone": "13810001233",
+      "nickname": "程程9",
+      "products": [
+        {
+          "name": "卡布奇诺",
+          "qty": 1
+        }
+      ],
+      "receivable": 28,
+      "discount": 11.2,
+      "productAmount": 28,
+      "paidAmount": 16.8
+    },
+    {
+      "orderId": "CP00092",
+      "month": "2026-07",
+      "date": "2026-07-18",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810001370",
+      "phone": "13810001370",
+      "nickname": "阿May10",
+      "products": [
+        {
+          "name": "可颂",
+          "qty": 1
+        },
+        {
+          "name": "抹茶拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 48,
+      "discount": 5,
+      "productAmount": 48,
+      "paidAmount": 43
+    },
+    {
+      "orderId": "CP00093",
+      "month": "2026-02",
+      "date": "2026-02-08",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810001781",
+      "phone": "13810001781",
+      "nickname": "豪仔",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 2
+        },
+        {
+          "name": "拿铁咖啡",
+          "qty": 2
+        }
+      ],
+      "receivable": 116,
+      "discount": 6,
+      "productAmount": 116,
+      "paidAmount": 110
+    },
+    {
+      "orderId": "CP00094",
+      "month": "2026-03",
+      "date": "2026-03-22",
+      "store": "粤海店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810000548",
+      "phone": "13810000548",
+      "nickname": "陈先生",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 1
+        },
+        {
+          "name": "生椰拿铁",
+          "qty": 1
+        },
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 1
+        }
+      ],
+      "receivable": 84,
+      "discount": 8,
+      "productAmount": 84,
+      "paidAmount": 76
+    },
+    {
+      "orderId": "CP00095",
+      "month": "2026-09",
+      "date": "2026-09-07",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810000959",
+      "phone": "13810000959",
+      "nickname": "老张",
+      "products": [
+        {
+          "name": "抹茶拿铁",
+          "qty": 1
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 1
+        },
+        {
+          "name": "澳白",
+          "qty": 1
+        }
+      ],
+      "receivable": 95,
+      "discount": 5,
+      "productAmount": 95,
+      "paidAmount": 90
+    },
+    {
+      "orderId": "CP00096",
+      "month": "2026-11",
+      "date": "2026-11-20",
+      "store": "粤海店",
+      "coupon": "新客立减8元",
+      "customerId": "13810003836",
+      "phone": "13810003836",
+      "nickname": "小林28",
+      "products": [
+        {
+          "name": "生椰拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 30,
+      "discount": 8,
+      "productAmount": 30,
+      "paidAmount": 22
+    },
+    {
+      "orderId": "CP00097",
+      "month": "2026-11",
+      "date": "2026-11-05",
+      "store": "华侨城店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810007946",
+      "phone": "13810007946",
+      "nickname": "嘉豪58",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 2
+        },
+        {
+          "name": "燕麦拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 92,
+      "discount": 6,
+      "productAmount": 92,
+      "paidAmount": 86
+    },
+    {
+      "orderId": "CP00098",
+      "month": "2026-01",
+      "date": "2026-01-26",
+      "store": "华侨城店",
+      "coupon": "满25减5券",
+      "customerId": "13810005069",
+      "phone": "13810005069",
+      "nickname": "Momo",
+      "products": [
+        {
+          "name": "卡布奇诺",
+          "qty": 1
+        },
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 1
+        }
+      ],
+      "receivable": 52,
+      "discount": 5,
+      "productAmount": 52,
+      "paidAmount": 47
+    },
+    {
+      "orderId": "CP00099",
+      "month": "2026-11",
+      "date": "2026-11-15",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810005206",
+      "phone": "13810005206",
+      "nickname": "王女士38",
+      "products": [
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 1
+        }
+      ],
+      "receivable": 32,
+      "discount": 12,
+      "productAmount": 32,
+      "paidAmount": 20
+    },
+    {
+      "orderId": "CP00100",
+      "month": "2026-07",
+      "date": "2026-07-18",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810006987",
+      "phone": "13810006987",
+      "nickname": "Momo",
+      "products": [
+        {
+          "name": "抹茶拿铁",
+          "qty": 1
+        },
+        {
+          "name": "可颂",
+          "qty": 2
+        }
+      ],
+      "receivable": 66,
+      "discount": 12,
+      "productAmount": 66,
+      "paidAmount": 54
+    },
+    {
+      "orderId": "CP00101",
+      "month": "2026-06",
+      "date": "2026-06-01",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810003425",
+      "phone": "13810003425",
+      "nickname": "Momo25",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 1
+        },
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        },
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 126,
+      "discount": 10,
+      "productAmount": 126,
+      "paidAmount": 116
+    },
+    {
+      "orderId": "CP00102",
+      "month": "2026-02",
+      "date": "2026-02-26",
+      "store": "粤海店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810007809",
+      "phone": "13810007809",
+      "nickname": "陈先生57",
+      "products": [
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 1
+        },
+        {
+          "name": "拿铁咖啡",
+          "qty": 1
+        }
+      ],
+      "receivable": 60,
+      "discount": 10,
+      "productAmount": 60,
+      "paidAmount": 50
+    },
+    {
+      "orderId": "CP00103",
+      "month": "2026-12",
+      "date": "2026-12-05",
+      "store": "粤海店",
+      "coupon": "新客立减8元",
+      "customerId": "13810001233",
+      "phone": "13810001233",
+      "nickname": "程程9",
+      "products": [
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        },
+        {
+          "name": "燕麦拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 92,
+      "discount": 5,
+      "productAmount": 92,
+      "paidAmount": 87
+    },
+    {
+      "orderId": "CP00104",
+      "month": "2026-10",
+      "date": "2026-10-14",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810007261",
+      "phone": "13810007261",
+      "nickname": "程程",
+      "products": [
+        {
+          "name": "抹茶拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 60,
+      "discount": 8,
+      "productAmount": 60,
+      "paidAmount": 52
+    },
+    {
+      "orderId": "CP00105",
+      "month": "2026-06",
+      "date": "2026-06-15",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810003699",
+      "phone": "13810003699",
+      "nickname": "小鱼",
+      "products": [
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 2
+        },
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 1
+        }
+      ],
+      "receivable": 96,
+      "discount": 10,
+      "productAmount": 96,
+      "paidAmount": 86
+    },
+    {
+      "orderId": "CP00106",
+      "month": "2026-09",
+      "date": "2026-09-21",
+      "store": "粤海店",
+      "coupon": "新客立减8元",
+      "customerId": "13810000000",
+      "phone": "13810000000",
+      "nickname": "阿聪",
+      "products": [
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 1
+        },
+        {
+          "name": "燕麦拿铁",
+          "qty": 2
+        },
+        {
+          "name": "卡布奇诺",
+          "qty": 1
+        }
+      ],
+      "receivable": 124,
+      "discount": 5,
+      "productAmount": 124,
+      "paidAmount": 119
+    },
+    {
+      "orderId": "CP00107",
+      "month": "2026-11",
+      "date": "2026-11-25",
+      "store": "粤海店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810002603",
+      "phone": "13810002603",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "抹茶拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 30,
+      "discount": 12.0,
+      "productAmount": 30,
+      "paidAmount": 18.0
+    },
+    {
+      "orderId": "CP00108",
+      "month": "2026-12",
+      "date": "2026-12-19",
+      "store": "粤海店",
+      "coupon": "会员生日券",
+      "customerId": "13810001096",
+      "phone": "13810001096",
+      "nickname": "安安",
+      "products": [
+        {
+          "name": "卡布奇诺",
+          "qty": 1
+        }
+      ],
+      "receivable": 28,
+      "discount": 8,
+      "productAmount": 28,
+      "paidAmount": 20
+    },
+    {
+      "orderId": "CP00109",
+      "month": "2026-12",
+      "date": "2026-12-07",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810005206",
+      "phone": "13810005206",
+      "nickname": "王女士38",
+      "products": [
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 1
+        },
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 2
+        },
+        {
+          "name": "拿铁咖啡",
+          "qty": 2
+        }
+      ],
+      "receivable": 152,
+      "discount": 6,
+      "productAmount": 152,
+      "paidAmount": 146
+    },
+    {
+      "orderId": "CP00110",
+      "month": "2026-01",
+      "date": "2026-01-05",
+      "store": "粤海店",
+      "coupon": "新客立减8元",
+      "customerId": "13810000274",
+      "phone": "13810000274",
+      "nickname": "程程",
+      "products": [
+        {
+          "name": "贝果",
+          "qty": 2
+        },
+        {
+          "name": "芝士蛋糕",
+          "qty": 2
+        }
+      ],
+      "receivable": 96,
+      "discount": 6,
+      "productAmount": 96,
+      "paidAmount": 90
+    },
+    {
+      "orderId": "CP00111",
+      "month": "2026-10",
+      "date": "2026-10-06",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810003288",
+      "phone": "13810003288",
+      "nickname": "糖糖",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 1
+        },
+        {
+          "name": "拿铁咖啡",
+          "qty": 2
+        }
+      ],
+      "receivable": 86,
+      "discount": 8,
+      "productAmount": 86,
+      "paidAmount": 78
+    },
+    {
+      "orderId": "CP00112",
+      "month": "2026-12",
+      "date": "2026-12-10",
+      "store": "粤海店",
+      "coupon": "新客立减8元",
+      "customerId": "13810002466",
+      "phone": "13810002466",
+      "nickname": "静静18",
+      "products": [
+        {
+          "name": "抹茶拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 60,
+      "discount": 8,
+      "productAmount": 60,
+      "paidAmount": 52
+    },
+    {
+      "orderId": "CP00113",
+      "month": "2026-08",
+      "date": "2026-08-17",
+      "store": "粤海店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810000959",
+      "phone": "13810000959",
+      "nickname": "老张",
+      "products": [
+        {
+          "name": "热可可",
+          "qty": 1
+        },
+        {
+          "name": "贝果",
+          "qty": 2
+        },
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 126,
+      "discount": 8,
+      "productAmount": 126,
+      "paidAmount": 118
+    },
+    {
+      "orderId": "CP00114",
+      "month": "2026-06",
+      "date": "2026-06-03",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810001096",
+      "phone": "13810001096",
+      "nickname": "安安",
+      "products": [
+        {
+          "name": "燕麦拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 32,
+      "discount": 5,
+      "productAmount": 32,
+      "paidAmount": 27
+    },
+    {
+      "orderId": "CP00115",
+      "month": "2026-03",
+      "date": "2026-03-26",
+      "store": "华侨城店",
+      "coupon": "满25减5券",
+      "customerId": "13810003151",
+      "phone": "13810003151",
+      "nickname": "安安23",
+      "products": [
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 1
+        }
+      ],
+      "receivable": 24,
+      "discount": 6,
+      "productAmount": 24,
+      "paidAmount": 18
+    },
+    {
+      "orderId": "CP00116",
+      "month": "2026-06",
+      "date": "2026-06-06",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810001918",
+      "phone": "13810001918",
+      "nickname": "程程14",
+      "products": [
+        {
+          "name": "贝果",
+          "qty": 1
+        },
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 2
+        },
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 100,
+      "discount": 8,
+      "productAmount": 100,
+      "paidAmount": 92
+    },
+    {
+      "orderId": "CP00117",
+      "month": "2026-02",
+      "date": "2026-02-25",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810007672",
+      "phone": "13810007672",
+      "nickname": "小周",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 2
+        }
+      ],
+      "receivable": 60,
+      "discount": 8,
+      "productAmount": 60,
+      "paidAmount": 52
+    },
+    {
+      "orderId": "CP00118",
+      "month": "2026-09",
+      "date": "2026-09-27",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810006576",
+      "phone": "13810006576",
+      "nickname": "阿May",
+      "products": [
+        {
+          "name": "热可可",
+          "qty": 1
+        }
+      ],
+      "receivable": 26,
+      "discount": 5,
+      "productAmount": 26,
+      "paidAmount": 21
+    },
+    {
+      "orderId": "CP00119",
+      "month": "2026-11",
+      "date": "2026-11-21",
+      "store": "华侨城店",
+      "coupon": "满25减5券",
+      "customerId": "13810005754",
+      "phone": "13810005754",
+      "nickname": "糖糖42",
+      "products": [
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 60,
+      "discount": 6,
+      "productAmount": 60,
+      "paidAmount": 54
+    },
+    {
+      "orderId": "CP00120",
+      "month": "2026-11",
+      "date": "2026-11-17",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810000274",
+      "phone": "13810000274",
+      "nickname": "程程",
+      "products": [
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        },
+        {
+          "name": "热可可",
+          "qty": 2
+        }
+      ],
+      "receivable": 112,
+      "discount": 10,
+      "productAmount": 112,
+      "paidAmount": 102
+    },
+    {
+      "orderId": "CP00121",
+      "month": "2026-04",
+      "date": "2026-04-12",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810003836",
+      "phone": "13810003836",
+      "nickname": "小林28",
+      "products": [
+        {
+          "name": "课堂饮品预约",
+          "qty": 1
+        },
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 2
+        },
+        {
+          "name": "可颂",
+          "qty": 1
+        }
+      ],
+      "receivable": 117,
+      "discount": 12,
+      "productAmount": 117,
+      "paidAmount": 105
+    },
+    {
+      "orderId": "CP00122",
+      "month": "2026-04",
+      "date": "2026-04-16",
+      "store": "粤海店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810000822",
+      "phone": "13810000822",
+      "nickname": "糖糖",
+      "products": [
+        {
+          "name": "拿铁咖啡",
+          "qty": 1
+        },
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 2
+        }
+      ],
+      "receivable": 100,
+      "discount": 5,
+      "productAmount": 100,
+      "paidAmount": 95
+    },
+    {
+      "orderId": "CP00123",
+      "month": "2026-01",
+      "date": "2026-01-09",
+      "store": "华侨城店",
+      "coupon": "满25减5券",
+      "customerId": "13810004932",
+      "phone": "13810004932",
+      "nickname": "王女士",
+      "products": [
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 2
+        },
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 2
+        }
+      ],
+      "receivable": 128,
+      "discount": 8,
+      "productAmount": 128,
+      "paidAmount": 120
+    },
+    {
+      "orderId": "CP00124",
+      "month": "2026-03",
+      "date": "2026-03-28",
+      "store": "粤海店",
+      "coupon": "新客立减8元",
+      "customerId": "13810002740",
+      "phone": "13810002740",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "美式咖啡",
+          "qty": 2
+        }
+      ],
+      "receivable": 44,
+      "discount": 12,
+      "productAmount": 44,
+      "paidAmount": 32
+    },
+    {
+      "orderId": "CP00125",
+      "month": "2026-04",
+      "date": "2026-04-09",
+      "store": "华侨城店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810001644",
+      "phone": "13810001644",
+      "nickname": "Daisy",
+      "products": [
+        {
+          "name": "拿铁咖啡",
+          "qty": 1
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 2
+        }
+      ],
+      "receivable": 98,
+      "discount": 12,
+      "productAmount": 98,
+      "paidAmount": 86
+    },
+    {
+      "orderId": "CP00126",
+      "month": "2026-07",
+      "date": "2026-07-24",
+      "store": "粤海店",
+      "coupon": "会员生日券",
+      "customerId": "13810004521",
+      "phone": "13810004521",
+      "nickname": "Daisy",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 1
+        },
+        {
+          "name": "卡布奇诺",
+          "qty": 1
+        },
+        {
+          "name": "芝士蛋糕",
+          "qty": 2
+        }
+      ],
+      "receivable": 114,
+      "discount": 6,
+      "productAmount": 114,
+      "paidAmount": 108
+    },
+    {
+      "orderId": "CP00127",
+      "month": "2026-04",
+      "date": "2026-04-10",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810005617",
+      "phone": "13810005617",
+      "nickname": "晓雯41",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 2
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 1
+        },
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 155,
+      "discount": 8,
+      "productAmount": 155,
+      "paidAmount": 147
+    },
+    {
+      "orderId": "CP00128",
+      "month": "2026-04",
+      "date": "2026-04-07",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810003288",
+      "phone": "13810003288",
+      "nickname": "糖糖",
+      "products": [
+        {
+          "name": "芝士蛋糕",
+          "qty": 1
+        },
+        {
+          "name": "热可可",
+          "qty": 1
+        }
+      ],
+      "receivable": 54,
+      "discount": 8,
+      "productAmount": 54,
+      "paidAmount": 46
+    },
+    {
+      "orderId": "CP00129",
+      "month": "2026-05",
+      "date": "2026-05-23",
+      "store": "华侨城店",
+      "coupon": "满25减5券",
+      "customerId": "13810006302",
+      "phone": "13810006302",
+      "nickname": "安安",
+      "products": [
+        {
+          "name": "贝果",
+          "qty": 1
+        }
+      ],
+      "receivable": 20,
+      "discount": 5,
+      "productAmount": 20,
+      "paidAmount": 15
+    },
+    {
+      "orderId": "CP00130",
+      "month": "2026-04",
+      "date": "2026-04-06",
+      "store": "粤海店",
+      "coupon": "会员生日券",
+      "customerId": "13810003425",
+      "phone": "13810003425",
+      "nickname": "Momo25",
+      "products": [
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 1
+        }
+      ],
+      "receivable": 32,
+      "discount": 12,
+      "productAmount": 32,
+      "paidAmount": 20
+    },
+    {
+      "orderId": "CP00131",
+      "month": "2026-10",
+      "date": "2026-10-26",
+      "store": "粤海店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810000137",
+      "phone": "13810000137",
+      "nickname": "王女士",
+      "products": [
+        {
+          "name": "卡布奇诺",
+          "qty": 1
+        },
+        {
+          "name": "澳白",
+          "qty": 1
+        },
+        {
+          "name": "可颂",
+          "qty": 1
+        }
+      ],
+      "receivable": 76,
+      "discount": 6,
+      "productAmount": 76,
+      "paidAmount": 70
+    },
+    {
+      "orderId": "CP00132",
+      "month": "2026-10",
+      "date": "2026-10-04",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810005069",
+      "phone": "13810005069",
+      "nickname": "Momo",
+      "products": [
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 32,
+      "discount": 6,
+      "productAmount": 32,
+      "paidAmount": 26
+    },
+    {
+      "orderId": "CP00133",
+      "month": "2026-12",
+      "date": "2026-12-06",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810005617",
+      "phone": "13810005617",
+      "nickname": "晓雯41",
+      "products": [
+        {
+          "name": "拿铁咖啡",
+          "qty": 2
+        },
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 120,
+      "discount": 10,
+      "productAmount": 120,
+      "paidAmount": 110
+    },
+    {
+      "orderId": "CP00134",
+      "month": "2026-05",
+      "date": "2026-05-24",
+      "store": "粤海店",
+      "coupon": "会员生日券",
+      "customerId": "13810000411",
+      "phone": "13810000411",
+      "nickname": "阿琳",
+      "products": [
+        {
+          "name": "拿铁咖啡",
+          "qty": 2
+        },
+        {
+          "name": "卡布奇诺",
+          "qty": 1
+        },
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        }
+      ],
+      "receivable": 120,
+      "discount": 8,
+      "productAmount": 120,
+      "paidAmount": 112
+    },
+    {
+      "orderId": "CP00135",
+      "month": "2026-06",
+      "date": "2026-06-22",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810005480",
+      "phone": "13810005480",
+      "nickname": "程程",
+      "products": [
+        {
+          "name": "芝士蛋糕",
+          "qty": 1
+        },
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 2
+        }
+      ],
+      "receivable": 76,
+      "discount": 12,
+      "productAmount": 76,
+      "paidAmount": 64
+    },
+    {
+      "orderId": "CP00136",
+      "month": "2026-02",
+      "date": "2026-02-27",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810003014",
+      "phone": "13810003014",
+      "nickname": "Momo",
+      "products": [
+        {
+          "name": "芝士蛋糕",
+          "qty": 1
+        }
+      ],
+      "receivable": 28,
+      "discount": 5,
+      "productAmount": 28,
+      "paidAmount": 23
+    },
+    {
+      "orderId": "CP00137",
+      "month": "2026-11",
+      "date": "2026-11-18",
+      "store": "粤海店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810002740",
+      "phone": "13810002740",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "拿铁咖啡",
+          "qty": 2
+        },
+        {
+          "name": "芝士蛋糕",
+          "qty": 1
+        },
+        {
+          "name": "卡布奇诺",
+          "qty": 1
+        }
+      ],
+      "receivable": 112,
+      "discount": 12,
+      "productAmount": 112,
+      "paidAmount": 100
+    },
+    {
+      "orderId": "CP00138",
+      "month": "2026-03",
+      "date": "2026-03-23",
+      "store": "粤海店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810005617",
+      "phone": "13810005617",
+      "nickname": "晓雯41",
+      "products": [
+        {
+          "name": "生椰拿铁",
+          "qty": 1
+        },
+        {
+          "name": "燕麦拿铁",
+          "qty": 1
+        },
+        {
+          "name": "芝士蛋糕",
+          "qty": 2
+        }
+      ],
+      "receivable": 118,
+      "discount": 10,
+      "productAmount": 118,
+      "paidAmount": 108
+    },
+    {
+      "orderId": "CP00139",
+      "month": "2026-09",
+      "date": "2026-09-02",
+      "store": "华侨城店",
+      "coupon": "满25减5券",
+      "customerId": "13810002466",
+      "phone": "13810002466",
+      "nickname": "静静18",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 2
+        },
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 2
+        },
+        {
+          "name": "生椰拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 154,
+      "discount": 12,
+      "productAmount": 154,
+      "paidAmount": 142
+    },
+    {
+      "orderId": "CP00140",
+      "month": "2026-06",
+      "date": "2026-06-25",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810000411",
+      "phone": "13810000411",
+      "nickname": "阿琳",
+      "products": [
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        },
+        {
+          "name": "美式咖啡",
+          "qty": 2
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 2
+        }
+      ],
+      "receivable": 150,
+      "discount": 5,
+      "productAmount": 150,
+      "paidAmount": 145
+    },
+    {
+      "orderId": "CP00141",
+      "month": "2026-01",
+      "date": "2026-01-12",
+      "store": "粤海店",
+      "coupon": "7日回流券",
+      "customerId": "13810002603",
+      "phone": "13810002603",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "抹茶拿铁",
+          "qty": 1
+        },
+        {
+          "name": "贝果",
+          "qty": 2
+        },
+        {
+          "name": "澳白",
+          "qty": 1
+        }
+      ],
+      "receivable": 100,
+      "discount": 8,
+      "productAmount": 100,
+      "paidAmount": 92
+    },
+    {
+      "orderId": "CP00142",
+      "month": "2026-02",
+      "date": "2026-02-01",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810003425",
+      "phone": "13810003425",
+      "nickname": "Momo25",
+      "products": [
+        {
+          "name": "课堂饮品预约",
+          "qty": 1
+        }
+      ],
+      "receivable": 35,
+      "discount": 10,
+      "productAmount": 35,
+      "paidAmount": 25
+    },
+    {
+      "orderId": "CP00143",
+      "month": "2026-06",
+      "date": "2026-06-22",
+      "store": "华侨城店",
+      "coupon": "满25减5券",
+      "customerId": "13810003836",
+      "phone": "13810003836",
+      "nickname": "小林28",
+      "products": [
+        {
+          "name": "热可可",
+          "qty": 1
+        },
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 2
+        }
+      ],
+      "receivable": 74,
+      "discount": 10,
+      "productAmount": 74,
+      "paidAmount": 64
+    },
+    {
+      "orderId": "CP00144",
+      "month": "2026-11",
+      "date": "2026-11-23",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810008083",
+      "phone": "13810008083",
+      "nickname": "Momo",
+      "products": [
+        {
+          "name": "燕麦拿铁",
+          "qty": 1
+        },
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        },
+        {
+          "name": "澳白",
+          "qty": 1
+        }
+      ],
+      "receivable": 122,
+      "discount": 5,
+      "productAmount": 122,
+      "paidAmount": 117
+    },
+    {
+      "orderId": "CP00145",
+      "month": "2026-11",
+      "date": "2026-11-07",
+      "store": "粤海店",
+      "coupon": "会员生日券",
+      "customerId": "13810007261",
+      "phone": "13810007261",
+      "nickname": "程程",
+      "products": [
+        {
+          "name": "美式咖啡",
+          "qty": 2
+        }
+      ],
+      "receivable": 44,
+      "discount": 10,
+      "productAmount": 44,
+      "paidAmount": 34
+    },
+    {
+      "orderId": "CP00146",
+      "month": "2026-11",
+      "date": "2026-11-16",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810001096",
+      "phone": "13810001096",
+      "nickname": "安安",
+      "products": [
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 1
+        },
+        {
+          "name": "拿铁咖啡",
+          "qty": 1
+        },
+        {
+          "name": "生椰拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 82,
+      "discount": 5,
+      "productAmount": 82,
+      "paidAmount": 77
+    },
+    {
+      "orderId": "CP00147",
+      "month": "2026-02",
+      "date": "2026-02-27",
+      "store": "粤海店",
+      "coupon": "7日回流券",
+      "customerId": "13810001096",
+      "phone": "13810001096",
+      "nickname": "安安",
+      "products": [
+        {
+          "name": "生椰拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 30,
+      "discount": 5,
+      "productAmount": 30,
+      "paidAmount": 25
+    },
+    {
+      "orderId": "CP00148",
+      "month": "2026-04",
+      "date": "2026-04-22",
+      "store": "粤海店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810002740",
+      "phone": "13810002740",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "贝果",
+          "qty": 1
+        },
+        {
+          "name": "燕麦拿铁",
+          "qty": 2
+        },
+        {
+          "name": "芝士蛋糕",
+          "qty": 2
+        }
+      ],
+      "receivable": 140,
+      "discount": 6,
+      "productAmount": 140,
+      "paidAmount": 134
+    },
+    {
+      "orderId": "CP00149",
+      "month": "2026-02",
+      "date": "2026-02-17",
+      "store": "粤海店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810004932",
+      "phone": "13810004932",
+      "nickname": "王女士",
+      "products": [
+        {
+          "name": "卡布奇诺",
+          "qty": 1
+        }
+      ],
+      "receivable": 28,
+      "discount": 5,
+      "productAmount": 28,
+      "paidAmount": 23
+    },
+    {
+      "orderId": "CP00150",
+      "month": "2026-06",
+      "date": "2026-06-24",
+      "store": "粤海店",
+      "coupon": "会员生日券",
+      "customerId": "13810002877",
+      "phone": "13810002877",
+      "nickname": "糖糖",
+      "products": [
+        {
+          "name": "课堂饮品预约",
+          "qty": 1
+        },
+        {
+          "name": "美式咖啡",
+          "qty": 1
+        },
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        }
+      ],
+      "receivable": 93,
+      "discount": 10,
+      "productAmount": 93,
+      "paidAmount": 83
+    },
+    {
+      "orderId": "CP00151",
+      "month": "2026-02",
+      "date": "2026-02-11",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810003014",
+      "phone": "13810003014",
+      "nickname": "Momo",
+      "products": [
+        {
+          "name": "燕麦拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 32,
+      "discount": 8,
+      "productAmount": 32,
+      "paidAmount": 24
+    },
+    {
+      "orderId": "CP00152",
+      "month": "2026-12",
+      "date": "2026-12-02",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810007124",
+      "phone": "13810007124",
+      "nickname": "Lily",
+      "products": [
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 1
+        }
+      ],
+      "receivable": 24,
+      "discount": 9.6,
+      "productAmount": 24,
+      "paidAmount": 14.4
+    },
+    {
+      "orderId": "CP00153",
+      "month": "2026-10",
+      "date": "2026-10-08",
+      "store": "粤海店",
+      "coupon": "新客立减8元",
+      "customerId": "13810000274",
+      "phone": "13810000274",
+      "nickname": "程程",
+      "products": [
+        {
+          "name": "贝果",
+          "qty": 1
+        },
+        {
+          "name": "可颂",
+          "qty": 1
+        }
+      ],
+      "receivable": 38,
+      "discount": 6,
+      "productAmount": 38,
+      "paidAmount": 32
+    },
+    {
+      "orderId": "CP00154",
+      "month": "2026-02",
+      "date": "2026-02-05",
+      "store": "粤海店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810002055",
+      "phone": "13810002055",
+      "nickname": "程程",
+      "products": [
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        },
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 2
+        }
+      ],
+      "receivable": 124,
+      "discount": 6,
+      "productAmount": 124,
+      "paidAmount": 118
+    },
+    {
+      "orderId": "CP00155",
+      "month": "2026-07",
+      "date": "2026-07-01",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810004110",
+      "phone": "13810004110",
+      "nickname": "糖糖30",
+      "products": [
+        {
+          "name": "美式咖啡",
+          "qty": 2
+        }
+      ],
+      "receivable": 44,
+      "discount": 5,
+      "productAmount": 44,
+      "paidAmount": 39
+    },
+    {
+      "orderId": "CP00156",
+      "month": "2026-10",
+      "date": "2026-10-06",
+      "store": "粤海店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810002055",
+      "phone": "13810002055",
+      "nickname": "程程",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 1
+        }
+      ],
+      "receivable": 30,
+      "discount": 5,
+      "productAmount": 30,
+      "paidAmount": 25
+    },
+    {
+      "orderId": "CP00157",
+      "month": "2026-07",
+      "date": "2026-07-13",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810003151",
+      "phone": "13810003151",
+      "nickname": "安安23",
+      "products": [
+        {
+          "name": "热可可",
+          "qty": 1
+        }
+      ],
+      "receivable": 26,
+      "discount": 6,
+      "productAmount": 26,
+      "paidAmount": 20
+    },
+    {
+      "orderId": "CP00158",
+      "month": "2026-05",
+      "date": "2026-05-13",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810007672",
+      "phone": "13810007672",
+      "nickname": "小周",
+      "products": [
+        {
+          "name": "卡布奇诺",
+          "qty": 1
+        }
+      ],
+      "receivable": 28,
+      "discount": 6,
+      "productAmount": 28,
+      "paidAmount": 22
+    },
+    {
+      "orderId": "CP00159",
+      "month": "2026-05",
+      "date": "2026-05-07",
+      "store": "华侨城店",
+      "coupon": "满25减5券",
+      "customerId": "13810007809",
+      "phone": "13810007809",
+      "nickname": "陈先生57",
+      "products": [
+        {
+          "name": "芝士蛋糕",
+          "qty": 1
+        }
+      ],
+      "receivable": 28,
+      "discount": 10,
+      "productAmount": 28,
+      "paidAmount": 18
+    },
+    {
+      "orderId": "CP00160",
+      "month": "2026-02",
+      "date": "2026-02-26",
+      "store": "粤海店",
+      "coupon": "会员生日券",
+      "customerId": "13810002466",
+      "phone": "13810002466",
+      "nickname": "静静18",
+      "products": [
+        {
+          "name": "芝士蛋糕",
+          "qty": 2
+        },
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 1
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 2
+        }
+      ],
+      "receivable": 158,
+      "discount": 10,
+      "productAmount": 158,
+      "paidAmount": 148
+    },
+    {
+      "orderId": "CP00161",
+      "month": "2026-03",
+      "date": "2026-03-15",
+      "store": "华侨城店",
+      "coupon": "满25减5券",
+      "customerId": "13810001370",
+      "phone": "13810001370",
+      "nickname": "阿May10",
+      "products": [
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 2
+        },
+        {
+          "name": "抹茶拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 124,
+      "discount": 6,
+      "productAmount": 124,
+      "paidAmount": 118
+    },
+    {
+      "orderId": "CP00162",
+      "month": "2026-07",
+      "date": "2026-07-28",
+      "store": "粤海店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810005754",
+      "phone": "13810005754",
+      "nickname": "糖糖42",
+      "products": [
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 2
+        },
+        {
+          "name": "抹茶拿铁",
+          "qty": 2
+        },
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 188,
+      "discount": 12,
+      "productAmount": 188,
+      "paidAmount": 176
+    },
+    {
+      "orderId": "CP00163",
+      "month": "2026-06",
+      "date": "2026-06-09",
+      "store": "华侨城店",
+      "coupon": "满25减5券",
+      "customerId": "13810003699",
+      "phone": "13810003699",
+      "nickname": "小鱼",
+      "products": [
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 2
+        },
+        {
+          "name": "芝士蛋糕",
+          "qty": 2
+        },
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 1
+        }
+      ],
+      "receivable": 152,
+      "discount": 12,
+      "productAmount": 152,
+      "paidAmount": 140
+    },
+    {
+      "orderId": "CP00164",
+      "month": "2026-03",
+      "date": "2026-03-15",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810002603",
+      "phone": "13810002603",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 2
+        },
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        },
+        {
+          "name": "贝果",
+          "qty": 1
+        }
+      ],
+      "receivable": 128,
+      "discount": 8,
+      "productAmount": 128,
+      "paidAmount": 120
+    },
+    {
+      "orderId": "CP00165",
+      "month": "2026-08",
+      "date": "2026-08-16",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810004110",
+      "phone": "13810004110",
+      "nickname": "糖糖30",
+      "products": [
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 1
+        },
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 2
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 1
+        }
+      ],
+      "receivable": 131,
+      "discount": 10,
+      "productAmount": 131,
+      "paidAmount": 121
+    },
+    {
+      "orderId": "CP00166",
+      "month": "2026-04",
+      "date": "2026-04-12",
+      "store": "粤海店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810000000",
+      "phone": "13810000000",
+      "nickname": "阿聪",
+      "products": [
+        {
+          "name": "美式咖啡",
+          "qty": 1
+        },
+        {
+          "name": "芝士蛋糕",
+          "qty": 1
+        }
+      ],
+      "receivable": 50,
+      "discount": 5,
+      "productAmount": 50,
+      "paidAmount": 45
+    },
+    {
+      "orderId": "CP00167",
+      "month": "2026-11",
+      "date": "2026-11-07",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810004247",
+      "phone": "13810004247",
+      "nickname": "陈先生",
+      "products": [
+        {
+          "name": "拿铁咖啡",
+          "qty": 1
+        },
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        },
+        {
+          "name": "热可可",
+          "qty": 2
+        }
+      ],
+      "receivable": 140,
+      "discount": 6,
+      "productAmount": 140,
+      "paidAmount": 134
+    },
+    {
+      "orderId": "CP00168",
+      "month": "2026-05",
+      "date": "2026-05-04",
+      "store": "粤海店",
+      "coupon": "新客立减8元",
+      "customerId": "13810003699",
+      "phone": "13810003699",
+      "nickname": "小鱼",
+      "products": [
+        {
+          "name": "可颂",
+          "qty": 2
+        }
+      ],
+      "receivable": 36,
+      "discount": 6,
+      "productAmount": 36,
+      "paidAmount": 30
+    },
+    {
+      "orderId": "CP00169",
+      "month": "2026-03",
+      "date": "2026-03-21",
+      "store": "华侨城店",
+      "coupon": "满25减5券",
+      "customerId": "13810005754",
+      "phone": "13810005754",
+      "nickname": "糖糖42",
+      "products": [
+        {
+          "name": "课堂饮品预约",
+          "qty": 2
+        },
+        {
+          "name": "美式咖啡",
+          "qty": 1
+        },
+        {
+          "name": "抹茶拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 152,
+      "discount": 10,
+      "productAmount": 152,
+      "paidAmount": 142
+    },
+    {
+      "orderId": "CP00170",
+      "month": "2026-04",
+      "date": "2026-04-03",
+      "store": "粤海店",
+      "coupon": "新客立减8元",
+      "customerId": "13810006028",
+      "phone": "13810006028",
+      "nickname": "王女士44",
+      "products": [
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 2
+        }
+      ],
+      "receivable": 48,
+      "discount": 6,
+      "productAmount": 48,
+      "paidAmount": 42
+    },
+    {
+      "orderId": "CP00171",
+      "month": "2026-02",
+      "date": "2026-02-03",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810008083",
+      "phone": "13810008083",
+      "nickname": "Momo",
+      "products": [
+        {
+          "name": "芝士蛋糕",
+          "qty": 1
+        }
+      ],
+      "receivable": 28,
+      "discount": 5,
+      "productAmount": 28,
+      "paidAmount": 23
+    },
+    {
+      "orderId": "CP00172",
+      "month": "2026-03",
+      "date": "2026-03-09",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810005069",
+      "phone": "13810005069",
+      "nickname": "Momo",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 1
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 2
+        }
+      ],
+      "receivable": 100,
+      "discount": 10,
+      "productAmount": 100,
+      "paidAmount": 90
+    },
+    {
+      "orderId": "CP00173",
+      "month": "2026-08",
+      "date": "2026-08-25",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810000137",
+      "phone": "13810000137",
+      "nickname": "王女士",
+      "products": [
+        {
+          "name": "燕麦拿铁",
+          "qty": 2
+        },
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 1
+        },
+        {
+          "name": "美式咖啡",
+          "qty": 1
+        }
+      ],
+      "receivable": 110,
+      "discount": 5,
+      "productAmount": 110,
+      "paidAmount": 105
+    },
+    {
+      "orderId": "CP00174",
+      "month": "2026-04",
+      "date": "2026-04-22",
+      "store": "粤海店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810006302",
+      "phone": "13810006302",
+      "nickname": "安安",
+      "products": [
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        },
+        {
+          "name": "拿铁咖啡",
+          "qty": 2
+        },
+        {
+          "name": "可颂",
+          "qty": 1
+        }
+      ],
+      "receivable": 134,
+      "discount": 5,
+      "productAmount": 134,
+      "paidAmount": 129
+    },
+    {
+      "orderId": "CP00175",
+      "month": "2026-02",
+      "date": "2026-02-10",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810006439",
+      "phone": "13810006439",
+      "nickname": "阿May",
+      "products": [
+        {
+          "name": "可颂",
+          "qty": 1
+        },
+        {
+          "name": "抹茶拿铁",
+          "qty": 2
+        },
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        }
+      ],
+      "receivable": 114,
+      "discount": 8,
+      "productAmount": 114,
+      "paidAmount": 106
+    },
+    {
+      "orderId": "CP00176",
+      "month": "2026-09",
+      "date": "2026-09-01",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810007809",
+      "phone": "13810007809",
+      "nickname": "陈先生57",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 1
+        },
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 1
+        },
+        {
+          "name": "拿铁咖啡",
+          "qty": 1
+        }
+      ],
+      "receivable": 90,
+      "discount": 12,
+      "productAmount": 90,
+      "paidAmount": 78
+    },
+    {
+      "orderId": "CP00177",
+      "month": "2026-09",
+      "date": "2026-09-06",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810004658",
+      "phone": "13810004658",
+      "nickname": "小周",
+      "products": [
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 2
+        },
+        {
+          "name": "可颂",
+          "qty": 1
+        },
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 146,
+      "discount": 5,
+      "productAmount": 146,
+      "paidAmount": 141
+    },
+    {
+      "orderId": "CP00178",
+      "month": "2026-07",
+      "date": "2026-07-08",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810001644",
+      "phone": "13810001644",
+      "nickname": "Daisy",
+      "products": [
+        {
+          "name": "抹茶拿铁",
+          "qty": 1
+        },
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 1
+        },
+        {
+          "name": "热可可",
+          "qty": 1
+        }
+      ],
+      "receivable": 88,
+      "discount": 6,
+      "productAmount": 88,
+      "paidAmount": 82
+    },
+    {
+      "orderId": "CP00179",
+      "month": "2026-07",
+      "date": "2026-07-01",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810004384",
+      "phone": "13810004384",
+      "nickname": "老张",
+      "products": [
+        {
+          "name": "美式咖啡",
+          "qty": 2
+        }
+      ],
+      "receivable": 44,
+      "discount": 8,
+      "productAmount": 44,
+      "paidAmount": 36
+    },
+    {
+      "orderId": "CP00180",
+      "month": "2026-09",
+      "date": "2026-09-17",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810006165",
+      "phone": "13810006165",
+      "nickname": "小鱼45",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 1
+        },
+        {
+          "name": "燕麦拿铁",
+          "qty": 2
+        },
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 154,
+      "discount": 6,
+      "productAmount": 154,
+      "paidAmount": 148
+    },
+    {
+      "orderId": "CP00181",
+      "month": "2026-11",
+      "date": "2026-11-09",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810001233",
+      "phone": "13810001233",
+      "nickname": "程程9",
+      "products": [
+        {
+          "name": "可颂",
+          "qty": 1
+        }
+      ],
+      "receivable": 18,
+      "discount": 7.2,
+      "productAmount": 18,
+      "paidAmount": 10.8
+    },
+    {
+      "orderId": "CP00182",
+      "month": "2026-02",
+      "date": "2026-02-12",
+      "store": "华侨城店",
+      "coupon": "满25减5券",
+      "customerId": "13810005754",
+      "phone": "13810005754",
+      "nickname": "糖糖42",
+      "products": [
+        {
+          "name": "抹茶拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 30,
+      "discount": 8,
+      "productAmount": 30,
+      "paidAmount": 22
+    },
+    {
+      "orderId": "CP00183",
+      "month": "2026-11",
+      "date": "2026-11-21",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810000137",
+      "phone": "13810000137",
+      "nickname": "王女士",
+      "products": [
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 1
+        },
+        {
+          "name": "贝果",
+          "qty": 2
+        },
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        }
+      ],
+      "receivable": 108,
+      "discount": 10,
+      "productAmount": 108,
+      "paidAmount": 98
+    },
+    {
+      "orderId": "CP00184",
+      "month": "2026-04",
+      "date": "2026-04-09",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810002740",
+      "phone": "13810002740",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "热可可",
+          "qty": 2
+        },
+        {
+          "name": "抹茶拿铁",
+          "qty": 2
+        },
+        {
+          "name": "澳白",
+          "qty": 1
+        }
+      ],
+      "receivable": 142,
+      "discount": 5,
+      "productAmount": 142,
+      "paidAmount": 137
+    },
+    {
+      "orderId": "CP00185",
+      "month": "2026-06",
+      "date": "2026-06-10",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810003699",
+      "phone": "13810003699",
+      "nickname": "小鱼",
+      "products": [
+        {
+          "name": "拿铁咖啡",
+          "qty": 2
+        },
+        {
+          "name": "贝果",
+          "qty": 1
+        }
+      ],
+      "receivable": 76,
+      "discount": 10,
+      "productAmount": 76,
+      "paidAmount": 66
+    },
+    {
+      "orderId": "CP00186",
+      "month": "2026-06",
+      "date": "2026-06-23",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810005343",
+      "phone": "13810005343",
+      "nickname": "阿琳39",
+      "products": [
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        }
+      ],
+      "receivable": 36,
+      "discount": 10,
+      "productAmount": 36,
+      "paidAmount": 26
+    },
+    {
+      "orderId": "CP00187",
+      "month": "2026-08",
+      "date": "2026-08-16",
+      "store": "粤海店",
+      "coupon": "新客立减8元",
+      "customerId": "13810002603",
+      "phone": "13810002603",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "卡布奇诺",
+          "qty": 2
+        }
+      ],
+      "receivable": 56,
+      "discount": 6,
+      "productAmount": 56,
+      "paidAmount": 50
+    },
+    {
+      "orderId": "CP00188",
+      "month": "2026-03",
+      "date": "2026-03-19",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810002603",
+      "phone": "13810002603",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "热可可",
+          "qty": 1
+        }
+      ],
+      "receivable": 26,
+      "discount": 10.4,
+      "productAmount": 26,
+      "paidAmount": 15.6
+    },
+    {
+      "orderId": "CP00189",
+      "month": "2026-12",
+      "date": "2026-12-04",
+      "store": "粤海店",
+      "coupon": "新客立减8元",
+      "customerId": "13810003562",
+      "phone": "13810003562",
+      "nickname": "小鱼",
+      "products": [
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        }
+      ],
+      "receivable": 36,
+      "discount": 10,
+      "productAmount": 36,
+      "paidAmount": 26
+    },
+    {
+      "orderId": "CP00190",
+      "month": "2026-04",
+      "date": "2026-04-04",
+      "store": "粤海店",
+      "coupon": "会员生日券",
+      "customerId": "13810003014",
+      "phone": "13810003014",
+      "nickname": "Momo",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 2
+        },
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        },
+        {
+          "name": "拿铁咖啡",
+          "qty": 2
+        }
+      ],
+      "receivable": 152,
+      "discount": 8,
+      "productAmount": 152,
+      "paidAmount": 144
+    },
+    {
+      "orderId": "CP00191",
+      "month": "2026-05",
+      "date": "2026-05-03",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810001644",
+      "phone": "13810001644",
+      "nickname": "Daisy",
+      "products": [
+        {
+          "name": "燕麦拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 64,
+      "discount": 6,
+      "productAmount": 64,
+      "paidAmount": 58
+    },
+    {
+      "orderId": "CP00192",
+      "month": "2026-01",
+      "date": "2026-01-01",
+      "store": "华侨城店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810004110",
+      "phone": "13810004110",
+      "nickname": "糖糖30",
+      "products": [
+        {
+          "name": "抹茶拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 30,
+      "discount": 8,
+      "productAmount": 30,
+      "paidAmount": 22
+    },
+    {
+      "orderId": "CP00193",
+      "month": "2026-05",
+      "date": "2026-05-22",
+      "store": "粤海店",
+      "coupon": "新客立减8元",
+      "customerId": "13810004658",
+      "phone": "13810004658",
+      "nickname": "小周",
+      "products": [
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 2
+        },
+        {
+          "name": "卡布奇诺",
+          "qty": 2
+        }
+      ],
+      "receivable": 186,
+      "discount": 5,
+      "productAmount": 186,
+      "paidAmount": 181
+    },
+    {
+      "orderId": "CP00194",
+      "month": "2026-09",
+      "date": "2026-09-26",
+      "store": "粤海店",
+      "coupon": "满25减5券",
+      "customerId": "13810000411",
+      "phone": "13810000411",
+      "nickname": "阿琳",
+      "products": [
+        {
+          "name": "贝果",
+          "qty": 2
+        },
+        {
+          "name": "芝士蛋糕",
+          "qty": 1
+        },
+        {
+          "name": "生椰拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 128,
+      "discount": 12,
+      "productAmount": 128,
+      "paidAmount": 116
+    },
+    {
+      "orderId": "CP00195",
+      "month": "2026-01",
+      "date": "2026-01-15",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810002603",
+      "phone": "13810002603",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "抹茶拿铁",
+          "qty": 2
+        },
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 1
+        }
+      ],
+      "receivable": 92,
+      "discount": 8,
+      "productAmount": 92,
+      "paidAmount": 84
+    },
+    {
+      "orderId": "CP00196",
+      "month": "2026-08",
+      "date": "2026-08-19",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810007398",
+      "phone": "13810007398",
+      "nickname": "Momo54",
+      "products": [
+        {
+          "name": "抹茶拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 60,
+      "discount": 10,
+      "productAmount": 60,
+      "paidAmount": 50
+    },
+    {
+      "orderId": "CP00197",
+      "month": "2026-10",
+      "date": "2026-10-03",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810003151",
+      "phone": "13810003151",
+      "nickname": "安安23",
+      "products": [
+        {
+          "name": "燕麦拿铁",
+          "qty": 1
+        },
+        {
+          "name": "芝士蛋糕",
+          "qty": 1
+        }
+      ],
+      "receivable": 60,
+      "discount": 10,
+      "productAmount": 60,
+      "paidAmount": 50
+    },
+    {
+      "orderId": "CP00198",
+      "month": "2026-08",
+      "date": "2026-08-27",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810006028",
+      "phone": "13810006028",
+      "nickname": "王女士44",
+      "products": [
+        {
+          "name": "燕麦拿铁",
+          "qty": 2
+        },
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 2
+        }
+      ],
+      "receivable": 128,
+      "discount": 10,
+      "productAmount": 128,
+      "paidAmount": 118
+    },
+    {
+      "orderId": "CP00199",
+      "month": "2026-10",
+      "date": "2026-10-23",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810002603",
+      "phone": "13810002603",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "可颂",
+          "qty": 2
+        },
+        {
+          "name": "生椰拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 66,
+      "discount": 5,
+      "productAmount": 66,
+      "paidAmount": 61
+    },
+    {
+      "orderId": "CP00200",
+      "month": "2026-06",
+      "date": "2026-06-02",
+      "store": "华侨城店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810000411",
+      "phone": "13810000411",
+      "nickname": "阿琳",
+      "products": [
+        {
+          "name": "美式咖啡",
+          "qty": 2
+        },
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        },
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 2
+        }
+      ],
+      "receivable": 144,
+      "discount": 10,
+      "productAmount": 144,
+      "paidAmount": 134
+    },
+    {
+      "orderId": "CP00201",
+      "month": "2026-07",
+      "date": "2026-07-25",
+      "store": "粤海店",
+      "coupon": "会员生日券",
+      "customerId": "13810003836",
+      "phone": "13810003836",
+      "nickname": "小林28",
+      "products": [
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 1
+        },
+        {
+          "name": "澳白",
+          "qty": 2
+        }
+      ],
+      "receivable": 92,
+      "discount": 12,
+      "productAmount": 92,
+      "paidAmount": 80
+    },
+    {
+      "orderId": "CP00202",
+      "month": "2026-09",
+      "date": "2026-09-10",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810005617",
+      "phone": "13810005617",
+      "nickname": "晓雯41",
+      "products": [
+        {
+          "name": "燕麦拿铁",
+          "qty": 1
+        },
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 64,
+      "discount": 5,
+      "productAmount": 64,
+      "paidAmount": 59
+    },
+    {
+      "orderId": "CP00203",
+      "month": "2026-12",
+      "date": "2026-12-27",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810005617",
+      "phone": "13810005617",
+      "nickname": "晓雯41",
+      "products": [
+        {
+          "name": "拿铁咖啡",
+          "qty": 1
+        }
+      ],
+      "receivable": 28,
+      "discount": 6,
+      "productAmount": 28,
+      "paidAmount": 22
+    },
+    {
+      "orderId": "CP00204",
+      "month": "2026-07",
+      "date": "2026-07-01",
+      "store": "华侨城店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810003973",
+      "phone": "13810003973",
+      "nickname": "Daisy",
+      "products": [
+        {
+          "name": "卡布奇诺",
+          "qty": 2
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 2
+        }
+      ],
+      "receivable": 126,
+      "discount": 10,
+      "productAmount": 126,
+      "paidAmount": 116
+    },
+    {
+      "orderId": "CP00205",
+      "month": "2026-06",
+      "date": "2026-06-13",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810006439",
+      "phone": "13810006439",
+      "nickname": "阿May",
+      "products": [
+        {
+          "name": "课堂饮品预约",
+          "qty": 2
+        }
+      ],
+      "receivable": 70,
+      "discount": 10,
+      "productAmount": 70,
+      "paidAmount": 60
+    },
+    {
+      "orderId": "CP00206",
+      "month": "2026-06",
+      "date": "2026-06-03",
+      "store": "粤海店",
+      "coupon": "会员生日券",
+      "customerId": "13810004384",
+      "phone": "13810004384",
+      "nickname": "老张",
+      "products": [
+        {
+          "name": "芝士蛋糕",
+          "qty": 2
+        }
+      ],
+      "receivable": 56,
+      "discount": 10,
+      "productAmount": 56,
+      "paidAmount": 46
+    },
+    {
+      "orderId": "CP00207",
+      "month": "2026-03",
+      "date": "2026-03-27",
+      "store": "粤海店",
+      "coupon": "会员生日券",
+      "customerId": "13810004795",
+      "phone": "13810004795",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "生椰拿铁",
+          "qty": 1
+        },
+        {
+          "name": "贝果",
+          "qty": 1
+        },
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 2
+        }
+      ],
+      "receivable": 122,
+      "discount": 10,
+      "productAmount": 122,
+      "paidAmount": 112
+    },
+    {
+      "orderId": "CP00208",
+      "month": "2026-11",
+      "date": "2026-11-01",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810006439",
+      "phone": "13810006439",
+      "nickname": "阿May",
+      "products": [
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 2
+        },
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 2
+        }
+      ],
+      "receivable": 120,
+      "discount": 5,
+      "productAmount": 120,
+      "paidAmount": 115
+    },
+    {
+      "orderId": "CP00209",
+      "month": "2026-02",
+      "date": "2026-02-03",
+      "store": "粤海店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810003973",
+      "phone": "13810003973",
+      "nickname": "Daisy",
+      "products": [
+        {
+          "name": "课堂饮品预约",
+          "qty": 2
+        },
+        {
+          "name": "热可可",
+          "qty": 2
+        },
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 1
+        }
+      ],
+      "receivable": 154,
+      "discount": 5,
+      "productAmount": 154,
+      "paidAmount": 149
+    },
+    {
+      "orderId": "CP00210",
+      "month": "2026-07",
+      "date": "2026-07-06",
+      "store": "华侨城店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810000959",
+      "phone": "13810000959",
+      "nickname": "老张",
+      "products": [
+        {
+          "name": "抹茶拿铁",
+          "qty": 1
+        }
+      ],
+      "receivable": 30,
+      "discount": 5,
+      "productAmount": 30,
+      "paidAmount": 25
+    },
+    {
+      "orderId": "CP00211",
+      "month": "2026-02",
+      "date": "2026-02-26",
+      "store": "华侨城店",
+      "coupon": "7日回流券",
+      "customerId": "13810003562",
+      "phone": "13810003562",
+      "nickname": "小鱼",
+      "products": [
+        {
+          "name": "课堂饮品预约",
+          "qty": 2
+        },
+        {
+          "name": "可颂",
+          "qty": 1
+        },
+        {
+          "name": "卡布奇诺",
+          "qty": 1
+        }
+      ],
+      "receivable": 116,
+      "discount": 12,
+      "productAmount": 116,
+      "paidAmount": 104
+    },
+    {
+      "orderId": "CP00212",
+      "month": "2026-09",
+      "date": "2026-09-02",
+      "store": "粤海店",
+      "coupon": "第二杯半价券",
+      "customerId": "13810001507",
+      "phone": "13810001507",
+      "nickname": "小鱼",
+      "products": [
+        {
+          "name": "芝士蛋糕",
+          "qty": 2
+        },
+        {
+          "name": "鸡翅薯条套餐",
+          "qty": 1
+        }
+      ],
+      "receivable": 92,
+      "discount": 10,
+      "productAmount": 92,
+      "paidAmount": 82
+    },
+    {
+      "orderId": "CP00213",
+      "month": "2026-11",
+      "date": "2026-11-16",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810000959",
+      "phone": "13810000959",
+      "nickname": "老张",
+      "products": [
+        {
+          "name": "热可可",
+          "qty": 2
+        },
+        {
+          "name": "课堂饮品预约",
+          "qty": 2
+        }
+      ],
+      "receivable": 122,
+      "discount": 8,
+      "productAmount": 122,
+      "paidAmount": 114
+    },
+    {
+      "orderId": "CP00214",
+      "month": "2026-06",
+      "date": "2026-06-18",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810002740",
+      "phone": "13810002740",
+      "nickname": "阿杰",
+      "products": [
+        {
+          "name": "课堂饮品预约",
+          "qty": 1
+        },
+        {
+          "name": "桂花乌龙拿铁",
+          "qty": 1
+        },
+        {
+          "name": "卡布奇诺",
+          "qty": 2
+        }
+      ],
+      "receivable": 123,
+      "discount": 6,
+      "productAmount": 123,
+      "paidAmount": 117
+    },
+    {
+      "orderId": "CP00215",
+      "month": "2026-05",
+      "date": "2026-05-24",
+      "store": "粤海店",
+      "coupon": "咖啡+轻食组合券",
+      "customerId": "13810001781",
+      "phone": "13810001781",
+      "nickname": "豪仔",
+      "products": [
+        {
+          "name": "卡布奇诺",
+          "qty": 2
+        },
+        {
+          "name": "燕麦拿铁",
+          "qty": 2
+        }
+      ],
+      "receivable": 120,
+      "discount": 5,
+      "productAmount": 120,
+      "paidAmount": 115
+    },
+    {
+      "orderId": "CP00216",
+      "month": "2026-12",
+      "date": "2026-12-14",
+      "store": "粤海店",
+      "coupon": "新客立减8元",
+      "customerId": "13810004658",
+      "phone": "13810004658",
+      "nickname": "小周",
+      "products": [
+        {
+          "name": "贝果",
+          "qty": 2
+        },
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 2
+        },
+        {
+          "name": "芝士蛋糕",
+          "qty": 1
+        }
+      ],
+      "receivable": 132,
+      "discount": 10,
+      "productAmount": 132,
+      "paidAmount": 122
+    },
+    {
+      "orderId": "CP00217",
+      "month": "2026-09",
+      "date": "2026-09-12",
+      "store": "华侨城店",
+      "coupon": "新客立减8元",
+      "customerId": "13810006439",
+      "phone": "13810006439",
+      "nickname": "阿May",
+      "products": [
+        {
+          "name": "可颂",
+          "qty": 1
+        }
+      ],
+      "receivable": 18,
+      "discount": 7.2,
+      "productAmount": 18,
+      "paidAmount": 10.8
+    },
+    {
+      "orderId": "CP00218",
+      "month": "2026-09",
+      "date": "2026-09-11",
+      "store": "粤海店",
+      "coupon": "7日回流券",
+      "customerId": "13810003425",
+      "phone": "13810003425",
+      "nickname": "Momo25",
+      "products": [
+        {
+          "name": "芝士蛋糕",
+          "qty": 2
+        },
+        {
+          "name": "澳白",
+          "qty": 1
+        }
+      ],
+      "receivable": 86,
+      "discount": 12,
+      "productAmount": 86,
+      "paidAmount": 74
+    },
+    {
+      "orderId": "CP00219",
+      "month": "2026-11",
+      "date": "2026-11-11",
+      "store": "粤海店",
+      "coupon": "7日回流券",
+      "customerId": "13810000274",
+      "phone": "13810000274",
+      "nickname": "程程",
+      "products": [
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 2
+        },
+        {
+          "name": "美式咖啡",
+          "qty": 1
+        }
+      ],
+      "receivable": 86,
+      "discount": 8,
+      "productAmount": 86,
+      "paidAmount": 78
+    },
+    {
+      "orderId": "CP00220",
+      "month": "2026-12",
+      "date": "2026-12-27",
+      "store": "华侨城店",
+      "coupon": "会员生日券",
+      "customerId": "13810003151",
+      "phone": "13810003151",
+      "nickname": "安安23",
+      "products": [
+        {
+          "name": "澳白",
+          "qty": 2
+        },
+        {
+          "name": "冰摇柠檬茶",
+          "qty": 2
+        },
+        {
+          "name": "焦糖玛奇朵",
+          "qty": 1
+        }
+      ],
+      "receivable": 140,
+      "discount": 10,
+      "productAmount": 140,
+      "paidAmount": 130
+    }
+  ],
+  "customers": [
+    {
+      "id": "13810000000",
+      "phone": "13810000000",
+      "nickname": "阿聪",
+      "couponOrders": 3,
+      "couponDiscount": 15,
+      "couponProductAmount": 204,
+      "couponPaidAmount": 189,
+      "coupons": [
+        "新客立减8元",
+        "满25减5券",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 4,
+      "dailyProductAmount": 155.93,
+      "dailyPaidAmount": 153.42,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810000137",
+      "phone": "13810000137",
+      "nickname": "王女士",
+      "couponOrders": 3,
+      "couponDiscount": 21,
+      "couponProductAmount": 294,
+      "couponPaidAmount": 273,
+      "coupons": [
+        "7日回流券",
+        "咖啡+轻食组合券"
+      ],
+      "dailyOrders": 9,
+      "dailyProductAmount": 280.2,
+      "dailyPaidAmount": 258.53,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810000274",
+      "phone": "13810000274",
+      "nickname": "程程",
+      "couponOrders": 6,
+      "couponDiscount": 50,
+      "couponProductAmount": 520,
+      "couponPaidAmount": 470,
+      "coupons": [
+        "7日回流券",
+        "新客立减8元",
+        "满25减5券"
+      ],
+      "dailyOrders": 14,
+      "dailyProductAmount": 258.96,
+      "dailyPaidAmount": 222.87,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810000411",
+      "phone": "13810000411",
+      "nickname": "阿琳",
+      "couponOrders": 5,
+      "couponDiscount": 43.8,
+      "couponProductAmount": 564,
+      "couponPaidAmount": 520.2,
+      "coupons": [
+        "会员生日券",
+        "咖啡+轻食组合券",
+        "满25减5券"
+      ],
+      "dailyOrders": 5,
+      "dailyProductAmount": 123.22,
+      "dailyPaidAmount": 112.34,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810000548",
+      "phone": "13810000548",
+      "nickname": "陈先生",
+      "couponOrders": 2,
+      "couponDiscount": 13,
+      "couponProductAmount": 176,
+      "couponPaidAmount": 163,
+      "coupons": [
+        "第二杯半价券"
+      ],
+      "dailyOrders": 13,
+      "dailyProductAmount": 306.66,
+      "dailyPaidAmount": 274.64,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810000685",
+      "phone": "13810000685",
+      "nickname": "王女士",
+      "couponOrders": 4,
+      "couponDiscount": 32,
+      "couponProductAmount": 382,
+      "couponPaidAmount": 350,
+      "coupons": [
+        "7日回流券",
+        "会员生日券",
+        "满25减5券"
+      ],
+      "dailyOrders": 7,
+      "dailyProductAmount": 213.71,
+      "dailyPaidAmount": 202.68,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810000822",
+      "phone": "13810000822",
+      "nickname": "糖糖",
+      "couponOrders": 2,
+      "couponDiscount": 10,
+      "couponProductAmount": 164,
+      "couponPaidAmount": 154,
+      "coupons": [
+        "7日回流券",
+        "咖啡+轻食组合券"
+      ],
+      "dailyOrders": 7,
+      "dailyProductAmount": 226.68,
+      "dailyPaidAmount": 219.36,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810000959",
+      "phone": "13810000959",
+      "nickname": "老张",
+      "couponOrders": 6,
+      "couponDiscount": 44,
+      "couponProductAmount": 503,
+      "couponPaidAmount": 459,
+      "coupons": [
+        "7日回流券",
+        "会员生日券",
+        "咖啡+轻食组合券",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 6,
+      "dailyProductAmount": 140.34,
+      "dailyPaidAmount": 134.96,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810001096",
+      "phone": "13810001096",
+      "nickname": "安安",
+      "couponOrders": 7,
+      "couponDiscount": 51,
+      "couponProductAmount": 358,
+      "couponPaidAmount": 307,
+      "coupons": [
+        "7日回流券",
+        "会员生日券",
+        "咖啡+轻食组合券",
+        "新客立减8元",
+        "满25减5券"
+      ],
+      "dailyOrders": 5,
+      "dailyProductAmount": 102.2,
+      "dailyPaidAmount": 92.77,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810001233",
+      "phone": "13810001233",
+      "nickname": "程程9",
+      "couponOrders": 5,
+      "couponDiscount": 39.4,
+      "couponProductAmount": 334,
+      "couponPaidAmount": 294.6,
+      "coupons": [
+        "会员生日券",
+        "新客立减8元",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 0,
+      "dailyProductAmount": 0.0,
+      "dailyPaidAmount": 0.0,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810001370",
+      "phone": "13810001370",
+      "nickname": "阿May10",
+      "couponOrders": 4,
+      "couponDiscount": 22,
+      "couponProductAmount": 394,
+      "couponPaidAmount": 372,
+      "coupons": [
+        "咖啡+轻食组合券",
+        "新客立减8元",
+        "满25减5券"
+      ],
+      "dailyOrders": 5,
+      "dailyProductAmount": 136.16,
+      "dailyPaidAmount": 116.54,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810001507",
+      "phone": "13810001507",
+      "nickname": "小鱼",
+      "couponOrders": 3,
+      "couponDiscount": 32,
+      "couponProductAmount": 265,
+      "couponPaidAmount": 233,
+      "coupons": [
+        "咖啡+轻食组合券",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 8,
+      "dailyProductAmount": 215.47,
+      "dailyPaidAmount": 194.09,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810001644",
+      "phone": "13810001644",
+      "nickname": "Daisy",
+      "couponOrders": 4,
+      "couponDiscount": 30,
+      "couponProductAmount": 345,
+      "couponPaidAmount": 315,
+      "coupons": [
+        "会员生日券",
+        "满25减5券",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 4,
+      "dailyProductAmount": 117.14,
+      "dailyPaidAmount": 102.28,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810001781",
+      "phone": "13810001781",
+      "nickname": "豪仔",
+      "couponOrders": 3,
+      "couponDiscount": 19,
+      "couponProductAmount": 372,
+      "couponPaidAmount": 353,
+      "coupons": [
+        "7日回流券",
+        "咖啡+轻食组合券"
+      ],
+      "dailyOrders": 9,
+      "dailyProductAmount": 303.12,
+      "dailyPaidAmount": 290.89,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810001918",
+      "phone": "13810001918",
+      "nickname": "程程14",
+      "couponOrders": 2,
+      "couponDiscount": 15.2,
+      "couponProductAmount": 118,
+      "couponPaidAmount": 102.8,
+      "coupons": [
+        "会员生日券",
+        "新客立减8元"
+      ],
+      "dailyOrders": 2,
+      "dailyProductAmount": 51.01,
+      "dailyPaidAmount": 49.52,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810002055",
+      "phone": "13810002055",
+      "nickname": "程程",
+      "couponOrders": 4,
+      "couponDiscount": 24.2,
+      "couponProductAmount": 204,
+      "couponPaidAmount": 179.8,
+      "coupons": [
+        "咖啡+轻食组合券",
+        "满25减5券"
+      ],
+      "dailyOrders": 8,
+      "dailyProductAmount": 272.7,
+      "dailyPaidAmount": 266.53,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810002192",
+      "phone": "13810002192",
+      "nickname": "嘉豪",
+      "couponOrders": 1,
+      "couponDiscount": 10,
+      "couponProductAmount": 52,
+      "couponPaidAmount": 42,
+      "coupons": [
+        "满25减5券"
+      ],
+      "dailyOrders": 6,
+      "dailyProductAmount": 117.45,
+      "dailyPaidAmount": 108.64,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810002329",
+      "phone": "13810002329",
+      "nickname": "老张",
+      "couponOrders": 2,
+      "couponDiscount": 17,
+      "couponProductAmount": 109,
+      "couponPaidAmount": 92,
+      "coupons": [
+        "7日回流券",
+        "会员生日券"
+      ],
+      "dailyOrders": 13,
+      "dailyProductAmount": 421.55,
+      "dailyPaidAmount": 417.57,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810002466",
+      "phone": "13810002466",
+      "nickname": "静静18",
+      "couponOrders": 4,
+      "couponDiscount": 40,
+      "couponProductAmount": 472,
+      "couponPaidAmount": 432,
+      "coupons": [
+        "7日回流券",
+        "会员生日券",
+        "新客立减8元",
+        "满25减5券"
+      ],
+      "dailyOrders": 3,
+      "dailyProductAmount": 56.6,
+      "dailyPaidAmount": 49.65,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810002603",
+      "phone": "13810002603",
+      "nickname": "阿杰",
+      "couponOrders": 8,
+      "couponDiscount": 62.4,
+      "couponProductAmount": 592,
+      "couponPaidAmount": 529.6,
+      "coupons": [
+        "7日回流券",
+        "会员生日券",
+        "咖啡+轻食组合券",
+        "新客立减8元",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 2,
+      "dailyProductAmount": 41.04,
+      "dailyPaidAmount": 36.09,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810002740",
+      "phone": "13810002740",
+      "nickname": "阿杰",
+      "couponOrders": 8,
+      "couponDiscount": 64,
+      "couponProductAmount": 827,
+      "couponPaidAmount": 763,
+      "coupons": [
+        "7日回流券",
+        "会员生日券",
+        "咖啡+轻食组合券",
+        "新客立减8元",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 14,
+      "dailyProductAmount": 538.02,
+      "dailyPaidAmount": 529.28,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810002877",
+      "phone": "13810002877",
+      "nickname": "糖糖",
+      "couponOrders": 1,
+      "couponDiscount": 10,
+      "couponProductAmount": 93,
+      "couponPaidAmount": 83,
+      "coupons": [
+        "会员生日券"
+      ],
+      "dailyOrders": 6,
+      "dailyProductAmount": 195.55,
+      "dailyPaidAmount": 192.15,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810003014",
+      "phone": "13810003014",
+      "nickname": "Momo",
+      "couponOrders": 3,
+      "couponDiscount": 21,
+      "couponProductAmount": 212,
+      "couponPaidAmount": 191,
+      "coupons": [
+        "会员生日券",
+        "新客立减8元"
+      ],
+      "dailyOrders": 11,
+      "dailyProductAmount": 383.22,
+      "dailyPaidAmount": 365.07,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810003151",
+      "phone": "13810003151",
+      "nickname": "安安23",
+      "couponOrders": 7,
+      "couponDiscount": 60,
+      "couponProductAmount": 516,
+      "couponPaidAmount": 456,
+      "coupons": [
+        "7日回流券",
+        "会员生日券",
+        "满25减5券",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 12,
+      "dailyProductAmount": 311.53,
+      "dailyPaidAmount": 289.04,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810003288",
+      "phone": "13810003288",
+      "nickname": "糖糖",
+      "couponOrders": 4,
+      "couponDiscount": 32,
+      "couponProductAmount": 313,
+      "couponPaidAmount": 281,
+      "coupons": [
+        "7日回流券",
+        "会员生日券",
+        "咖啡+轻食组合券",
+        "新客立减8元"
+      ],
+      "dailyOrders": 0,
+      "dailyProductAmount": 0.0,
+      "dailyPaidAmount": 0.0,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810003425",
+      "phone": "13810003425",
+      "nickname": "Momo25",
+      "couponOrders": 4,
+      "couponDiscount": 44,
+      "couponProductAmount": 279,
+      "couponPaidAmount": 235,
+      "coupons": [
+        "7日回流券",
+        "会员生日券",
+        "咖啡+轻食组合券"
+      ],
+      "dailyOrders": 7,
+      "dailyProductAmount": 270.06,
+      "dailyPaidAmount": 252.25,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810003562",
+      "phone": "13810003562",
+      "nickname": "小鱼",
+      "couponOrders": 4,
+      "couponDiscount": 41.6,
+      "couponProductAmount": 284,
+      "couponPaidAmount": 242.4,
+      "coupons": [
+        "7日回流券",
+        "新客立减8元",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 7,
+      "dailyProductAmount": 213.78,
+      "dailyPaidAmount": 193.29,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810003699",
+      "phone": "13810003699",
+      "nickname": "小鱼",
+      "couponOrders": 4,
+      "couponDiscount": 38,
+      "couponProductAmount": 360,
+      "couponPaidAmount": 322,
+      "coupons": [
+        "7日回流券",
+        "新客立减8元",
+        "满25减5券"
+      ],
+      "dailyOrders": 11,
+      "dailyProductAmount": 303.04,
+      "dailyPaidAmount": 291.73,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810003836",
+      "phone": "13810003836",
+      "nickname": "小林28",
+      "couponOrders": 4,
+      "couponDiscount": 42,
+      "couponProductAmount": 313,
+      "couponPaidAmount": 271,
+      "coupons": [
+        "会员生日券",
+        "新客立减8元",
+        "满25减5券"
+      ],
+      "dailyOrders": 9,
+      "dailyProductAmount": 183.72,
+      "dailyPaidAmount": 174.81,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810003973",
+      "phone": "13810003973",
+      "nickname": "Daisy",
+      "couponOrders": 4,
+      "couponDiscount": 31,
+      "couponProductAmount": 452,
+      "couponPaidAmount": 421,
+      "coupons": [
+        "7日回流券",
+        "咖啡+轻食组合券",
+        "新客立减8元",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 5,
+      "dailyProductAmount": 189.01,
+      "dailyPaidAmount": 182.47,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810004110",
+      "phone": "13810004110",
+      "nickname": "糖糖30",
+      "couponOrders": 3,
+      "couponDiscount": 23,
+      "couponProductAmount": 205,
+      "couponPaidAmount": 182,
+      "coupons": [
+        "7日回流券",
+        "满25减5券",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 3,
+      "dailyProductAmount": 118.12,
+      "dailyPaidAmount": 106.98,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810004247",
+      "phone": "13810004247",
+      "nickname": "陈先生",
+      "couponOrders": 2,
+      "couponDiscount": 16,
+      "couponProductAmount": 180,
+      "couponPaidAmount": 164,
+      "coupons": [
+        "新客立减8元",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 9,
+      "dailyProductAmount": 271.21,
+      "dailyPaidAmount": 245.8,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810004384",
+      "phone": "13810004384",
+      "nickname": "老张",
+      "couponOrders": 8,
+      "couponDiscount": 74,
+      "couponProductAmount": 692,
+      "couponPaidAmount": 618,
+      "coupons": [
+        "7日回流券",
+        "会员生日券",
+        "咖啡+轻食组合券",
+        "满25减5券",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 4,
+      "dailyProductAmount": 150.17,
+      "dailyPaidAmount": 137.43,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810004521",
+      "phone": "13810004521",
+      "nickname": "Daisy",
+      "couponOrders": 1,
+      "couponDiscount": 6,
+      "couponProductAmount": 114,
+      "couponPaidAmount": 108,
+      "coupons": [
+        "会员生日券"
+      ],
+      "dailyOrders": 12,
+      "dailyProductAmount": 499.42,
+      "dailyPaidAmount": 479.16,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810004658",
+      "phone": "13810004658",
+      "nickname": "小周",
+      "couponOrders": 4,
+      "couponDiscount": 25,
+      "couponProductAmount": 524,
+      "couponPaidAmount": 499,
+      "coupons": [
+        "新客立减8元",
+        "满25减5券"
+      ],
+      "dailyOrders": 7,
+      "dailyProductAmount": 194.36,
+      "dailyPaidAmount": 192.01,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810004795",
+      "phone": "13810004795",
+      "nickname": "阿杰",
+      "couponOrders": 4,
+      "couponDiscount": 29.0,
+      "couponProductAmount": 308,
+      "couponPaidAmount": 279.0,
+      "coupons": [
+        "会员生日券",
+        "新客立减8元",
+        "满25减5券"
+      ],
+      "dailyOrders": 12,
+      "dailyProductAmount": 458.09,
+      "dailyPaidAmount": 407.77,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810004932",
+      "phone": "13810004932",
+      "nickname": "王女士",
+      "couponOrders": 2,
+      "couponDiscount": 13,
+      "couponProductAmount": 156,
+      "couponPaidAmount": 143,
+      "coupons": [
+        "咖啡+轻食组合券",
+        "满25减5券"
+      ],
+      "dailyOrders": 4,
+      "dailyProductAmount": 105.84,
+      "dailyPaidAmount": 104.89,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810005069",
+      "phone": "13810005069",
+      "nickname": "Momo",
+      "couponOrders": 4,
+      "couponDiscount": 33,
+      "couponProductAmount": 264,
+      "couponPaidAmount": 231,
+      "coupons": [
+        "7日回流券",
+        "会员生日券",
+        "新客立减8元",
+        "满25减5券"
+      ],
+      "dailyOrders": 7,
+      "dailyProductAmount": 230.53,
+      "dailyPaidAmount": 201.33,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810005206",
+      "phone": "13810005206",
+      "nickname": "王女士38",
+      "couponOrders": 4,
+      "couponDiscount": 40,
+      "couponProductAmount": 300,
+      "couponPaidAmount": 260,
+      "coupons": [
+        "会员生日券",
+        "咖啡+轻食组合券",
+        "满25减5券",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 10,
+      "dailyProductAmount": 411.41,
+      "dailyPaidAmount": 382.89,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810005343",
+      "phone": "13810005343",
+      "nickname": "阿琳39",
+      "couponOrders": 3,
+      "couponDiscount": 24,
+      "couponProductAmount": 242,
+      "couponPaidAmount": 218,
+      "coupons": [
+        "7日回流券",
+        "咖啡+轻食组合券"
+      ],
+      "dailyOrders": 9,
+      "dailyProductAmount": 352.43,
+      "dailyPaidAmount": 332.53,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810005480",
+      "phone": "13810005480",
+      "nickname": "程程",
+      "couponOrders": 3,
+      "couponDiscount": 36,
+      "couponProductAmount": 242,
+      "couponPaidAmount": 206,
+      "coupons": [
+        "咖啡+轻食组合券",
+        "新客立减8元",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 12,
+      "dailyProductAmount": 496.02,
+      "dailyPaidAmount": 486.11,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810005617",
+      "phone": "13810005617",
+      "nickname": "晓雯41",
+      "couponOrders": 6,
+      "couponDiscount": 47,
+      "couponProductAmount": 610,
+      "couponPaidAmount": 563,
+      "coupons": [
+        "7日回流券",
+        "会员生日券",
+        "咖啡+轻食组合券",
+        "新客立减8元",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 12,
+      "dailyProductAmount": 372.08,
+      "dailyPaidAmount": 317.45,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810005754",
+      "phone": "13810005754",
+      "nickname": "糖糖42",
+      "couponOrders": 8,
+      "couponDiscount": 67.0,
+      "couponProductAmount": 634,
+      "couponPaidAmount": 567.0,
+      "coupons": [
+        "7日回流券",
+        "咖啡+轻食组合券",
+        "新客立减8元",
+        "满25减5券",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 2,
+      "dailyProductAmount": 75.36,
+      "dailyPaidAmount": 68.32,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810005891",
+      "phone": "13810005891",
+      "nickname": "程程43",
+      "couponOrders": 0,
+      "couponDiscount": 0,
+      "couponProductAmount": 0,
+      "couponPaidAmount": 0,
+      "coupons": [],
+      "dailyOrders": 0,
+      "dailyProductAmount": 0.0,
+      "dailyPaidAmount": 0.0,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810006028",
+      "phone": "13810006028",
+      "nickname": "王女士44",
+      "couponOrders": 3,
+      "couponDiscount": 24,
+      "couponProductAmount": 204,
+      "couponPaidAmount": 180,
+      "coupons": [
+        "会员生日券",
+        "新客立减8元",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 12,
+      "dailyProductAmount": 248.91,
+      "dailyPaidAmount": 212.57,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810006165",
+      "phone": "13810006165",
+      "nickname": "小鱼45",
+      "couponOrders": 3,
+      "couponDiscount": 21,
+      "couponProductAmount": 359,
+      "couponPaidAmount": 338,
+      "coupons": [
+        "会员生日券",
+        "满25减5券"
+      ],
+      "dailyOrders": 13,
+      "dailyProductAmount": 447.51,
+      "dailyPaidAmount": 399.43,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810006302",
+      "phone": "13810006302",
+      "nickname": "安安",
+      "couponOrders": 2,
+      "couponDiscount": 10,
+      "couponProductAmount": 154,
+      "couponPaidAmount": 144,
+      "coupons": [
+        "咖啡+轻食组合券",
+        "满25减5券"
+      ],
+      "dailyOrders": 14,
+      "dailyProductAmount": 450.97,
+      "dailyPaidAmount": 402.89,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810006439",
+      "phone": "13810006439",
+      "nickname": "阿May",
+      "couponOrders": 4,
+      "couponDiscount": 30.2,
+      "couponProductAmount": 322,
+      "couponPaidAmount": 291.8,
+      "coupons": [
+        "7日回流券",
+        "会员生日券",
+        "新客立减8元",
+        "满25减5券"
+      ],
+      "dailyOrders": 12,
+      "dailyProductAmount": 326.23,
+      "dailyPaidAmount": 311.58,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810006576",
+      "phone": "13810006576",
+      "nickname": "阿May",
+      "couponOrders": 2,
+      "couponDiscount": 10,
+      "couponProductAmount": 102,
+      "couponPaidAmount": 92,
+      "coupons": [
+        "会员生日券",
+        "满25减5券"
+      ],
+      "dailyOrders": 9,
+      "dailyProductAmount": 175.98,
+      "dailyPaidAmount": 172.97,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810006713",
+      "phone": "13810006713",
+      "nickname": "小周",
+      "couponOrders": 4,
+      "couponDiscount": 31,
+      "couponProductAmount": 304,
+      "couponPaidAmount": 273,
+      "coupons": [
+        "咖啡+轻食组合券",
+        "新客立减8元",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 0,
+      "dailyProductAmount": 0.0,
+      "dailyPaidAmount": 0.0,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810006850",
+      "phone": "13810006850",
+      "nickname": "小鱼",
+      "couponOrders": 1,
+      "couponDiscount": 8,
+      "couponProductAmount": 24,
+      "couponPaidAmount": 16,
+      "coupons": [
+        "咖啡+轻食组合券"
+      ],
+      "dailyOrders": 6,
+      "dailyProductAmount": 179.09,
+      "dailyPaidAmount": 157.45,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810006987",
+      "phone": "13810006987",
+      "nickname": "Momo",
+      "couponOrders": 2,
+      "couponDiscount": 24,
+      "couponProductAmount": 102,
+      "couponPaidAmount": 78,
+      "coupons": [
+        "7日回流券",
+        "咖啡+轻食组合券"
+      ],
+      "dailyOrders": 6,
+      "dailyProductAmount": 137.7,
+      "dailyPaidAmount": 120.52,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810007124",
+      "phone": "13810007124",
+      "nickname": "Lily",
+      "couponOrders": 3,
+      "couponDiscount": 23.6,
+      "couponProductAmount": 152,
+      "couponPaidAmount": 128.4,
+      "coupons": [
+        "7日回流券",
+        "满25减5券"
+      ],
+      "dailyOrders": 3,
+      "dailyProductAmount": 60.31,
+      "dailyPaidAmount": 52.26,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810007261",
+      "phone": "13810007261",
+      "nickname": "程程",
+      "couponOrders": 4,
+      "couponDiscount": 36,
+      "couponProductAmount": 328,
+      "couponPaidAmount": 292,
+      "coupons": [
+        "会员生日券",
+        "新客立减8元",
+        "满25减5券"
+      ],
+      "dailyOrders": 11,
+      "dailyProductAmount": 358.16,
+      "dailyPaidAmount": 304.47,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810007398",
+      "phone": "13810007398",
+      "nickname": "Momo54",
+      "couponOrders": 2,
+      "couponDiscount": 18,
+      "couponProductAmount": 204,
+      "couponPaidAmount": 186,
+      "coupons": [
+        "7日回流券"
+      ],
+      "dailyOrders": 1,
+      "dailyProductAmount": 27.76,
+      "dailyPaidAmount": 23.7,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810007535",
+      "phone": "13810007535",
+      "nickname": "陈先生",
+      "couponOrders": 3,
+      "couponDiscount": 23,
+      "couponProductAmount": 262,
+      "couponPaidAmount": 239,
+      "coupons": [
+        "会员生日券",
+        "新客立减8元",
+        "第二杯半价券"
+      ],
+      "dailyOrders": 7,
+      "dailyProductAmount": 197.88,
+      "dailyPaidAmount": 181.97,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810007672",
+      "phone": "13810007672",
+      "nickname": "小周",
+      "couponOrders": 2,
+      "couponDiscount": 14,
+      "couponProductAmount": 88,
+      "couponPaidAmount": 74,
+      "coupons": [
+        "新客立减8元",
+        "满25减5券"
+      ],
+      "dailyOrders": 12,
+      "dailyProductAmount": 254.79,
+      "dailyPaidAmount": 218.71,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810007809",
+      "phone": "13810007809",
+      "nickname": "陈先生57",
+      "couponOrders": 5,
+      "couponDiscount": 52,
+      "couponProductAmount": 352,
+      "couponPaidAmount": 300,
+      "coupons": [
+        "7日回流券",
+        "会员生日券",
+        "咖啡+轻食组合券",
+        "满25减5券"
+      ],
+      "dailyOrders": 10,
+      "dailyProductAmount": 255.9,
+      "dailyPaidAmount": 233.3,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810007946",
+      "phone": "13810007946",
+      "nickname": "嘉豪58",
+      "couponOrders": 2,
+      "couponDiscount": 12,
+      "couponProductAmount": 242,
+      "couponPaidAmount": 230,
+      "coupons": [
+        "第二杯半价券"
+      ],
+      "dailyOrders": 9,
+      "dailyProductAmount": 365.35,
+      "dailyPaidAmount": 344.23,
+      "dailyDetails": []
+    },
+    {
+      "id": "13810008083",
+      "phone": "13810008083",
+      "nickname": "Momo",
+      "couponOrders": 5,
+      "couponDiscount": 32,
+      "couponProductAmount": 288,
+      "couponPaidAmount": 256,
+      "coupons": [
+        "7日回流券",
+        "会员生日券",
+        "咖啡+轻食组合券",
+        "新客立减8元"
+      ],
+      "dailyOrders": 2,
+      "dailyProductAmount": 70.33,
+      "dailyPaidAmount": 62.67,
+      "dailyDetails": []
+    }
+  ]
+}

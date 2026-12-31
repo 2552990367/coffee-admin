@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><link rel="icon" href="../favicon.svg" type="image/svg+xml"><script src="real-data-client.js"></script><script src="config.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>吧台店庆营销分析｜日出咖啡馆</title>
+  <link rel="stylesheet" href="styles.css?v=20260908a">
+  <link rel="stylesheet" href="bar-marketing-analysis.css?v=20260929b">
+  <link rel="stylesheet" href="bar-menu-fix.css?v=20260929a">
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brand-mark">☕</span>日出咖啡馆管理平台</div><div class="top-actions"><span class="user-chip">吧台店庆营销分析</span></div></header>
+  <div class="layout">
+  <aside class="sidebar"><div class="nav-title">管理中心</div><a class="nav-link" href="./">⌂　工作台</a><a class="nav-link" href="daily-stock.html">▤　每日出入库</a><a class="nav-link" href="cost-management.html">￥　成本管理</a><a class="nav-link" href="purchase-analysis.html">▣　采购管理</a><a class="nav-link" href="sales-analysis.html">▥　商品销量分析</a><a class="nav-link" href="coupon-analysis.html">◇　优惠券及消费分析</a><a class="nav-link" href="order-analysis.html">▤　课消/吧消分析</a><a class="nav-link" href="recharge-analysis.html">▤　充值数据分析</a><a class="nav-link" href="coffee-card-analysis.html">▦　咖啡卡分析</a><a class="nav-link active" href="bar-marketing-analysis.html">◆　吧台店庆营销分析</a></aside>
+  <main class="main marketing-main">
+    <header class="analysis-header"><div><span class="eyebrow">DATA-DRIVEN CAMPAIGN</span><h1>吧台店庆营销分析</h1><p>用消费、销量、充值与咖啡卡数据，找到各门店真正值得做的增长动作</p></div><span class="date">数据更新至 2026-09</span></header>
+
+    <section id="insightHero" class="hero"></section>
+    <section id="kpiGrid" class="kpi-grid"></section>
+
+    <section class="section-head"><div><span>01</span><h2>门店经营诊断</h2></div><p>不是给两家店同一套活动，而是分别解决“客单低”和“留存弱”</p></section>
+    <section id="storeCards" class="store-grid"></section>
+
+    <section class="analysis-grid">
+      <article class="panel"><div class="panel-title"><div><span>02</span><h2>渠道结构</h2></div><p>判断堂食与外卖该用什么打法</p></div><div id="channelAnalysis"></div></article>
+      <article class="panel"><div class="panel-title"><div><span>03</span><h2>时段机会</h2></div><p>把活动投放在最有机会的时间</p></div><div id="timeAnalysis"></div></article>
+    </section>
+
+    <section class="panel annual-panel"><div class="panel-title"><div><span>04</span><h2>年度商品机会对比</h2></div><p>已剔除赠品，并将“加浓醒神美式咖啡”归入美式咖啡</p></div><div id="yearOpportunities"></div></section>
+
+    <section class="analysis-grid">
+      <article class="panel"><div class="panel-title"><div><span>05</span><h2>客户与储值资产</h2></div><p>用储值复充与咖啡卡结构判断留存质量</p></div><div id="customerAssets"></div></article>
+      <article class="panel"><div class="panel-title"><div><span>06</span><h2>本轮增长目标</h2></div><p>活动上线后只盯住四个核心结果</p></div><div class="goal-list"><div><b>华侨城客单价</b><strong>¥15 → ¥20+</strong><small>靠餐食加购，不靠整杯降价</small></div><div><b>粤海二次购买</b><strong>7天内回流</strong><small>新客首单即发限时回流券</small></div><div><b>粤海储值占比</b><strong>5% → 6%</strong><small>先卡后储值，降低首次决策门槛</small></div><div><b>套餐连带率</b><strong>≥ 18%</strong><small>咖啡与轻食形成固定组合</small></div></div></article>
+    </section>
+
+    <section class="section-head"><div><span>07</span><h2>可直接落地的活动方案</h2></div><p>每项都给出对象、机制、渠道和衡量标准</p></section>
+    <section id="campaignCards" class="campaign-grid"></section>
+
+    <section class="panel table-panel"><div class="panel-title"><div><span>08</span><h2>门店 × 渠道执行矩阵</h2></div><p>保证每个入口只承担一个主要任务</p></div><div class="table-wrap"><table><thead><tr><th>场景</th><th>主要问题</th><th>主推动作</th><th>价格/权益</th><th>关键指标</th></tr></thead><tbody id="strategyRows"></tbody></table></div></section>
+
+    <section class="analysis-grid">
+      <article class="panel"><div class="panel-title"><div><span>09</span><h2>四周执行节奏</h2></div><p>先验证，再放量</p></div><div id="timeline" class="timeline"></div></article>
+      <article class="panel"><div class="panel-title"><div><span>10</span><h2>经营护栏</h2></div><p>避免“营业额上涨、利润反而下降”</p></div><div id="guardrails" class="guardrails"></div></article>
+    </section>
+    <footer>日出咖啡馆经营管理中心 · 建议每周复盘活动成交、复购与毛利</footer>
+  </main></div>
+  <script src="visitor-tracker.js?v=20260924a"></script>
+  <script src="bar-marketing-analysis.js?v=20260929a"></script>
+</body>
+</html>

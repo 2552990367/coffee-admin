@@ -1,0 +1,21 @@
+.card-kpis small{display:block;margin-top:6px;color:#8a96a3;font-size:12px;font-variant-numeric:tabular-nums}
+.quick-entry header span{color:#8a96a3;font-size:12px}
+.quick-entry-row{display:flex;gap:10px;align-items:flex-start}
+.quick-entry-row .btn{height:42px;flex:0 0 auto}
+.quick-entry-row textarea{flex:1;min-width:0;height:42px;max-height:120px;border:1px solid #dce5ef;border-radius:9px;padding:10px 13px;font:inherit;font-size:14px;line-height:20px;resize:vertical;outline:none}
+.quick-entry-row textarea:focus{border-color:#6fa5cf;box-shadow:0 0 0 3px #e6f2ff}
+.voice-btn.recording{background:#d94b4b;border-color:#d94b4b;color:#fff}
+.quick-examples{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;color:#8a96a3;font-size:12px}
+.quick-examples .chip{border:1px solid #dbe3ef;background:#f7f9fc;color:#51647d;border-radius:999px;padding:4px 11px;font-size:12px;cursor:pointer}
+.quick-examples .chip:hover{border-color:#9dc4ec;color:#1769dc;background:#edf5ff}
+.quick-feedback{margin-top:12px;border-radius:9px;padding:10px 14px;font-size:13px;line-height:1.7;background:#edf5ff;border:1px solid #d3e6fb;color:#1b538f}
+.quick-feedback.warn{background:#fff7ed;border-color:#f6dcb5;color:#a35c0a}
+.quick-feedback .undo{border:0;background:none;color:var(--blue);padding:0;margin-left:10px;font-size:13px;cursor:pointer;text-decoration:underline}
+.stock-toolbar .search{flex:1;max-width:340px;margin-right:auto}
+.stock-toolbar label{display:flex;align-items:center;gap:6px;color:#4b5662;font-size:13px}
+.stock-toolbar label input,.stock-toolbar label select{height:40px;border:1px solid #dce5ef;border-radius:9px;padding:0 10px;background:#fff;outline:none}
+.stock-toolbar label input:focus,.stock-toolbar label select:focus{border-color:#6fa5cf;box-shadow:0 0 0 3px #e6f2ff}
+.stock-toolbar>div{display:flex;align-items:center;gap:9px}
+.stock-count{color:#8a96a3;font-size:12px;margin-right:4px}
+.stock-card{overflow:auto}
+@media(max-width:900px){.quick-entry-row{flex-wrap:wrap}.quick-entry-row textarea{flex-basis:100%}.stock-toolbar{flex-wrap:wrap}.stock-toolbar .search{max-width:none;flex-basis:100%}.stock-toolbar>div{width:100%}}

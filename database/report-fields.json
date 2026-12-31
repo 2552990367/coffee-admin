@@ -1,0 +1,155 @@
+{
+  "bar-marketing-analysis.json": {},
+  "bar-marketing-v2.json": {},
+  "coffee-cards.json": {
+    "records": {
+      "id": "string",
+      "cardName": "string",
+      "receivedAt": "string",
+      "expiresAt": "string",
+      "month": "string",
+      "nickname": "string",
+      "phone": "string",
+      "issuer": "string",
+      "status": "string",
+      "store": "string"
+    }
+  },
+  "coupon-analysis.json": {
+    "couponOrders": {
+      "orderId": "string",
+      "month": "string",
+      "date": "string",
+      "store": "string",
+      "coupon": "string",
+      "customerId": "string",
+      "phone": "string",
+      "nickname": "string",
+      "products": "array",
+      "receivable": "number",
+      "discount": "number",
+      "productAmount": "number",
+      "paidAmount": "number"
+    },
+    "customers": {
+      "id": "string",
+      "phone": "string",
+      "nickname": "string",
+      "couponOrders": "number",
+      "couponDiscount": "number",
+      "couponProductAmount": "number",
+      "couponPaidAmount": "number",
+      "coupons": "array",
+      "dailyOrders": "number",
+      "dailyProductAmount": "number",
+      "dailyPaidAmount": "number",
+      "dailyDetails": "array"
+    }
+  },
+  "order-analysis-2025.json": {
+    "groups": {
+      "month": "string",
+      "department": "string",
+      "store": "string",
+      "orders": "number",
+      "paid": "number",
+      "stored": "number",
+      "principal": "number",
+      "bonus": "number"
+    },
+    "customers": {
+      "phone": "string",
+      "nickname": "string",
+      "orders": "number",
+      "paid": "number",
+      "stored": "number",
+      "nonStored": "number",
+      "course": "number",
+      "bar": "number"
+    },
+    "customerGroups": {
+      "phone": "string",
+      "nickname": "string",
+      "month": "string",
+      "department": "string",
+      "store": "string",
+      "orders": "number",
+      "paid": "number",
+      "stored": "number",
+      "nonStored": "number",
+      "course": "number",
+      "bar": "number"
+    },
+    "orderDetails": {
+      "id": "string",
+      "month": "string",
+      "date": "string",
+      "department": "string",
+      "store": "string",
+      "nickname": "string",
+      "phone": "string",
+      "paid": "number",
+      "stored": "number",
+      "principal": "number",
+      "bonus": "number",
+      "productName": "string",
+      "sourceType": "string",
+      "items": "array",
+      "orderSource": "string"
+    }
+  },
+  "recharge-records.json": {
+    "records": {
+      "id": "string",
+      "phone": "string",
+      "customer_name": "string",
+      "card_number": "string",
+      "transaction_type": "string",
+      "order_number": "string",
+      "principal_amount": "number",
+      "bonus_amount": "number",
+      "balance_change": "number",
+      "balance_after": "number",
+      "recharged_at": "string",
+      "store_name": "string",
+      "department": "string",
+      "channel": "string",
+      "payment_method": "string",
+      "card_name": "string",
+      "transaction_note": "string",
+      "source_file": "string"
+    }
+  },
+  "sample-expenses.json": {
+    "records": {
+      "id": "string",
+      "date": "string",
+      "month": "string",
+      "type": "string",
+      "secondaryType": "string",
+      "tertiaryType": "string",
+      "channel": "string",
+      "buyer": "string",
+      "store": "string",
+      "item": "string",
+      "amount": "number",
+      "source": "string"
+    }
+  },
+  "sample-sales.json": {
+    "records": {
+      "id": "string",
+      "month": "string",
+      "productName": "string",
+      "spec": "string",
+      "salesUnit": "string",
+      "category": "string",
+      "salesQuantity": "number",
+      "salesAmount": "number",
+      "returnQuantity": "number",
+      "refundAmount": "number",
+      "netSalesQuantity": "number",
+      "netSalesAmount": "number"
+    }
+  }
+}

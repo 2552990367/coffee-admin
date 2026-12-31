@@ -1,0 +1,13 @@
+{
+  "name": "coffee-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "日常咖啡后台管理系统（静态页面 + 百度 OCR 服务端代理）",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

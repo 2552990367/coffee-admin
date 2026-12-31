@@ -1,0 +1,102 @@
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+
+// 仅从服务端 .env 或进程环境变量读取密钥，已存在的环境变量优先
+function loadDotEnv(env, file) {
+  try {
+    for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+      const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
+      if (!m || m[1].startsWith('#')) continue;
+      let val = m[2];
+      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) val = val.slice(1, -1);
+      if (env[m[1]] === undefined) env[m[1]] = val;
+    }
+  } catch {
+    // .env 不存在时忽略
+  }
+}
+
+function intEnv(env, name, fallback, min, max) {
+  const raw = env[name];
+  if (raw === undefined || raw === '') return fallback;
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n < min || n > max) {
+    throw new Error(`环境变量 ${name} 必须是 ${min}~${max} 之间的整数`);
+  }
+  return n;
+}
+
+function loadConfig(env = process.env) {
+  loadDotEnv(env, path.resolve(__dirname, '..', '.env'));
+  const port = intEnv(env, 'PORT', 3000, 1, 65535);
+  const host = env.HOST || '0.0.0.0';
+  const clean = v => (/^(your_|changeme|placeholder)/i.test((v || '').trim()) ? '' : (v || '').trim());
+  const apiKey = clean(env.BAIDU_OCR_API_KEY);
+  const secretKey = clean(env.BAIDU_OCR_SECRET_KEY);
+
+  if (Boolean(apiKey) !== Boolean(secretKey)) {
+    throw new Error('BAIDU_OCR_API_KEY 与 BAIDU_OCR_SECRET_KEY 必须同时配置或同时留空');
+  }
+
+  const endpoint = (env.BAIDU_OCR_ENDPOINT || 'accurate').trim();
+  const allowedEndpoints = new Set(['accurate', 'accurate_basic', 'general', 'general_basic']);
+  if (!allowedEndpoints.has(endpoint)) {
+    throw new Error(`BAIDU_OCR_ENDPOINT 仅支持 ${[...allowedEndpoints].join(', ')}`);
+  }
+  const baseUrl = (env.BAIDU_OCR_BASE_URL || 'https://aip.baidubce.com').trim().replace(/\/$/, '');
+  if (!/^https:\/\//.test(baseUrl) && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(baseUrl)) {
+    throw new Error('BAIDU_OCR_BASE_URL 必须使用 HTTPS（仅本机测试允许 http://127.0.0.1）');
+  }
+
+  const corsOrigins = (env.CORS_ORIGINS || '')
+    .split(',').map(x => x.trim()).filter(Boolean);
+  if (corsOrigins.includes('*')) {
+    throw new Error('CORS_ORIGINS 禁止使用通配符，必须列出显式来源');
+  }
+
+  const rootDir = require('node:path').resolve(__dirname, '..');
+  const realDataEnabled = String(env.COFFEE_REAL_DATA_ENABLED ?? 'true').trim() !== 'false';
+  const adminUser = (env.COFFEE_ADMIN_USER || '').trim();
+  const adminPassword = String(env.COFFEE_ADMIN_PASSWORD || '');
+  if (realDataEnabled && (!adminUser || adminPassword.length < 8)) {
+    throw new Error('启用真实数据必须配置 COFFEE_ADMIN_USER 及至少 8 位的 COFFEE_ADMIN_PASSWORD');
+  }
+
+  return {
+    port,
+    host,
+    ocr: {
+      enabled: Boolean(apiKey && secretKey),
+      apiKey,
+      secretKey,
+      tokenUrl: `${baseUrl}/oauth/2.0/token`,
+      recognizeUrl: `${baseUrl}/rest/2.0/ocr/v1/${endpoint}`,
+      model: endpoint,
+      tokenTtlMs: 25 * 24 * 60 * 60 * 1000,
+      timeoutMs: intEnv(env, 'BAIDU_OCR_TIMEOUT_MS', 20000, 1000, 120000),
+      maxImageBytes: intEnv(env, 'OCR_MAX_IMAGE_BYTES', 4 * 1024 * 1024, 1024, 10 * 1024 * 1024),
+      maxBodyBytes: intEnv(env, 'OCR_MAX_BODY_BYTES', 12 * 1024 * 1024, 1024, 40 * 1024 * 1024),
+      maxImages: intEnv(env, 'OCR_MAX_IMAGES', 5, 1, 10),
+      rateLimitPerMin: intEnv(env, 'OCR_RATE_LIMIT_PER_MIN', 30, 1, 600),
+    },
+    corsOrigins,
+    rootDir,
+    publicDir: require('node:path').join(rootDir, 'public'),
+    realData: {
+      enabled: realDataEnabled,
+      dbPath: require('node:path').resolve(rootDir, env.COFFEE_DATA_DB || 'private/coffee.db'),
+      maxBodyBytes: intEnv(env, 'DATA_MAX_BODY_BYTES', 20 * 1024 * 1024, 64 * 1024, 64 * 1024 * 1024),
+    },
+    auth: {
+      username: adminUser,
+      password: adminPassword,
+      sessionTtlMs: intEnv(env, 'AUTH_SESSION_TTL_MS', 24 * 60 * 60 * 1000, 60 * 1000, 7 * 24 * 60 * 60 * 1000),
+      cookieSecure: String(env.COOKIE_SECURE || 'false').trim() === 'true',
+      loginRateLimitPerMin: intEnv(env, 'AUTH_RATE_LIMIT_PER_MIN', 12, 1, 120),
+    },
+  };
+}
+
+module.exports = { loadConfig };
