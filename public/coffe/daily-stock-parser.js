@@ -18,11 +18,18 @@
   function extractDate(text) {
     let m = text.match(/(\d{4})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})\s*日?/);
     if (m) return { date: `${m[1]}-${pad(m[2])}-${pad(m[3])}`, matched: m[0] };
-    m = text.match(/(?:^|[^\d])(\d{1,2})\s*[-/.月]\s*(\d{1,2})\s*日?(?=[^\d]|$)/);
-    if (m) {
-      const month = +m[1], day = +m[2];
+    // 月-日：排除「单价4.9」「¥12.9元」等价格被误判成日期
+    const mdRe = /(^|[^\d.])(\d{1,2})\s*([-/月]|\.)\s*(\d{1,2})\s*日?(?![\d.])/g;
+    while ((m = mdRe.exec(text))) {
+      const sep = m[3], month = +m[2], day = +m[4];
+      const start = m.index + m[1].length;
+      const before = text.slice(Math.max(0, start - 6), start);
+      const after = text.slice(start + m[0].length - m[1].length);
+      if (sep === '.' && (m[2].length !== 2 || m[4].length !== 2)) continue;
+      if (/[价¥￥@每][^\s]{0,3}$/.test(before)) continue;
+      if (/^\s*元/.test(after)) continue;
       if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
-        return { date: `${new Date().getFullYear()}-${pad(month)}-${pad(day)}`, matched: m[0].trim() };
+        return { date: `${new Date().getFullYear()}-${pad(month)}-${pad(day)}`, matched: m[0].slice(m[1].length).trim() };
       }
     }
     if (/前天/.test(text)) return { date: todayStr(-2), matched: '前天' };
@@ -102,8 +109,8 @@
     }
 
     let unitPrice = NaN;
-    const priceMatch = text.match(/(?:单价|进价|售价|价格|每.{0,3}|[@＠])\s*[¥￥]?\s*(\d+(?:\.\d{1,2})?)/) ||
-      text.match(/[¥￥]\s*(\d+(?:\.\d{1,2})?)/) ||
+    const priceMatch = text.match(/(?:单价|进价|售价|价格|每.{0,3}|[@＠])\s*[¥￥]?\s*(\d+(?:\.\d{1,2})?)\s*元?/) ||
+      text.match(/[¥￥]\s*(\d+(?:\.\d{1,2})?)\s*元?/) ||
       text.match(/(\d+(?:\.\d{1,2})?)\s*元\s*\/\s*[A-Za-z\u4e00-\u9fa5]{1,3}/) ||
       text.match(/(\d+(?:\.\d{1,2})?)\s*元/);
     if (priceMatch) { unitPrice = Number(priceMatch[1]); mask(priceMatch[0]); }
@@ -152,9 +159,21 @@
       spec = spec || catalogHit.spec;
       unit = unit || catalogHit.unit;
       if (!Number.isFinite(unitPrice) && catalogHit.unitPrice) unitPrice = catalogHit.unitPrice;
+      // 商品名后面直接跟人名（如「出库牛奶1瓶吕庆庆」）时，识别为收货人
+      if (!receiver) {
+        const leftover = text
+          .replace(catalogHit.name, ' ')
+          .replace(new RegExp('(?:' + '入库|进库|进货|到货|购入|补货|出库|领用|领料|出货|发出|卖出|发给|销售出|数量|单价|进价|售价|价格|金额|合计|总计|总额|实付|收货人|收件人|签收人|备注' + ')', 'g'), ' ')
+          .replace(new RegExp('\d+(?:\.\d+)?\s*(' + UNIT_RE + ')?', 'gi'), ' ')
+          .replace(/[，,。；;:：()（）\[\]【】、¥￥@\s]/g, '')
+          .trim();
+        if (leftover.length >= 2 && leftover.length <= 4 && /^[\u4e00-\u9fa5]+$/.test(leftover)) receiver = leftover;
+      }
     }
 
-    if (!name || !Number.isFinite(quantity) || quantity <= 0) return null;
+    if (!name) return null;
+    // 没有说数量的已匹配商品默认按数量 1 处理（确认环节可修改）
+    if (!Number.isFinite(quantity) || quantity <= 0) quantity = 1;
 
     if (!Number.isFinite(amount)) {
       amount = Number.isFinite(unitPrice) ? round2(quantity * unitPrice) : 0;
@@ -178,17 +197,40 @@
     };
   }
 
+  // 把一句话拆成多条：按换行/分号/句号/逗号拆分；同一段内若出现以「入库/出库」等动词开头的新片段（空格分隔）也拆开
+  function splitSegments(input) {
+    const raw = String(input || '').replace(/\r/g, '');
+    const parts = raw.split(/[\n；;。，,]+/).map(x => x.trim()).filter(Boolean);
+    const dirStart = /^(?:(?:今天|今日|昨天|昨日|前天|\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}[日号]?|\d{1,2}[-/.月]\d{1,2}[日号]?)\s*)*(?:入库|进库|进货|到货|购入|补货|采购进|已收货|出库|领用|领料|出货|发出|卖出|发给|销售出)/;
+    const out = [];
+    for (const part of parts) {
+      const tokens = part.split(/\s+/).filter(Boolean);
+      if (tokens.length <= 1) { out.push(part); continue; }
+      let buf = tokens[0];
+      for (let i = 1; i < tokens.length; i++) {
+        if (dirStart.test(tokens[i])) { if (buf.trim()) out.push(buf.trim()); buf = tokens[i]; }
+        else buf += ' ' + tokens[i];
+      }
+      if (buf.trim()) out.push(buf.trim());
+    }
+    return out;
+  }
+
   function parseStockSentence(input, sources) {
     const catalog = buildCatalog(sources);
-    const parts = String(input || '')
-      .split(/[\n；;。]+/)
-      .map(x => x.trim())
-      .filter(Boolean);
+    let parts = splitSegments(input);
+    // 单独成段的「收货人：张三」作为整批默认收货人
+    let globalReceiver = '';
+    parts = parts.filter(part => {
+      const m = part.match(/^(?:收货人|收件人|签收人)\s*[:：]?\s*([\u4e00-\u9fa5A-Za-z0-9]{2,10})$/);
+      if (m) { globalReceiver = m[1]; return false; }
+      return true;
+    });
     const records = [];
     const failed = [];
     for (const part of parts) {
       const rec = parseOne(part, catalog);
-      if (rec) records.push(rec);
+      if (rec) { if (!rec.receiver && globalReceiver) rec.receiver = globalReceiver; records.push(rec); }
       else failed.push(part);
     }
     return { records, failed };
