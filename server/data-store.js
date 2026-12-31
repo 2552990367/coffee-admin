@@ -6,7 +6,7 @@ const crypto = require('node:crypto');
 const { DatabaseSync } = require('node:sqlite');
 const { Errors } = require('./errors');
 const { hashPassword, parsePermissions } = require('./auth');
-const { MODULE_KEYS } = require('./permissions');
+const { MODULE_KEYS, ROLE_DEFS, ROLE_KEYS, ASSIGNABLE_ROLE_KEYS } = require('./permissions');
 
 const REPORT_NAMES = new Set([
   'bar-marketing-analysis.json',
@@ -94,7 +94,11 @@ create table if not exists report_documents(
 );
 create table if not exists app_users(
   id text primary key, username text unique not null, password_hash text not null,
-  display_name text, phone text, permissions text, source text, created_at text, updated_at text
+  display_name text, phone text, role text, permissions text, source text, created_at text, updated_at text
+);
+create table if not exists app_roles(
+  key text primary key, name text not null, description text, permissions text,
+  fixed integer not null default 0, sort_order integer, updated_at text
 );
 create table if not exists sessions(
   token_hash text primary key, user_id text not null references app_users(id),
@@ -124,10 +128,23 @@ function createDataStore(dbPath) {
   // 旧库迁移：每日出入库增加「关联库存商品」字段
   const stockCols = db.prepare('pragma table_info(coffee_stock_movements)').all().map(c => c.name);
   if (!stockCols.includes('inventory_id')) db.exec('alter table coffee_stock_movements add column inventory_id text;');
-  // 旧库迁移：员工管理（手机号、权限、来源）
+  // 旧库迁移：员工管理（手机号、角色、权限、来源）
   const userCols = db.prepare('pragma table_info(app_users)').all().map(c => c.name);
-  for (const [col, def] of [['phone', 'text'], ['permissions', 'text'], ['source', 'text'], ['updated_at', 'text']]) {
+  for (const [col, def] of [['phone', 'text'], ['role', 'text'], ['permissions', 'text'], ['source', 'text'], ['updated_at', 'text']]) {
     if (!userCols.includes(col)) db.exec(`alter table app_users add column ${col} ${def};`);
+  }
+  // 角色种子数据：仅在缺失时写入，不覆盖已调整过的角色权限
+  {
+    const nowSeed = new Date().toISOString();
+    const insertRole = db.prepare('insert into app_roles(key,name,description,permissions,fixed,sort_order,updated_at) values(?,?,?,?,?,?,?)');
+    ROLE_DEFS.forEach((def, index) => {
+      if (db.prepare('select key from app_roles where key = ?').get(def.key)) return;
+      insertRole.run(def.key, def.name, def.description, def.defaultPermissions === null ? null : JSON.stringify(def.defaultPermissions),
+        def.fixed ? 1 : 0, index, nowSeed);
+    });
+    // 旧账号补齐角色：环境变量账号 → 超级管理员；其他历史员工 → 管理员（保持原有全部权限体验）
+    db.exec("update app_users set role = 'super_admin' where source = 'env' and (role is null or role = '');");
+    db.exec("update app_users set role = 'admin' where coalesce(source, '') <> 'env' and (role is null or role = '');");
   }
 
   const expenseFromDb = x => ({
@@ -310,27 +327,45 @@ function createDataStore(dbPath) {
     return db.prepare('select * from coffee_inventory_items order by sort_order asc nulls last, created_at asc').all().map(inventoryFromDb);
   }
 
-  // 员工列表：不下发密码哈希；内置管理员（source=env）排在最前并标记 builtin
-  function listStaff() {
-    return db.prepare(`select id,username,display_name,phone,permissions,source,created_at,updated_at
-      from app_users order by case when source = 'env' then 0 else 1 end, created_at asc`).all().map(row => ({
-      id: row.id,
-      username: row.username,
-      displayName: row.display_name || '',
-      phone: row.phone || (/^1[3-9]\d{9}$/.test(row.username) ? row.username : ''),
-      permissions: parsePermissions(row.permissions),
-      source: row.source || 'staff',
-      builtin: row.source === 'env',
-      createdAt: row.created_at || '',
+  function listRoles() {
+    return db.prepare('select key,name,description,permissions,fixed,sort_order,updated_at from app_roles order by sort_order asc').all().map(row => ({
+      key: row.key,
+      name: row.name,
+      description: row.description || '',
+      fixed: Boolean(row.fixed) || row.key === 'super_admin',
+      permissions: row.key === 'super_admin' ? null : (parsePermissions(row.permissions) || []),
       updatedAt: row.updated_at || '',
     }));
   }
 
-  function normalizeStaffPermissions(list) {
-    if (list === null || list === undefined) return null;
+  // 员工列表：不下发密码哈希；权限以所属角色为准；内置管理员（source=env）排在最前并标记 builtin
+  function listStaff() {
+    const roles = new Map(listRoles().map(r => [r.key, r]));
+    return db.prepare(`select id,username,display_name,phone,role,source,created_at,updated_at
+      from app_users order by case when source = 'env' then 0 else 1 end, created_at asc`).all().map(row => {
+      const builtin = row.source === 'env';
+      const roleKey = builtin ? 'super_admin' : (roles.has(row.role) ? row.role : 'barista');
+      const role = roles.get(roleKey) || { key: 'barista', name: '吧台', permissions: [] };
+      return {
+        id: row.id,
+        username: row.username,
+        displayName: row.display_name || '',
+        phone: row.phone || (/^1[3-9]\d{9}$/.test(row.username) ? row.username : ''),
+        role: role.key,
+        roleName: role.name,
+        permissions: role.key === 'super_admin' ? null : (role.permissions || []),
+        source: row.source || 'staff',
+        builtin,
+        createdAt: row.created_at || '',
+        updatedAt: row.updated_at || '',
+      };
+    });
+  }
+
+  function normalizeRolePermissions(list) {
     if (!Array.isArray(list)) throw Errors.badRequest('权限格式不正确');
     const out = [...new Set(list.map(String))].filter(k => MODULE_KEYS.has(k));
-    if (!out.length) throw Errors.badRequest('请至少保留一个可访问模块');
+    if (!out.includes('dashboard')) out.unshift('dashboard');
     return out;
   }
 
@@ -366,6 +401,7 @@ function createDataStore(dbPath) {
     const types = listTypes();
     const rawTypes = listRawTypes();
     const staff = listStaff();
+    const roles = listRoles();
     const audit = db.prepare('select imported_at,origin,exported_at,counts_json from import_audit order by id desc limit 1').get();
     return {
       mode: 'real',
@@ -378,6 +414,7 @@ function createDataStore(dbPath) {
       Types: types,
       rawTypes,
       Staff: staff,
+      Roles: roles,
       audit: audit ? {
         importedAt: audit.imported_at,
         origin: audit.origin,
@@ -584,7 +621,7 @@ function createDataStore(dbPath) {
         db.prepare('delete from coffee_inventory_items where id = ?').run(String(id || ''));
         return { ok: true };
       }
-      // ---------- 员工管理 ----------
+      // ---------- 员工管理 / 角色权限 ----------
       case 'saveStaff': {
         const displayName = str(payload?.displayName).trim();
         const phone = str(payload?.phone).trim();
@@ -599,21 +636,34 @@ function createDataStore(dbPath) {
         if (clash) throw Errors.badRequest('该手机号已存在，请更换手机号');
         if (!existing && !password) throw Errors.badRequest('请填写登录密码');
         if (password && (password.length < 6 || password.length > 100)) throw Errors.badRequest('密码长度需为 6-100 位');
-        if (existing) {
-          if (password) {
-            db.prepare('update app_users set username = ?, phone = ?, display_name = ?, password_hash = ?, updated_at = ? where id = ?')
-              .run(phone, phone, displayName, hashPassword(password), now, existing.id);
-          } else {
-            db.prepare('update app_users set username = ?, phone = ?, display_name = ?, updated_at = ? where id = ?')
-              .run(phone, phone, displayName, now, existing.id);
+        const roleInput = str(payload?.role).trim();
+        const requireAssignableRole = value => {
+          if (!ROLE_KEYS.has(value) || !ASSIGNABLE_ROLE_KEYS.includes(value)) {
+            throw Errors.badRequest('请选择有效的角色（管理员 / 吧台 / 老师）');
           }
-          return { ok: true, id: existing.id };
+          return value;
+        };
+        if (existing) {
+          const keepRole = ASSIGNABLE_ROLE_KEYS.includes(existing.role) ? existing.role : 'admin';
+          const role = roleInput ? requireAssignableRole(roleInput) : keepRole;
+          const roleChanged = role !== keepRole || role !== existing.role;
+          if (password) {
+            db.prepare('update app_users set username = ?, phone = ?, display_name = ?, role = ?, password_hash = ?, updated_at = ? where id = ?')
+              .run(phone, phone, displayName, role, hashPassword(password), now, existing.id);
+          } else {
+            db.prepare('update app_users set username = ?, phone = ?, display_name = ?, role = ?, updated_at = ? where id = ?')
+              .run(phone, phone, displayName, role, now, existing.id);
+          }
+          // 角色或密码变更后让该员工重新登录，确保新权限立即生效
+          if (roleChanged || password) db.prepare('delete from sessions where user_id = ?').run(existing.id);
+          return { ok: true, id: existing.id, role };
         }
+        const role = roleInput ? requireAssignableRole(roleInput) : 'barista';
         const newId = crypto.randomUUID();
-        db.prepare(`insert into app_users(id,username,password_hash,display_name,phone,permissions,source,created_at,updated_at)
-          values(?,?,?,?,?,?,?,?,?)`)
-          .run(newId, phone, hashPassword(password), displayName, phone, null, 'staff', now, now);
-        return { ok: true, id: newId };
+        db.prepare(`insert into app_users(id,username,password_hash,display_name,phone,role,permissions,source,created_at,updated_at)
+          values(?,?,?,?,?,?,?,?,?,?)`)
+          .run(newId, phone, hashPassword(password), displayName, phone, role, null, 'staff', now, now);
+        return { ok: true, id: newId, role };
       }
       case 'removeStaff': {
         const user = db.prepare('select * from app_users where id = ?').get(String(id || ''));
@@ -627,16 +677,17 @@ function createDataStore(dbPath) {
         } catch (e) { db.exec('rollback;'); throw e; }
         return { ok: true };
       }
-      case 'setStaffPermissions': {
-        const user = db.prepare('select * from app_users where id = ?').get(String(id || payload?.userId || ''));
-        if (!user) throw Errors.notFound('员工不存在');
-        if (user.source === 'env') throw Errors.forbidden('内置管理员账号固定拥有全部权限');
-        const perms = normalizeStaffPermissions(payload?.permissions);
-        db.prepare('update app_users set permissions = ?, updated_at = ? where id = ?')
-          .run(perms === null ? null : JSON.stringify(perms), now, user.id);
-        // 权限变更后让该员工重新登录，确保新权限立即生效
-        db.prepare('delete from sessions where user_id = ?').run(user.id);
-        return { ok: true, id: user.id, permissions: perms };
+      case 'saveRolePermissions': {
+        const key = str(payload?.key).trim();
+        const role = db.prepare('select * from app_roles where key = ?').get(key);
+        if (!role) throw Errors.notFound('角色不存在');
+        if (role.fixed || key === 'super_admin') throw Errors.forbidden('超级管理员固定拥有全部权限，不可修改');
+        const perms = normalizeRolePermissions(payload?.permissions);
+        db.prepare('update app_roles set permissions = ?, updated_at = ? where key = ?')
+          .run(JSON.stringify(perms), now, key);
+        // 角色权限变更后，该角色下员工需重新登录，确保新权限立即生效
+        db.prepare("delete from sessions where user_id in (select id from app_users where role = ? and coalesce(source, '') <> 'env')").run(key);
+        return { ok: true, key, permissions: perms };
       }
       case 'replaceInventory': {
         const rows = requireRecords(records, 5000).map(inventoryToDb);

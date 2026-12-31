@@ -44,15 +44,25 @@ function parsePermissions(raw) {
   } catch { return null; }
 }
 
-function userPayload(row) {
+// 根据账号记录 + 角色权限解析出登录态用户（权限来自角色，内置管理员固定全部权限）
+function userPayload(db, row) {
+  const builtin = row.source === 'env';
+  const wanted = builtin ? 'super_admin' : (row.role || 'barista');
+  let roleRow = db.prepare('select key,name,permissions from app_roles where key = ?').get(wanted);
+  if (!roleRow) roleRow = db.prepare("select key,name,permissions from app_roles where key = 'barista'").get()
+    || { key: 'barista', name: '吧台', permissions: '[]' };
+  // 内置管理员 / 超级管理员角色权限为 null（表示全部模块 + 全部管理能力）
+  const perms = builtin || roleRow.key === 'super_admin' ? null : (parsePermissions(roleRow.permissions) || []);
   return {
     id: row.id,
     username: row.username,
     displayName: row.display_name || '',
     phone: row.phone || '',
-    permissions: parsePermissions(row.permissions),
-    // 内置管理员（服务端环境变量账号）固定拥有全部权限，可管理员工
-    isAdmin: row.source === 'env',
+    role: roleRow.key,
+    roleName: roleRow.name || roleRow.key,
+    permissions: perms,
+    // 内置管理员（服务端环境变量账号）固定拥有全部权限，受保护不可删改
+    isAdmin: builtin,
   };
 }
 
@@ -63,16 +73,16 @@ function createAuth(db, cfg) {
     const row = db.prepare('select * from app_users where username = ?').get(username);
     const phone = /^1[3-9]\d{9}$/.test(username) ? username : null;
     if (!row) {
-      db.prepare('insert into app_users(id,username,password_hash,display_name,phone,source,created_at) values(?,?,?,?,?,?,?)')
-        .run(crypto.randomUUID(), username, hashPassword(password), displayName, phone, 'env', new Date().toISOString());
+      db.prepare('insert into app_users(id,username,password_hash,display_name,phone,role,source,created_at) values(?,?,?,?,?,?,?,?)')
+        .run(crypto.randomUUID(), username, hashPassword(password), displayName, phone, 'super_admin', 'env', new Date().toISOString());
       return;
     }
     // 凭据来自服务端环境变量，变更密码后重启即生效
     if (!verifyPassword(password, row.password_hash)) {
       db.prepare('update app_users set password_hash = ? where id = ?').run(hashPassword(password), row.id);
     }
-    // 旧库账号补齐来源标记，保证内置管理员始终拥有全部权限且不可在员工管理中被删改
-    db.prepare("update app_users set source = 'env', phone = coalesce(phone, ?) where id = ?").run(phone, row.id);
+    // 旧库账号补齐来源与角色标记，保证内置管理员始终拥有全部权限且不可在员工管理中被删改
+    db.prepare("update app_users set source = 'env', role = 'super_admin', phone = coalesce(phone, ?) where id = ?").run(phone, row.id);
   }
 
   function ensureUser() {
@@ -118,14 +128,14 @@ function createAuth(db, cfg) {
   function currentUser(req) {
     const token = parseCookies(req.headers.cookie)[COOKIE_NAME];
     if (!token) return null;
-    const row = db.prepare(`select u.id,u.username,u.display_name,u.phone,u.permissions,u.source,s.expires_at
+    const row = db.prepare(`select u.id,u.username,u.display_name,u.phone,u.role,u.source,s.expires_at
       from sessions s join app_users u on u.id = s.user_id where s.token_hash = ?`).get(tokenHash(token));
     if (!row) return null;
     if (new Date(row.expires_at).getTime() <= Date.now()) {
       db.prepare('delete from sessions where token_hash = ?').run(tokenHash(token));
       return null;
     }
-    return userPayload(row);
+    return userPayload(db, row);
   }
 
   function login(req, res, body) {
@@ -140,7 +150,7 @@ function createAuth(db, cfg) {
     }
     const { token, expires } = createSession(row.id);
     setCookie(res, token, expires);
-    return { ok: true, user: userPayload(row) };
+    return { ok: true, user: userPayload(db, row) };
   }
 
   function logout(req, res) {

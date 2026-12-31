@@ -2,10 +2,9 @@
 
 const { Errors } = require('./errors');
 
-// 可分配给员工的模块权限（与侧边栏菜单项一一对应）
-// 员工管理（员工列表 / 权限管理）不在此列，仅管理员（环境变量内置账号）可用
+// 可分配给角色的模块权限（与侧边栏菜单项一一对应；工作台固定开放）
 const MODULES = [
-  { key: 'dashboard', label: '工作台' },
+  { key: 'dashboard', label: '工作台', fixed: true },
   { key: 'daily-stock', label: '每日出入库' },
   { key: 'inventory', label: '库存与成本' },
   { key: 'cost-management', label: '单品成本' },
@@ -16,9 +15,38 @@ const MODULES = [
   { key: 'recharge-analysis', label: '充值数据分析' },
   { key: 'coffee-card-analysis', label: '咖啡卡分析' },
   { key: 'bar-marketing-analysis', label: '吧台店庆营销分析' },
+  { key: 'staff', label: '员工管理' },
 ];
 const MODULE_KEYS = new Set(MODULES.map(m => m.key));
-const ADMIN_KEY = '__admin';
+const ALL_MODULE_KEYS = MODULES.map(m => m.key);
+const STAFF_KEY = 'staff';
+
+// 角色定义：超级管理员为内置管理员（环境变量账号）固定全部权限，其余角色权限可在「权限管理」中调整
+const ROLE_DEFS = [
+  {
+    key: 'super_admin', name: '超级管理员', fixed: true,
+    description: '内置管理员账号（服务端环境变量授权），固定拥有全部权限，不可修改或删除',
+    defaultPermissions: null,
+  },
+  {
+    key: 'admin', name: '管理员', fixed: false,
+    description: '可管理员工与权限，默认开放全部业务模块',
+    defaultPermissions: ALL_MODULE_KEYS.slice(),
+  },
+  {
+    key: 'barista', name: '吧台', fixed: false,
+    description: '负责吧台每日出入库与库存成本维护',
+    defaultPermissions: ['dashboard', 'daily-stock', 'inventory', 'cost-management'],
+  },
+  {
+    key: 'teacher', name: '老师', fixed: false,
+    description: '查看经营分析报表，不参与库存与员工管理',
+    defaultPermissions: ['dashboard', 'sales-analysis', 'coupon-analysis', 'order-analysis', 'recharge-analysis', 'coffee-card-analysis', 'bar-marketing-analysis'],
+  },
+];
+const ROLE_KEYS = new Set(ROLE_DEFS.map(r => r.key));
+// 可分配给普通员工的角色（超级管理员仅限内置账号）
+const ASSIGNABLE_ROLE_KEYS = ROLE_DEFS.filter(r => !r.fixed).map(r => r.key);
 
 // 各数据表 / 写入操作 / 报表所需的模块权限（满足任一即可）
 const TABLE_MODULES = {
@@ -29,7 +57,8 @@ const TABLE_MODULES = {
   StockMovements: ['daily-stock'],
   Inventory: ['inventory', 'daily-stock'],
   Types: ['purchase-analysis'],
-  Staff: [ADMIN_KEY],
+  Staff: [STAFF_KEY],
+  Roles: [STAFF_KEY],
 };
 
 const OP_MODULES = {
@@ -40,7 +69,7 @@ const OP_MODULES = {
   replaceSales: ['sales-analysis'],
   upsertStockMovements: ['daily-stock'], removeStockMovement: ['daily-stock'],
   upsertInventory: ['inventory'], removeInventory: ['inventory'], replaceInventory: ['inventory'],
-  saveStaff: [ADMIN_KEY], removeStaff: [ADMIN_KEY], setStaffPermissions: [ADMIN_KEY],
+  saveStaff: [STAFF_KEY], removeStaff: [STAFF_KEY], saveRolePermissions: [STAFF_KEY],
 };
 
 const REPORT_MODULES = {
@@ -64,9 +93,11 @@ const BOOTSTRAP_KEYS = [
   ['Inventory', ['inventory', 'daily-stock']],
   ['Types', ['purchase-analysis']],
   ['rawTypes', ['purchase-analysis']],
-  ['Staff', [ADMIN_KEY]],
+  ['Staff', [STAFF_KEY]],
+  ['Roles', [STAFF_KEY]],
 ];
 
+// 内置管理员（环境变量账号，source='env'）
 function isAdmin(user) {
   return Boolean(user && user.isAdmin);
 }
@@ -74,7 +105,6 @@ function isAdmin(user) {
 function can(user, moduleKey) {
   if (!user) return false;
   if (moduleKey === 'dashboard') return true; // 工作台对所有已登录员工开放（卡片按权限裁剪）
-  if (moduleKey === ADMIN_KEY) return isAdmin(user);
   if (isAdmin(user)) return true;
   const perms = user.permissions;
   if (perms === null || perms === undefined) return true;
@@ -93,13 +123,14 @@ function assertModules(user, modules, label) {
 }
 
 function moduleLabel(key) {
-  if (key === ADMIN_KEY) return '员工管理';
+  if (key === STAFF_KEY) return '员工管理';
   const hit = MODULES.find(m => m.key === key);
   return hit ? hit.label : key;
 }
 
 module.exports = {
-  MODULES, MODULE_KEYS, ADMIN_KEY,
+  MODULES, MODULE_KEYS, ALL_MODULE_KEYS, STAFF_KEY,
+  ROLE_DEFS, ROLE_KEYS, ASSIGNABLE_ROLE_KEYS,
   TABLE_MODULES, OP_MODULES, REPORT_MODULES, BOOTSTRAP_KEYS,
   isAdmin, can, canAny, assertModules, moduleLabel,
 };

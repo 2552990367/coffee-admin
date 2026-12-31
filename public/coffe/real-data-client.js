@@ -37,13 +37,13 @@
     'recharge-analysis.html': 'recharge-analysis',
     'coffee-card-analysis.html': 'coffee-card-analysis',
     'bar-marketing-analysis.html': 'bar-marketing-analysis',
-    'staff.html': '__admin', 'permissions.html': '__admin',
+    'staff.html': 'staff', 'permissions.html': 'staff',
   };
   const MODULE_LABELS = {
     dashboard: '工作台', 'daily-stock': '每日出入库', inventory: '库存与成本', 'cost-management': '单品成本',
     'purchase-analysis': '采购管理', 'sales-analysis': '商品销量分析', 'coupon-analysis': '优惠券及消费分析',
     'order-analysis': '课消/吧消分析', 'recharge-analysis': '充值数据分析', 'coffee-card-analysis': '咖啡卡分析',
-    'bar-marketing-analysis': '吧台店庆营销分析', '__admin': '员工管理',
+    'bar-marketing-analysis': '吧台店庆营销分析', staff: '员工管理',
   };
 
   function pageKeyFromPath(pathname) {
@@ -69,7 +69,6 @@
     if (!moduleKey) return true;
     if (moduleKey === 'dashboard') return true;
     if (user.isAdmin) return true;
-    if (moduleKey === '__admin') return false;
     const perms = user.permissions;
     if (perms === null || perms === undefined) return true;
     return Array.isArray(perms) && perms.includes(moduleKey);
@@ -365,7 +364,7 @@
 
   function installRealCoffeeDb() {
     const cache = {
-      Expenses: [], Materials: [], Products: [], Sales: [], StockMovements: [], Inventory: [], Types: [], Staff: [],
+      Expenses: [], Materials: [], Products: [], Sales: [], StockMovements: [], Inventory: [], Types: [], Staff: [], Roles: [],
     };
     let readyPromise = null;
 
@@ -380,6 +379,7 @@
         Inventory: STATE.bootstrap.Inventory || [],
         Types: STATE.bootstrap.Types || [],
         Staff: STATE.bootstrap.Staff || [],
+        Roles: STATE.bootstrap.Roles || [],
       });
     };
 
@@ -438,8 +438,9 @@
       listStaff: async () => { await ensureReady(); return cache.Staff.slice(); },
       saveStaff: async staff => { const r = await mutate('saveStaff', staff || {}); await loadBootstrap(); return r; },
       removeStaff: async id => { await mutate('removeStaff', { id }); await loadBootstrap(); },
-      setStaffPermissions: async (id, permissions) => {
-        const r = await mutate('setStaffPermissions', { id, permissions });
+      listRoles: async () => { await ensureReady(); return cache.Roles.slice(); },
+      saveRolePermissions: async (key, permissions) => {
+        const r = await mutate('saveRolePermissions', { key, permissions });
         await loadBootstrap();
         return r;
       },

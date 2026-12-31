@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="styles.css?v=20261231f">
 <link rel="stylesheet" href="coffee-card-analysis.css?v=20260924a">
 <link rel="stylesheet" href="cost-management.css?v=20260907a">
-<link rel="stylesheet" href="staff.css?v=20261231b">
+<link rel="stylesheet" href="inventory.css?v=20261231a">
+<link rel="stylesheet" href="staff.css?v=20261231c">
 </head>
 <body>
 <header class="topbar"><div class="brand"><span class="brand-mark">☕</span>日出咖啡馆管理平台</div><div class="top-actions"><span class="user-chip" id="topUserChip" title="当前登录账号">已登录</span></div></header>
@@ -17,25 +18,27 @@
   <aside class="sidebar"><div class="nav-title">管理中心</div><a class="nav-link" href="./"><span class="nav-link-icon">⌂</span><span>工作台</span></a><div class="nav-group"><button type="button" class="nav-group-title" aria-expanded="true"><svg class="nav-group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5Z"/><path d="M8 21v-6h8v6"/></svg><span class="nav-group-label">仓库管理</span><svg class="nav-group-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-group-children"><a class="nav-link" href="daily-stock.html"><span>每日出入库</span></a><a class="nav-link" href="inventory.html"><span>库存与成本</span></a><a class="nav-link" href="cost-management.html"><span>单品成本</span></a></div></div><div class="nav-group"><button type="button" class="nav-group-title" aria-expanded="true"><svg class="nav-group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 8.2 12 11.7l3-3.5"/><path d="M9 12.2h6M9 15h6M12 11.7V17"/></svg><span class="nav-group-label">财务管理</span><svg class="nav-group-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-group-children"><a class="nav-link" href="purchase-analysis.html"><span>采购管理</span></a></div></div><div class="nav-group"><button type="button" class="nav-group-title" aria-expanded="true"><svg class="nav-group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11"/><path d="M10 20V4"/><path d="M16 20v-6"/><path d="M3 21h18"/></svg><span class="nav-group-label">数据分析</span><svg class="nav-group-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-group-children"><a class="nav-link" href="sales-analysis.html"><span>商品销量分析</span></a><a class="nav-link" href="coupon-analysis.html"><span>优惠券及消费分析</span></a><a class="nav-link" href="order-analysis.html"><span>课消/吧消分析</span></a><a class="nav-link" href="recharge-analysis.html"><span>充值数据分析</span></a><a class="nav-link" href="coffee-card-analysis.html"><span>咖啡卡分析</span></a><a class="nav-link" href="bar-marketing-analysis.html"><span>吧台店庆营销分析</span></a></div></div><div class="nav-group" data-group="staff"><button type="button" class="nav-group-title" aria-expanded="true"><svg class="nav-group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="nav-group-label">员工管理</span><svg class="nav-group-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-group-children"><a class="nav-link active" href="staff.html"><span>员工列表</span></a><a class="nav-link" href="permissions.html"><span>权限管理</span></a></div></div></aside>
   <main class="main">
     <div class="page-head">
-      <div><h1>员工列表</h1><p>管理后台登录账号：员工名称、手机号（即登录账号）与登录密码</p></div>
+      <div><h1>员工列表</h1><p>管理后台登录账号：员工名称、手机号（即登录账号）、登录密码与所属角色</p></div>
     </div>
 
-    <section class="card-kpis">
+    <section class="card-kpis staff-kpis">
       <article><span>员工总数</span><strong id="kpiStaffTotal">0</strong><small id="kpiStaffSub">内置管理员 0 · 普通员工 0</small></article>
-      <article><span>内置管理员</span><strong id="kpiAdmin">0</strong><small>服务端环境变量授权，固定全部权限</small></article>
-      <article><span>普通员工</span><strong id="kpiNormal">0</strong><small>手机号 + 密码登录，可分配模块权限</small></article>
-      <article><span>已限制权限</span><strong id="kpiLimited">0</strong><small>未限制的员工默认开放全部模块</small></article>
+      <article><span>超级管理员</span><strong id="kpiRoleSuper">0</strong><small>内置管理员，固定全部权限</small></article>
+      <article><span>管理员</span><strong id="kpiRoleAdmin">0</strong><small>可管理员工与全部业务模块</small></article>
+      <article><span>吧台</span><strong id="kpiRoleBarista">0</strong><small>出入库与库存成本维护</small></article>
+      <article><span>老师</span><strong id="kpiRoleTeacher">0</strong><small>查看经营分析报表</small></article>
     </section>
 
     <div class="toolbar staff-toolbar">
-      <input class="search" id="filterKeyword" placeholder="搜索员工名称 / 手机号">
+      <input class="search" id="filterKeyword" placeholder="搜索员工名称 / 手机号 / 角色">
+      <label>角色<select id="filterRole"><option value="">全部</option></select></label>
       <button class="btn" id="clearFilterBtn" type="button">重置</button>
       <div><span id="recordCount" class="stock-count"></span><button class="btn primary" id="addBtn" type="button">＋ 新增员工</button></div>
     </div>
 
     <div class="table-card staff-table-wrap">
-      <table class="staff-table">
-        <thead><tr><th>员工名称</th><th>手机号（登录账号）</th><th>权限</th><th>账号类型</th><th>创建时间</th><th>操作</th></tr></thead>
+      <table class="inv-table staff-table">
+        <thead><tr><th>员工名称</th><th>手机号（登录账号）</th><th>角色</th><th>权限范围</th><th>创建时间</th><th>操作</th></tr></thead>
         <tbody id="staffRows"></tbody>
       </table>
       <div class="empty" id="staffEmpty" hidden>暂无员工，点击右上角「＋ 新增员工」添加第一位员工</div>
@@ -48,11 +51,11 @@
     <header>
       <div>
         <h2 id="staffModalTitle">新增员工</h2>
-        <p>带 <span class="req">*</span> 为必填；手机号即员工登录后台的账号</p>
+        <p>带 <span class="req">*</span> 为必填；手机号即员工登录后台的账号，角色决定其可访问的模块</p>
       </div>
       <button type="button" class="modal-x" id="staffCloseBtn">×</button>
     </header>
-    <form id="staffForm" class="staff-form" novalidate>
+    <form id="staffForm" class="inv-form staff-form" novalidate>
       <fieldset>
         <legend>员工信息</legend>
         <div class="modal-form-grid">
@@ -61,6 +64,10 @@
           </label>
           <label>手机号（登录账号） <span class="req">*</span>
             <input id="fStaffPhone" required maxlength="11" inputmode="numeric" placeholder="11 位手机号" autocomplete="off">
+          </label>
+          <label>角色 <span class="req">*</span>
+            <select id="fStaffRole" required></select>
+            <small id="fStaffRoleHint">不同角色可访问的功能模块在「权限管理」中设置</small>
           </label>
           <label><span id="fStaffPasswordLabel">登录密码 <span class="req">*</span></span>
             <input id="fStaffPassword" type="password" autocomplete="new-password" placeholder="至少 6 位">
@@ -79,6 +86,6 @@
 <div class="toast" id="toast"></div>
 <script src="../vendor/supabase-2.112.3.js"></script>
 <script src="coffee-database.js?v=20261231b"></script>
-<script src="staff.js?v=20261231a"></script>
+<script src="staff.js?v=20261231b"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* 员工管理 · 员工列表（数据来自受保护接口 /api/data/bootstrap 的 Staff，仅管理员可用） */
+/* 员工管理 · 员工列表（数据来自受保护接口 /api/data/bootstrap 的 Staff / Roles） */
 (function () {
   'use strict';
 
@@ -11,11 +11,11 @@
     dashboard: '工作台', 'daily-stock': '每日出入库', inventory: '库存与成本', 'cost-management': '单品成本',
     'purchase-analysis': '采购管理', 'sales-analysis': '商品销量分析', 'coupon-analysis': '优惠券及消费分析',
     'order-analysis': '课消/吧消分析', 'recharge-analysis': '充值数据分析', 'coffee-card-analysis': '咖啡卡分析',
-    'bar-marketing-analysis': '吧台店庆营销分析',
+    'bar-marketing-analysis': '吧台店庆营销分析', staff: '员工管理',
   };
-  const MODULE_KEYS = Object.keys(MODULE_LABELS);
+  const ROLE_KPI = { super_admin: 'kpiRoleSuper', admin: 'kpiRoleAdmin', barista: 'kpiRoleBarista', teacher: 'kpiRoleTeacher' };
 
-  const state = { list: [], keyword: '' };
+  const state = { list: [], roles: [], keyword: '', roleFilter: '' };
   let editingId = null;
 
   function toast(msg) {
@@ -23,7 +23,7 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => el.classList.remove('show'), 2800);
+    toast._t = setTimeout(() => el.classList.remove('show'), 3000);
   }
 
   const fmtDate = iso => {
@@ -34,13 +34,14 @@
     return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
   };
 
+  const assignableRoles = () => state.roles.filter(r => !r.fixed && r.key !== 'super_admin');
+
   function permSummary(s) {
-    if (s.builtin) return '<span class="perm-all">全部权限（内置管理员）</span>';
-    const perms = s.permissions;
-    if (perms === null || perms === undefined) return '<span class="perm-all">全部权限</span>';
-    const list = Array.isArray(perms) ? perms : [];
+    if (s.builtin || s.role === 'super_admin') return '<span class="perm-all">全部权限（超级管理员）</span>';
+    const list = Array.isArray(s.permissions) ? s.permissions : [];
     const names = list.filter(k => k !== 'dashboard').map(k => MODULE_LABELS[k] || k);
     if (!names.length) return '<span class="perm-tag">仅工作台</span>';
+    if (names.length === Object.keys(MODULE_LABELS).length - 1) return '<span class="perm-all">全部权限</span>';
     const show = names.slice(0, 4);
     const more = names.length - show.length;
     return `<div class="perm-tags">${show.map(n => `<span class="perm-tag">${esc(n)}</span>`).join('')}${more > 0 ? `<span class="perm-tag more">+${more}</span>` : ''}</div>`;
@@ -48,20 +49,18 @@
 
   function filtered() {
     const kw = state.keyword.trim().toLowerCase();
-    if (!kw) return state.list;
-    return state.list.filter(s => [s.displayName, s.phone, s.username].some(v => String(v || '').toLowerCase().includes(kw)));
+    return state.list.filter(s => (!state.roleFilter || s.role === state.roleFilter)
+      && (!kw || [s.displayName, s.phone, s.username, s.roleName].some(v => String(v || '').toLowerCase().includes(kw))));
   }
 
   function renderKpis() {
     const all = state.list;
     const admins = all.filter(s => s.builtin).length;
-    const normal = all.length - admins;
-    const limited = all.filter(s => !s.builtin && Array.isArray(s.permissions) && s.permissions.length < MODULE_KEYS.length).length;
     $('kpiStaffTotal').textContent = all.length;
-    $('kpiStaffSub').textContent = `内置管理员 ${admins} · 普通员工 ${normal}`;
-    $('kpiAdmin').textContent = admins;
-    $('kpiNormal').textContent = normal;
-    $('kpiLimited').textContent = limited;
+    $('kpiStaffSub').textContent = `内置管理员 ${admins} · 普通员工 ${all.length - admins}`;
+    for (const [role, id] of Object.entries(ROLE_KPI)) {
+      $(id).textContent = all.filter(s => s.role === role).length;
+    }
   }
 
   function render() {
@@ -71,12 +70,12 @@
       const initial = esc((s.displayName || s.phone || '员').trim().slice(0, 1));
       const actions = s.builtin
         ? '<span class="lock-tag">内置账号不可修改</span>'
-        : `<button class="text-btn" type="button" data-edit="${esc(s.id)}">编辑</button><a class="text-btn" href="permissions.html?id=${encodeURIComponent(s.id)}">权限</a><button class="text-btn danger" type="button" data-del="${esc(s.id)}">删除</button>`;
+        : `<button class="text-btn" type="button" data-edit="${esc(s.id)}">编辑</button><a class="text-btn" href="permissions.html?role=${encodeURIComponent(s.role)}">角色权限</a><button class="text-btn danger" type="button" data-del="${esc(s.id)}">删除</button>`;
       return `<tr>
         <td><div class="staff-name"><span class="staff-avatar${s.builtin ? ' admin' : ''}">${initial}</span><span class="staff-name-text"><strong>${esc(s.displayName || '未命名员工')}</strong><small>${s.builtin ? '服务端环境变量授权' : '后台员工账号'}</small></span></div></td>
         <td><span class="staff-phone">${esc(s.phone || s.username || '—')}</span></td>
+        <td><span class="role-badge role-${esc(s.role)}">${esc(s.roleName || '')}</span></td>
         <td>${permSummary(s)}</td>
-        <td><span class="role-badge ${s.builtin ? 'admin' : 'staff'}">${s.builtin ? '内置管理员' : '普通员工'}</span></td>
         <td><span class="staff-date">${esc(fmtDate(s.createdAt))}</span></td>
         <td class="actions">${actions}</td>
       </tr>`;
@@ -85,25 +84,46 @@
     $('recordCount').textContent = `共 ${rows.length} 人`;
   }
 
+  function fillRoleSelects() {
+    const roles = state.roles;
+    // 筛选下拉：全部角色
+    const filter = $('filterRole');
+    const currentFilter = filter.value;
+    filter.innerHTML = '<option value="">全部</option>' + roles.map(r => `<option value="${esc(r.key)}">${esc(r.name)}</option>`).join('');
+    filter.value = roles.some(r => r.key === currentFilter) ? currentFilter : '';
+    state.roleFilter = filter.value;
+    // 表单角色下拉：仅可分配角色（管理员 / 吧台 / 老师）
+    const select = $('fStaffRole');
+    const current = select.value;
+    select.innerHTML = assignableRoles().map(r => `<option value="${esc(r.key)}">${esc(r.name)}</option>`).join('');
+    if (assignableRoles().some(r => r.key === current)) select.value = current;
+  }
+
   async function load() {
-    const list = await CoffeeDB.listStaff();
+    const [list, roles] = await Promise.all([CoffeeDB.listStaff(), CoffeeDB.listRoles()]);
     state.list = Array.isArray(list) ? list : [];
+    state.roles = Array.isArray(roles) ? roles : [];
+    fillRoleSelects();
     render();
   }
 
   /* ---------- 新增 / 编辑弹窗 ---------- */
   function openModal(record) {
     editingId = record ? String(record.id) : null;
+    fillRoleSelects();
     $('staffModalTitle').textContent = record ? '编辑员工' : '新增员工';
     $('fStaffName').value = record ? (record.displayName || '') : '';
     $('fStaffPhone').value = record ? (record.phone || record.username || '') : '';
     $('fStaffPassword').value = '';
-    const pwdHint = $('fStaffPasswordHint');
+    const roles = assignableRoles();
+    const roleKey = record && roles.some(r => r.key === record.role) ? record.role : (roles.some(r => r.key === 'barista') ? 'barista' : (roles[0] && roles[0].key) || '');
+    $('fStaffRole').value = roleKey;
     const label = $('fStaffPasswordLabel');
+    const pwdHint = $('fStaffPasswordHint');
     if (record) {
       label.innerHTML = '登录密码（不修改请留空）';
       $('fStaffPassword').placeholder = '留空表示保持原密码不变';
-      pwdHint.textContent = '如需重置密码，请输入新密码（至少 6 位）；修改手机号后需使用新手机号登录';
+      pwdHint.textContent = '如需重置密码，请输入新密码（至少 6 位）；修改角色或手机号后员工需重新登录';
     } else {
       label.innerHTML = '登录密码 <span class="req">*</span>';
       $('fStaffPassword').placeholder = '至少 6 位';
@@ -120,7 +140,14 @@
 
   function bind() {
     $('filterKeyword').addEventListener('input', e => { state.keyword = e.target.value || ''; render(); });
-    $('clearFilterBtn').addEventListener('click', () => { $('filterKeyword').value = ''; state.keyword = ''; render(); });
+    $('filterRole').addEventListener('change', e => { state.roleFilter = e.target.value || ''; render(); });
+    $('clearFilterBtn').addEventListener('click', () => {
+      $('filterKeyword').value = '';
+      $('filterRole').value = '';
+      state.keyword = '';
+      state.roleFilter = '';
+      render();
+    });
     $('addBtn').addEventListener('click', () => openModal(null));
     $('staffCloseBtn').addEventListener('click', closeModal);
     $('staffCancelBtn').addEventListener('click', closeModal);
@@ -131,12 +158,14 @@
       e.preventDefault();
       const displayName = $('fStaffName').value.trim();
       const phone = $('fStaffPhone').value.trim();
+      const role = $('fStaffRole').value;
       const password = $('fStaffPassword').value;
       if (!displayName) { toast('请填写员工名称'); $('fStaffName').focus(); return; }
       if (!PHONE_RE.test(phone)) { toast('请填写正确的 11 位手机号'); $('fStaffPhone').focus(); return; }
+      if (!assignableRoles().some(r => r.key === role)) { toast('请选择角色（管理员 / 吧台 / 老师）'); $('fStaffRole').focus(); return; }
       if (!editingId && !password) { toast('请填写登录密码'); $('fStaffPassword').focus(); return; }
       if (password && password.length < 6) { toast('密码长度至少 6 位'); $('fStaffPassword').focus(); return; }
-      const payload = { displayName, phone, password };
+      const payload = { displayName, phone, role, password };
       const isEdit = Boolean(editingId);
       if (isEdit) payload.id = editingId;
       const btn = e.target.querySelector('button[type="submit"]');
@@ -145,7 +174,8 @@
         await CoffeeDB.saveStaff(payload);
         closeModal();
         await load();
-        toast(isEdit ? '员工信息已更新' : `员工「${displayName}」已新增，登录账号：${phone}`);
+        const roleName = (state.roles.find(r => r.key === role) || {}).name || role;
+        toast(isEdit ? `员工信息已更新（角色：${roleName}）` : `员工「${displayName}」已新增，登录账号：${phone}（${roleName}）`);
       } catch (err) {
         toast('保存失败：' + (err.message || '请重试'));
       } finally {

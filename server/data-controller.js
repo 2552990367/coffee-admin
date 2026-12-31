@@ -7,7 +7,7 @@ const {
   canAny, assertModules, moduleLabel,
 } = require('./permissions');
 
-const TABLES = new Set(['Expenses', 'Materials', 'Products', 'Sales', 'StockMovements', 'Inventory', 'Types', 'Staff']);
+const TABLES = new Set(['Expenses', 'Materials', 'Products', 'Sales', 'StockMovements', 'Inventory', 'Types', 'Staff', 'Roles']);
 
 function createDataController(cfg, auth, store) {
   const requireAuth = (req, res, next) => {
