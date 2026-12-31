@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="styles.css?v=20261231e">
 <link rel="stylesheet" href="coffee-card-analysis.css?v=20260924a">
 <link rel="stylesheet" href="cost-management.css?v=20260907a">
-<link rel="stylesheet" href="daily-stock.css?v=20261231e">
+<link rel="stylesheet" href="daily-stock.css?v=20261231f">
 </head>
 <body>
 <header class="topbar"><div class="brand"><span class="brand-mark">☕</span>日出咖啡馆管理平台</div><div class="top-actions"><span class="user-chip" id="topUserChip" title="当前登录账号">已登录</span></div></header>
@@ -96,7 +96,7 @@
         <label>日期 *<input id="fDate" type="date" required></label>
         <label>入库/出库 *<select id="fDirection" required><option value="入库">入库</option><option value="出库">出库</option></select></label>
         <label>产品编码<input id="fCode" readonly tabindex="-1" placeholder="选择产品后自动带出"></label>
-        <label>产品名称 *<select id="fName" required><option value="">请选择库存中的产品</option></select></label>
+        <label>产品名称 *<div id="fNameBox" class="ss-host"></div></label>
         <label>规格型号<input id="fSpec" readonly tabindex="-1" placeholder="选择产品后自动带出"></label>
         <label>单位<input id="fUnit" readonly tabindex="-1" placeholder="选择产品后自动带出"></label>
         <label>数量 *<input id="fQuantity" type="number" min="0" step="0.01" required></label>
@@ -117,6 +117,6 @@
 <script src="../vendor/supabase-2.112.3.js"></script>
 <script src="coffee-database.js?v=20260908c"></script>
 <script src="daily-stock-parser.js?v=20261231c"></script>
-<script src="daily-stock.js?v=20261231f"></script>
+<script src="daily-stock.js?v=20261231g"></script>
 </body>
 </html>

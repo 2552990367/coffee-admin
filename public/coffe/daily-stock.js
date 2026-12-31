@@ -15,6 +15,8 @@
     inventory: [],
     pending: [],
     pendingFailed: [],
+    formInventoryId: '',
+    formSelect: null,
     editingId: null,
     lastAddedIds: [],
   };
@@ -111,24 +113,174 @@
   function invOptionLabel(x) {
     return [x.name, x.spec || '', x.unit || ''].filter(Boolean).join(' · ');
   }
-  function fillInventorySelect(selectedId) {
-    const sorted = state.inventory.slice().sort((a, b) => {
+  function inventorySorted() {
+    return state.inventory.slice().sort((a, b) => {
       const za = INV_ZONES.indexOf(a.zone), zb = INV_ZONES.indexOf(b.zone);
       return (za < 0 ? 99 : za) - (zb < 0 ? 99 : zb) || (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0);
     });
-    let html = '<option value="">请选择库存中的产品</option>';
-    for (const zone of INV_ZONES) {
-      const items = sorted.filter(x => x.zone === zone);
-      if (!items.length) continue;
-      html += `<optgroup label="${esc(zone)}">` + items.map(x =>
-        `<option value="${esc(x.id)}"${x.id === selectedId ? ' selected' : ''}>${esc(invOptionLabel(x))}</option>`).join('') + '</optgroup>';
+  }
+  function inventorySelectItems() {
+    return inventorySorted().map(x => ({
+      id: x.id,
+      label: invOptionLabel(x),
+      meta: String(x.zone || '').replace('库存', ''),
+      search: `${x.zone || ''} ${x.brand || ''} ${x.supplier || ''}`,
+    }));
+  }
+  // 可搜索下拉选择框：输入关键字过滤，支持键盘上下选择
+  function createSearchSelect(opts) {
+    const mount = typeof opts.mount === 'string' ? $(opts.mount) : opts.mount;
+    const items = (opts.items || []).map(it => ({ ...it, id: String(it.id) }));
+    const byId = new Map(items.map(it => [it.id, it]));
+    const wrap = document.createElement('div');
+    wrap.className = 'ss';
+    wrap.innerHTML = '<div class="ss-control"><input class="ss-input" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false"><span class="ss-arrow">▾</span></div>';
+    mount.innerHTML = '';
+    mount.appendChild(wrap);
+    const input = wrap.querySelector('.ss-input');
+    const menu = document.createElement('div');
+    menu.className = 'ss-menu';
+    menu.hidden = true;
+    menu.dataset.ssOwner = opts.owner || 'x';
+    menu.innerHTML = '<div class="ss-list" role="listbox"></div><div class="ss-empty" hidden>没有匹配的商品</div>';
+    document.body.appendChild(menu);
+    const list = menu.querySelector('.ss-list');
+    const emptyEl = menu.querySelector('.ss-empty');
+    const normText = v => String(v || '').toLowerCase().replace(/\s+/g, '');
+    let current = opts.value ? String(opts.value) : '';
+    let visible = [];
+    let active = -1;
+    let opened = false;
+    const selectedItem = () => byId.get(current) || null;
+    const setDisplay = () => {
+      const it = selectedItem();
+      input.value = it ? it.label : '';
+      input.placeholder = opts.placeholder || '搜索并选择商品';
+    };
+    function positionMenu() {
+      const r = input.getBoundingClientRect();
+      const width = Math.max(r.width, opts.minWidth || 280);
+      menu.style.width = width + 'px';
+      menu.style.left = Math.max(8, Math.min(r.left, window.innerWidth - width - 8)) + 'px';
+      const spaceBelow = window.innerHeight - r.bottom - 8;
+      if (spaceBelow < 200 && r.top > spaceBelow) {
+        menu.style.top = 'auto';
+        menu.style.bottom = (window.innerHeight - r.top + 4) + 'px';
+        menu.style.maxHeight = Math.min(300, Math.max(120, r.top - 8)) + 'px';
+      } else {
+        menu.style.bottom = 'auto';
+        menu.style.top = (r.bottom + 4) + 'px';
+        menu.style.maxHeight = Math.min(300, Math.max(120, spaceBelow)) + 'px';
+      }
     }
-    const rest = sorted.filter(x => !INV_ZONES.includes(x.zone));
-    if (rest.length) {
-      html += '<optgroup label="其他">' + rest.map(x =>
-        `<option value="${esc(x.id)}"${x.id === selectedId ? ' selected' : ''}>${esc(invOptionLabel(x))}</option>`).join('') + '</optgroup>';
+    function renderList(query) {
+      const q = normText(query);
+      const filtered = q
+        ? items.filter(it => normText(it.label).includes(q) || normText(it.search || '').includes(q))
+        : items.slice();
+      visible = filtered.length > 150 ? filtered.slice(0, 150) : filtered;
+      active = -1;
+      emptyEl.hidden = visible.length > 0;
+      list.innerHTML = visible.map((it, i) =>
+        `<div class="ss-opt${it.id === current ? ' selected' : ''}" data-id="${esc(it.id)}" data-i="${i}" role="option"><span class="ss-opt-main">${esc(it.label)}</span>${it.meta ? `<span class="ss-meta">${esc(it.meta)}</span>` : ''}</div>`).join('');
     }
-    $('fName').innerHTML = html;
+    function openMenu() {
+      if (opened) return;
+      opened = true;
+      menu.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      positionMenu();
+      renderList(input.value === (selectedItem()?.label || '') ? '' : input.value);
+      window.addEventListener('resize', positionMenu);
+      window.addEventListener('scroll', positionMenu, true);
+    }
+    function closeMenu(restore = true) {
+      if (!opened) return;
+      opened = false;
+      menu.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      window.removeEventListener('resize', positionMenu);
+      window.removeEventListener('scroll', positionMenu, true);
+      if (restore) setDisplay();
+    }
+    function choose(id) {
+      current = id ? String(id) : '';
+      closeMenu(false);
+      setDisplay();
+      if (opts.onChange) opts.onChange(current, byId.get(current) || null);
+    }
+    input.addEventListener('focus', () => { openMenu(); try { input.select(); } catch (e) {} });
+    input.addEventListener('click', () => openMenu());
+    input.addEventListener('input', () => {
+      if (!opened) {
+        opened = true;
+        menu.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+        positionMenu();
+        window.addEventListener('resize', positionMenu);
+        window.addEventListener('scroll', positionMenu, true);
+      }
+      renderList(input.value);
+    });
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); closeMenu(); input.blur(); return; }
+      if (!opened && (e.key === 'ArrowDown' || e.key === 'Enter')) openMenu();
+      if (!opened) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!visible.length) return;
+        active = (active + (e.key === 'ArrowDown' ? 1 : -1) + visible.length) % visible.length;
+        list.querySelectorAll('.ss-opt').forEach((el, i) => el.classList.toggle('active', i === active));
+        const el = list.querySelector('.ss-opt.active');
+        if (el) el.scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter') {
+        if (visible.length) {
+          e.preventDefault();
+          choose(visible[active >= 0 ? active : 0].id);
+        }
+      }
+    });
+    list.addEventListener('mousedown', e => {
+      const opt = e.target.closest('.ss-opt');
+      if (!opt) return;
+      e.preventDefault();
+      choose(opt.dataset.id);
+    });
+    const onDocDown = e => {
+      if (!wrap.isConnected) { document.removeEventListener('mousedown', onDocDown, true); return; }
+      if (wrap.contains(e.target) || menu.contains(e.target)) return;
+      closeMenu();
+    };
+    document.addEventListener('mousedown', onDocDown, true);
+    setDisplay();
+    return {
+      wrap, menu, input,
+      value: () => current,
+      setValue(id) { current = id ? String(id) : ''; setDisplay(); },
+      setLow(flag) { wrap.classList.toggle('low', Boolean(flag)); },
+      focus() { input.focus(); },
+      destroy() { closeMenu(false); menu.remove(); document.removeEventListener('mousedown', onDocDown, true); },
+    };
+  }
+  function ensureFormInventorySelect() {
+    if (state.formSelect && state.formSelect.wrap.isConnected) return state.formSelect;
+    state.formSelect = createSearchSelect({
+      mount: $('fNameBox'),
+      owner: 'form',
+      items: inventorySelectItems(),
+      value: state.formInventoryId,
+      placeholder: '搜索或点击选择库存商品（名称 / 规格 / 单位）',
+      onChange: id => {
+        state.formInventoryId = id || '';
+        const item = selectedInventory();
+        applyInventoryForm(item);
+        if (item && !Number($('fUnitPrice').value)) {
+          const autoPrice = inventoryDefaultPrice(item);
+          if (autoPrice) { $('fUnitPrice').value = autoPrice; autoAmount(); }
+        }
+      },
+    });
+    return state.formSelect;
   }
   function applyInventoryForm(item) {
     $('fCode').value = item ? (item.barcode || '') : '';
@@ -150,7 +302,7 @@
     return (spec && sameName.find(x => (x.spec || '') === spec)) || sameName[0];
   }
   function selectedInventory() {
-    return state.inventory.find(x => x.id === $('fName').value) || null;
+    return state.inventory.find(x => x.id === state.formInventoryId) || null;
   }
 
   function openModal(record) {
@@ -159,7 +311,8 @@
     $('fDate').value = record ? record.date : dateLocal();
     $('fDirection').value = record ? record.direction : '入库';
     const inv = findInventoryForRecord(record);
-    fillInventorySelect(inv ? inv.id : '');
+    state.formInventoryId = inv ? inv.id : '';
+    ensureFormInventorySelect().setValue(state.formInventoryId);
     if (inv) applyInventoryForm(inv);
     else if (record) {
       // 历史记录未关联库存：先只读展示原值，保存时须重新从库存中选择
@@ -173,7 +326,7 @@
     $('fReceiver').value = record ? record.receiver || '' : '';
     $('fNote').value = record ? record.note || '' : '';
     $('stockModal').classList.add('show');
-    setTimeout(() => $('fName').focus(), 30);
+    setTimeout(() => { if (state.formSelect) state.formSelect.focus(); }, 30);
   }
 
   function closeModal() { $('stockModal').classList.remove('show'); state.editingId = null; }
@@ -272,8 +425,10 @@
     if (cnt) cnt.textContent = `共 ${state.pending.length} 条`;
   }
   function clearPending() {
+    state.pending.forEach(p => { if (p._ss) p._ss.destroy(); });
     state.pending = [];
     state.pendingFailed = [];
+    document.querySelectorAll('body > .ss-menu[data-ss-owner="pending"]').forEach(m => m.remove());
     const panel = $('pendingPanel');
     if (panel) panel.hidden = true;
     const rows = $('pendingRows');
@@ -284,6 +439,7 @@
     if (!panel) return;
     if (!state.pending.length) { clearPending(); return; }
     panel.hidden = false;
+    document.querySelectorAll('body > .ss-menu[data-ss-owner="pending"]').forEach(m => m.remove());
     $('pendingRows').innerHTML = state.pending.map((p, idx) => {
       const matches = matchInventory(p.rawName, p.spec || '');
       const top = matches[0] || null;
@@ -302,7 +458,7 @@
         <td><input type="date" data-f="date" value="${esc(p.date)}"></td>
         <td><select data-f="direction"><option value="入库"${p.direction === '入库' ? ' selected' : ''}>入库</option><option value="出库"${p.direction === '出库' ? ' selected' : ''}>出库</option></select></td>
         <td class="inv-cell">
-          <select data-f="inventoryId" class="pending-inv${needConfirm ? ' low' : ''}">${pendingOptionsHtml(matches, p.inventoryId)}</select>
+          <div class="ss-host" data-ss-idx="${idx}"></div>
           <div class="match-line"><span class="raw-name">识别文本：${esc(p.rawName || '—')}</span>${badge}</div>
         </td>
         <td><input type="number" data-f="quantity" min="0" step="0.001" value="${p.quantity}"></td>
@@ -312,6 +468,68 @@
         <td><button type="button" class="text-btn danger" data-drop="${idx}">忽略</button></td>
       </tr>`;
     }).join('');
+    // 为每行挂载可搜索的库存商品选择框（相似候选排前，其余为全部库存）
+    $('pendingRows').querySelectorAll('.ss-host[data-ss-idx]').forEach(host => {
+      const idx = Number(host.dataset.ssIdx);
+      const p = state.pending[idx];
+      if (!p) return;
+      const matches = matchInventory(p.rawName, p.spec || '');
+      p._ss = createSearchSelect({
+        mount: host,
+        owner: 'pending',
+        items: pendingSelectItems(matches),
+        value: p.inventoryId || '',
+        placeholder: matches.length ? '搜索或点击选择库存商品' : '库存中无相近商品，请搜索选择',
+        minWidth: 300,
+        onChange: id => applyPendingSelection(idx, id),
+      });
+      p._ss.setLow(!p.inventoryId);
+    });
+    updatePendingSummary();
+  }
+
+  // 待确认行候选项：相似度前 8 单独标注，其余为全部库存
+  function pendingSelectItems(matches) {
+    const top = matches.slice(0, 8);
+    const topIds = new Set(top.map(m => m.item.id));
+    const items = top.map(m => ({ id: m.item.id, label: invOptionLabel(m.item), meta: `相似度 ${Math.round(m.score * 100)}%`, search: '' }));
+    for (const x of inventorySorted()) {
+      if (topIds.has(x.id)) continue;
+      items.push({ id: x.id, label: invOptionLabel(x), meta: String(x.zone || '').replace('库存', ''), search: `${x.zone || ''} ${x.brand || ''} ${x.supplier || ''}` });
+    }
+    return items;
+  }
+
+  // 待确认行：选择/更改库存商品后刷新匹配徽标、单价（若原为空）与金额
+  function applyPendingSelection(idx, id) {
+    const p = state.pending[idx];
+    if (!p) return;
+    p.inventoryId = id || '';
+    const item = state.inventory.find(x => x.id === p.inventoryId) || null;
+    if (item && p.priceAuto) {
+      p.unitPrice = inventoryDefaultPrice(item);
+      p.amount = Math.round(p.quantity * p.unitPrice * 100) / 100;
+    }
+    const tr = document.querySelector(`#pendingRows tr[data-idx="${idx}"]`);
+    if (!tr) return;
+    const matches = matchInventory(p.rawName, p.spec);
+    const score = item ? (matches.find(m => m.item.id === item.id)?.score ?? p.bestScore) : 0;
+    tr.classList.toggle('need-confirm', !item);
+    if (p._ss) p._ss.setLow(!item);
+    const badge = tr.querySelector('.match-badge');
+    if (badge) {
+      badge.className = 'match-badge ' + (item ? 'ok' : 'warn');
+      badge.textContent = item
+        ? (score >= 0.999 ? '✓ 已匹配（完全一致）'
+          : score >= MATCH_AUTO_THRESHOLD ? `✓ 已自动匹配（相似度 ${Math.round(score * 100)}%）`
+          : '✓ 已手动确认')
+        : `请确认最接近的商品${p.bestItem ? '：' + p.bestItem.name : ''}`;
+    }
+    const priceInput = tr.querySelector('input[data-f="unitPrice"]');
+    if (priceInput) priceInput.value = p.unitPrice || '';
+    const cell = tr.querySelector('td.amount');
+    if (cell) cell.textContent = money(p.amount);
+    if (item) p.bestScore = Math.max(p.bestScore || 0, score);
     updatePendingSummary();
   }
 
@@ -379,33 +597,7 @@
       const p = state.pending[Number(tr.dataset.idx)];
       if (!p) return;
       const f = e.target.dataset.f;
-      if (f === 'direction') { p.direction = e.target.value; return; }
-      if (f !== 'inventoryId') return;
-      p.inventoryId = e.target.value;
-      const item = state.inventory.find(x => x.id === p.inventoryId) || null;
-      if (item && p.priceAuto) {
-        p.unitPrice = inventoryDefaultPrice(item);
-        p.amount = Math.round(p.quantity * p.unitPrice * 100) / 100;
-      }
-      const matches = matchInventory(p.rawName, p.spec);
-      const score = item ? (matches.find(m => m.item.id === item.id)?.score ?? p.bestScore) : 0;
-      e.target.classList.toggle('low', !item);
-      tr.classList.toggle('need-confirm', !item);
-      const badge = tr.querySelector('.match-badge');
-      if (badge) {
-        badge.className = 'match-badge ' + (item ? 'ok' : 'warn');
-        badge.textContent = item
-          ? (score >= 0.999 ? '✓ 已匹配（完全一致）'
-            : score >= MATCH_AUTO_THRESHOLD ? `✓ 已自动匹配（相似度 ${Math.round(score * 100)}%）`
-            : '✓ 已手动确认')
-          : `请确认最接近的商品${p.bestItem ? '：' + p.bestItem.name : ''}`;
-      }
-      const priceInput = tr.querySelector('input[data-f="unitPrice"]');
-      if (priceInput) priceInput.value = p.unitPrice || '';
-      const cell = tr.querySelector('td.amount');
-      if (cell) cell.textContent = money(p.amount);
-      if (item) p.bestScore = Math.max(p.bestScore || 0, score);
-      updatePendingSummary();
+      if (f === 'direction') { p.direction = e.target.value; }
     });
     rows.addEventListener('click', e => {
       const drop = e.target.closest('[data-drop]');
@@ -425,8 +617,7 @@
       const item = state.inventory.find(x => x.id === p.inventoryId);
       if (!item) {
         toast(`第 ${i + 1} 条还没有选择匹配的库存商品，请先确认`);
-        const sel = document.querySelector(`#pendingRows tr[data-idx="${i}"] select[data-f="inventoryId"]`);
-        if (sel) sel.focus();
+        if (p._ss) p._ss.focus();
         return;
       }
       if (!p.date) { toast(`第 ${i + 1} 条日期无效`); return; }
@@ -731,21 +922,13 @@
     $('closeModalBtn').addEventListener('click', closeModal);
     $('cancelModalBtn').addEventListener('click', closeModal);
     $('stockModal').addEventListener('click', e => { if (e.target === $('stockModal')) closeModal(); });
-    $('fName').addEventListener('change', () => {
-      const item = selectedInventory();
-      applyInventoryForm(item);
-      if (item && !Number($('fUnitPrice').value)) {
-        const autoPrice = inventoryDefaultPrice(item);
-        if (autoPrice) { $('fUnitPrice').value = autoPrice; autoAmount(); }
-      }
-    });
     bindPendingEvents();
     $('fQuantity').addEventListener('input', autoAmount);
     $('fUnitPrice').addEventListener('input', autoAmount);
     $('stockForm').addEventListener('submit', async e => {
       e.preventDefault();
       const item = selectedInventory();
-      if (!item) { toast('请从列表选择「库存与成本」中的产品'); $('fName').focus(); return; }
+      if (!item) { toast('请从列表选择「库存与成本」中的产品'); if (state.formSelect) state.formSelect.focus(); return; }
       const rec = {
         id: state.editingId || 'stock_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
         inventoryId: item.id,

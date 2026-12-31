@@ -54,3 +54,24 @@
 .pending-table td.amount{font-weight:600;color:#18314b;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pending-actions{display:flex;align-items:center;gap:10px;margin-top:14px}
 .pending-actions #pendingSummary{margin-right:auto;color:#7b8794;font-size:12px}
+
+/* 可搜索下拉选择（库存商品） */
+.ss-host{min-width:240px}
+.ss{position:relative;width:100%}
+.ss-control{position:relative}
+.ss-input{width:100%;height:40px;border:1px solid #dce5ef;border-radius:9px;padding:0 30px 0 11px;background:#fff;color:#1d2733;font-size:14px;outline:none;text-overflow:ellipsis}
+.ss-input:focus{border-color:#6fa5cf;box-shadow:0 0 0 3px #e6f2ff}
+.ss.low .ss-input{border-color:#f0b26b;background:#fffaf3}
+.ss-arrow{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#9fb0c4;font-size:12px;pointer-events:none}
+.ss-menu{position:fixed;z-index:600;background:#fff;border:1px solid #dbe5f0;border-radius:10px;box-shadow:0 12px 34px rgba(23,50,77,.18);padding:6px;overflow:hidden}
+.ss-list{max-height:264px;overflow:auto}
+.ss-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;font-size:13.5px;color:#273c55;cursor:pointer}
+.ss-opt:hover,.ss-opt.active{background:#eef6ff}
+.ss-opt.selected{background:#e6f1ff;color:#0c63d4;font-weight:600}
+.ss-opt-main{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ss-meta{font-size:11.5px;color:#8a9ab0;white-space:nowrap;flex:0 0 auto}
+.ss-empty{padding:12px 10px;color:#8a96a3;font-size:13px;text-align:center}
+.modal-form-grid .ss-control{margin-top:7px}
+.pending-table .inv-cell .ss-host{min-width:280px}
+.pending-table .inv-cell .ss-input{height:36px;font-size:13px}
+.pending-table td{padding-top:12px}
