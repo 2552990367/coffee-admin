@@ -1,1 +1,40 @@
-.filter-card{display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr auto;gap:12px;align-items:end}.filter-card label{display:flex;flex-direction:column;gap:6px;color:#50627a;font-size:13px}.filter-card select,.filter-card input{min-height:40px;border:1px solid #dce5f0;border-radius:9px;padding:8px 10px;background:#fff;color:#1c3556}.filter-card select{min-height:74px}.filter-summary{margin:10px 0 16px;color:#71829a;font-size:13px}.btn{border:0;border-radius:9px;padding:11px 16px;background:#edf4ff;color:#1762c4;cursor:pointer}.recharge-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:18px}.recharge-kpis article{background:#fff;border-radius:14px;padding:17px;box-shadow:0 7px 22px rgba(36,73,120,.06)}.recharge-kpis span{color:#72819a;font-size:13px}.recharge-kpis strong{display:block;margin-top:9px;font-size:24px;color:#163c72}.chart-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:18px}.chart-box{height:280px}.panel{margin-bottom:18px}.panel header p{color:#8492a6;font-size:13px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:850px}th,td{padding:12px 13px;border-bottom:1px solid #edf1f6;text-align:left;white-space:nowrap}th{background:#f7f9fc;color:#5c6e86;cursor:pointer}td{color:#334b68}.money{color:#1762c4;font-weight:600}.dept-bar{color:#16724f;background:#eaf8f1;padding:4px 8px;border-radius:12px}.dept-course{color:#7447aa;background:#f3edff;padding:4px 8px;border-radius:12px}.empty{text-align:center;color:#8b98aa;padding:30px}.loading.hidden{display:none}@media(max-width:1000px){.filter-card{grid-template-columns:1fr 1fr}.recharge-kpis{grid-template-columns:repeat(3,1fr)}.chart-grid{grid-template-columns:1fr}}@media(max-width:600px){.recharge-kpis{grid-template-columns:1fr 1fr}}
+/* 充值数据分析 · 页面样式（与全站筛选栏、指标卡、面板风格统一） */
+
+/* 筛选栏：白底圆角卡片 + 统一高度下拉框，取代原先的原生多选列表框 */
+.filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.filter-bar label{display:flex;align-items:center;gap:7px;color:#4b5662;font-size:13px;white-space:nowrap}
+.filter-bar select,.filter-bar input{height:40px;border:1px solid #dce5ef;border-radius:9px;padding:0 11px;background:#fff;color:#1d2733;font-size:14px;outline:none}
+.filter-bar select{min-width:120px;cursor:pointer}
+.filter-bar select:focus,.filter-bar input:focus{border-color:#6fa5cf;box-shadow:0 0 0 3px #e6f2ff}
+.filter-bar .search{flex:1;min-width:180px;width:auto;max-width:none;margin:0}
+.filter-bar .btn{margin-left:auto}
+.filter-summary{margin:0 2px 16px;color:#7b8794;font-size:13px}
+
+/* 指标卡：沿用全站卡片观感 */
+.recharge-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:18px}
+.recharge-kpis article{background:#fff;border-radius:14px;padding:20px;box-shadow:0 8px 24px rgba(36,73,120,.06)}
+.recharge-kpis span{color:#64748b;font-size:13px}
+.recharge-kpis strong{display:block;margin-top:9px;font-size:26px;line-height:1.25;color:#16365f;font-variant-numeric:tabular-nums}
+
+/* 图表与表格 */
+.chart-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:18px}
+.chart-box{height:280px}
+.panel{margin-bottom:18px}
+.panel header p{color:#8492a6;font-size:12px;margin:0}
+.table-wrap{overflow:auto}
+.table-wrap table{min-width:850px}
+.table-wrap th[data-key],.table-wrap th[data-detail]{cursor:pointer;user-select:none}
+.money{color:#1762c4;font-weight:600;font-variant-numeric:tabular-nums}
+.dept-bar{color:#16724f;background:#eaf8f1;padding:3px 9px;border-radius:999px;font-size:12px}
+.dept-course{color:#7447aa;background:#f3edff;padding:3px 9px;border-radius:999px;font-size:12px}
+.negative{padding:14px 16px;border-radius:10px;color:#b42318;background:#fff4f2;border:1px solid #f6c9c2}
+
+/* 加载遮罩 */
+.loading{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(244,247,252,.75);color:#4b5662;font-size:14px}
+.loading.hidden{display:none}
+.loading .spinner{width:20px;height:20px;border:2px solid #cfe0f5;border-top-color:#1877e8;border-radius:50%;animation:recharge-spin .8s linear infinite}
+@keyframes recharge-spin{to{transform:rotate(360deg)}}
+
+@media(max-width:1200px){.recharge-kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1000px){.chart-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.recharge-kpis{grid-template-columns:repeat(2,1fr)}}
