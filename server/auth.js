@@ -35,20 +35,44 @@ function tokenHash(token) {
   return crypto.createHash('sha256').update(token).digest('hex');
 }
 
+// 权限列表为 NULL 表示全部权限（管理员/环境变量账号）；数组表示仅限所列模块
+function parsePermissions(raw) {
+  if (raw === null || raw === undefined || raw === '') return null;
+  try {
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr.map(String) : null;
+  } catch { return null; }
+}
+
+function userPayload(row) {
+  return {
+    id: row.id,
+    username: row.username,
+    displayName: row.display_name || '',
+    phone: row.phone || '',
+    permissions: parsePermissions(row.permissions),
+    // 内置管理员（服务端环境变量账号）固定拥有全部权限，可管理员工
+    isAdmin: row.source === 'env',
+  };
+}
+
 function createAuth(db, cfg) {
   const sessionTtlMs = cfg.auth.sessionTtlMs;
 
   function ensureAccount(username, password, displayName) {
     const row = db.prepare('select * from app_users where username = ?').get(username);
+    const phone = /^1[3-9]\d{9}$/.test(username) ? username : null;
     if (!row) {
-      db.prepare('insert into app_users(id,username,password_hash,display_name,created_at) values(?,?,?,?,?)')
-        .run(crypto.randomUUID(), username, hashPassword(password), displayName, new Date().toISOString());
+      db.prepare('insert into app_users(id,username,password_hash,display_name,phone,source,created_at) values(?,?,?,?,?,?,?)')
+        .run(crypto.randomUUID(), username, hashPassword(password), displayName, phone, 'env', new Date().toISOString());
       return;
     }
     // 凭据来自服务端环境变量，变更密码后重启即生效
     if (!verifyPassword(password, row.password_hash)) {
       db.prepare('update app_users set password_hash = ? where id = ?').run(hashPassword(password), row.id);
     }
+    // 旧库账号补齐来源标记，保证内置管理员始终拥有全部权限且不可在员工管理中被删改
+    db.prepare("update app_users set source = 'env', phone = coalesce(phone, ?) where id = ?").run(phone, row.id);
   }
 
   function ensureUser() {
@@ -94,14 +118,14 @@ function createAuth(db, cfg) {
   function currentUser(req) {
     const token = parseCookies(req.headers.cookie)[COOKIE_NAME];
     if (!token) return null;
-    const row = db.prepare(`select u.id,u.username,u.display_name,s.expires_at
+    const row = db.prepare(`select u.id,u.username,u.display_name,u.phone,u.permissions,u.source,s.expires_at
       from sessions s join app_users u on u.id = s.user_id where s.token_hash = ?`).get(tokenHash(token));
     if (!row) return null;
     if (new Date(row.expires_at).getTime() <= Date.now()) {
       db.prepare('delete from sessions where token_hash = ?').run(tokenHash(token));
       return null;
     }
-    return { id: row.id, username: row.username, displayName: row.display_name };
+    return userPayload(row);
   }
 
   function login(req, res, body) {
@@ -116,7 +140,7 @@ function createAuth(db, cfg) {
     }
     const { token, expires } = createSession(row.id);
     setCookie(res, token, expires);
-    return { ok: true, user: { id: row.id, username: row.username, displayName: row.display_name } };
+    return { ok: true, user: userPayload(row) };
   }
 
   function logout(req, res) {
@@ -130,4 +154,4 @@ function createAuth(db, cfg) {
   return { currentUser, login, logout };
 }
 
-module.exports = { createAuth, hashPassword, verifyPassword, COOKIE_NAME };
+module.exports = { createAuth, hashPassword, verifyPassword, COOKIE_NAME, parsePermissions };

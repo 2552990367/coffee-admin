@@ -1,0 +1,74 @@
+/* 员工管理（员工列表 / 权限管理）· 页面样式（沿用全站设计语言） */
+
+/* 工具栏 */
+.staff-toolbar .search{flex:1;max-width:340px;margin-right:auto}
+.staff-toolbar>div{display:flex;align-items:center;gap:9px}
+.stock-count{color:#8a96a3;font-size:12px;margin-right:4px}
+
+/* 员工表格 */
+.staff-table-wrap{overflow:auto}
+.staff-table{width:100%;min-width:820px;border-collapse:collapse}
+.staff-table th{white-space:nowrap;font-size:13px;text-align:left;color:#5b6b80;font-weight:600;padding:13px 14px;background:#f5f8fc;border-bottom:1px solid #e7edf5}
+.staff-table td{padding:13px 14px;font-size:13.5px;vertical-align:middle;border-bottom:1px solid #eef2f7}
+.staff-table tbody tr:last-child td{border-bottom:0}
+.staff-table tbody tr:hover td{background:#fafcff}
+.staff-table td.actions{white-space:nowrap}
+.staff-table td.actions .text-btn + .text-btn{margin-left:12px}
+.staff-name{display:flex;align-items:center;gap:10px}
+.staff-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#e6f1ff,#f1f7ff);color:#1769dc;font-weight:700;font-size:14px}
+.staff-avatar.admin{background:linear-gradient(145deg,#fff1e0,#fff7ee);color:#c2680f}
+.staff-name-text{display:flex;flex-direction:column;min-width:0}
+.staff-name-text strong{color:#18314b;font-weight:600}
+.staff-name-text small{color:#94a3b8;font-size:11.5px}
+.staff-phone{font-variant-numeric:tabular-nums;color:#334153;letter-spacing:.02em}
+.staff-date{color:#64748b;font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* 徽标与权限标签 */
+.role-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;line-height:18px;white-space:nowrap;background:#edf3ff;color:#2d6cdf}
+.role-badge.admin{background:#fff3e5;color:#c2680f}
+.role-badge.staff{background:#e9f8f1;color:#17865b}
+.perm-tags{display:flex;flex-wrap:wrap;gap:6px;max-width:440px}
+.perm-tag{display:inline-block;padding:2px 8px;border-radius:6px;background:#f4f7fb;color:#51647d;font-size:12px;line-height:18px;white-space:nowrap}
+.perm-tag.more{background:#eef6ff;color:#1769dc}
+.perm-all{display:inline-flex;align-items:center;gap:6px;color:#17865b;font-weight:600;font-size:13px}
+.lock-tag{color:#a0aec0;font-size:12.5px}
+
+/* 员工弹窗 */
+.staff-modal-panel{width:min(560px,96vw)}
+.staff-form fieldset{border:1px solid #e7edf5;border-radius:12px;padding:14px 18px 18px;margin:0 0 4px}
+.staff-form legend{padding:0 8px;color:#18314b;font-weight:600;font-size:13px}
+.staff-form .modal-form-grid{grid-template-columns:1fr;gap:14px}
+.staff-form label small{display:block;margin-top:5px;color:#94a3b8;font-size:11.5px;line-height:1.5}
+.staff-form .req{color:#e05252}
+.staff-form input::placeholder{color:#a9b4c2}
+
+/* 权限管理 */
+.perm-intro{background:#f5f9ff;border:1px solid #dbe9fb;border-radius:12px;padding:12px 16px;color:#3d5877;font-size:13px;line-height:1.7;margin:0 0 16px}
+.perm-intro strong{color:#1769dc}
+.perm-list{display:flex;flex-direction:column;gap:14px}
+.perm-card{background:#fff;border:1px solid var(--line,#e7edf5);border-radius:14px;box-shadow:0 8px 24px rgba(36,73,120,.06);padding:18px 20px;transition:border-color .2s,box-shadow .2s}
+.perm-card.focus{border-color:#a9ccf7;box-shadow:0 0 0 3px #e6f2ff,0 8px 24px rgba(36,73,120,.08)}
+.perm-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.perm-card-title{display:flex;align-items:center;gap:10px;min-width:0}
+.perm-card-title h3{margin:0;font-size:15px;color:#18314b;font-weight:600}
+.perm-card-title small{color:#7b8794;font-size:12.5px;font-variant-numeric:tabular-nums}
+.perm-card-actions{display:flex;align-items:center;gap:8px}
+.perm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.perm-option{display:flex;flex-direction:row;align-items:center;gap:8px;padding:9px 12px;border:1px solid #dce5ef;border-radius:9px;background:#fff;color:#334153;font-size:13.5px;cursor:pointer;user-select:none;transition:border-color .15s,background .15s,box-shadow .15s}
+.perm-option:hover{border-color:#9dc4ec;background:#f7fbff}
+.perm-option input{flex:0 0 16px;width:16px;height:16px;min-height:0;margin:0;padding:0;accent-color:#2578e0;cursor:pointer}
+.perm-option span{flex:1;min-width:0;line-height:1.35}
+.perm-option.checked{border-color:#a9ccf7;background:#eef6ff;color:#0c5cc7;font-weight:600}
+.perm-option.locked{background:#f5f7fa;color:#64748b;cursor:default;border-color:#e3e9f1}
+.perm-option.locked input{cursor:default}
+.perm-card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed #e8eef6}
+.perm-foot-note{color:#8a96a3;font-size:12px}
+.perm-empty{background:#fff;border:1px dashed #dbe4ef;border-radius:14px;padding:40px 20px;text-align:center;color:#8a96a3}
+
+@media(max-width:900px){
+  .staff-toolbar{flex-wrap:wrap}
+  .staff-toolbar .search{max-width:none;flex-basis:100%}
+  .staff-toolbar>div{width:100%;justify-content:flex-end}
+  .perm-card{padding:14px}
+  .perm-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}

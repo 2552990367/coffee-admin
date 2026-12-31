@@ -24,6 +24,65 @@
     bootstrap: null,
   };
 
+  // ---------- 员工模块权限：页面 / 链接 ↔ 模块 key（与侧边栏菜单一一对应） ----------
+  const PAGE_MODULES = {
+    '': 'dashboard', 'index.html': 'dashboard',
+    'daily-stock.html': 'daily-stock',
+    'inventory.html': 'inventory',
+    'cost-management.html': 'cost-management', 'product-form.html': 'cost-management',
+    'purchase-analysis.html': 'purchase-analysis', 'expense-type-management.html': 'purchase-analysis',
+    'sales-analysis.html': 'sales-analysis',
+    'coupon-analysis.html': 'coupon-analysis',
+    'order-analysis.html': 'order-analysis',
+    'recharge-analysis.html': 'recharge-analysis',
+    'coffee-card-analysis.html': 'coffee-card-analysis',
+    'bar-marketing-analysis.html': 'bar-marketing-analysis',
+    'staff.html': '__admin', 'permissions.html': '__admin',
+  };
+  const MODULE_LABELS = {
+    dashboard: '工作台', 'daily-stock': '每日出入库', inventory: '库存与成本', 'cost-management': '单品成本',
+    'purchase-analysis': '采购管理', 'sales-analysis': '商品销量分析', 'coupon-analysis': '优惠券及消费分析',
+    'order-analysis': '课消/吧消分析', 'recharge-analysis': '充值数据分析', 'coffee-card-analysis': '咖啡卡分析',
+    'bar-marketing-analysis': '吧台店庆营销分析', '__admin': '员工管理',
+  };
+
+  function pageKeyFromPath(pathname) {
+    const clean = String(pathname || '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+    const last = clean.substring(clean.lastIndexOf('/') + 1);
+    return last === '.' ? '' : last;
+  }
+
+  function currentModuleKey() {
+    return PAGE_MODULES[pageKeyFromPath(location.pathname)] || '';
+  }
+
+  function hrefModuleKey(href) {
+    const raw = String(href || '').split('?')[0].split('#')[0];
+    if (raw === '' || raw === '.' || raw === './' || raw === '/') return 'dashboard';
+    return PAGE_MODULES[pageKeyFromPath(raw.replace(/^\.?\//, ''))] || '';
+  }
+
+  // 权限判定：内置管理员拥有全部权限；permissions 为 null 表示全部模块；否则按数组；工作台始终可访问
+  function canAccess(moduleKey) {
+    const user = STATE.user;
+    if (!user) return false;
+    if (!moduleKey) return true;
+    if (moduleKey === 'dashboard') return true;
+    if (user.isAdmin) return true;
+    if (moduleKey === '__admin') return false;
+    const perms = user.permissions;
+    if (perms === null || perms === undefined) return true;
+    return Array.isArray(perms) && perms.includes(moduleKey);
+  }
+
+  // 供页面脚本判断当前账号是否有某模块权限（演示模式不生效）
+  STATE.canAccess = canAccess;
+
+  function whenDomReady(fn) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn, { once: true });
+    else fn();
+  }
+
   const REPORT_FILES = new Set([
     'bar-marketing-analysis.json',
     'bar-marketing-v2.json',
@@ -97,6 +156,93 @@
     return btn;
   }
 
+  // 按当前员工权限隐藏侧边栏菜单项与首页常用功能卡片；全部子项无权的父分类整组隐藏
+  function applyMenuPermissions() {
+    if (!STATE.enabled || STATE.mode !== 'real' || !STATE.user) return;
+    document.querySelectorAll('.sidebar a.nav-link').forEach(a => {
+      const key = hrefModuleKey(a.getAttribute('href'));
+      a.style.display = key && key !== 'dashboard' && !canAccess(key) ? 'none' : '';
+    });
+    document.querySelectorAll('.sidebar .nav-group').forEach(group => {
+      const links = Array.from(group.querySelectorAll('.nav-group-children a.nav-link'));
+      if (!links.length) return;
+      group.style.display = links.some(a => a.style.display !== 'none') ? '' : 'none';
+    });
+    document.querySelectorAll('.entry-grid a.entry-card').forEach(a => {
+      const key = hrefModuleKey(a.getAttribute('href'));
+      a.style.display = key && key !== 'dashboard' && !canAccess(key) ? 'none' : '';
+    });
+  }
+
+  let deniedOverlay = null;
+
+  // 登录层 / 无权限提示层共用的基础样式（只注入一次，与页面原有样式解耦）
+  function ensureAuthStyles() {
+    if (document.getElementById('rd-auth-style')) return;
+    const style = document.createElement('style');
+    style.id = 'rd-auth-style';
+    style.textContent = `
+      .rd-mask{position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#eef6ff 0,#f7f9fd 45%,#f4f7fc 100%);display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+      .rd-card{width:360px;max-width:calc(100vw - 32px);background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(15,23,42,.25);padding:28px 28px 24px;color:#1e293b}
+      .rd-title{font-size:18px;font-weight:700;margin:0 0 6px;color:#0f172a}
+      .rd-desc{font-size:12px;line-height:1.6;color:#64748b;margin:0 0 18px}
+      .rd-label{display:block;font-size:12px;font-weight:600;color:#475569;margin:0 0 6px}
+      .rd-input{width:100%;box-sizing:border-box;height:38px;border:1px solid #cbd5e1;border-radius:8px;padding:0 12px;font-size:14px;outline:none;margin-bottom:14px}
+      .rd-input:focus{border-color:#2d6cdf;box-shadow:0 0 0 3px rgba(45,108,223,.12)}
+      .rd-btn{width:100%;height:40px;border:0;border-radius:8px;background:#2d6cdf;color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+      .rd-btn:hover{background:#2258b8}
+      .rd-btn:disabled{opacity:.6;cursor:wait}
+      .rd-err{min-height:18px;margin:0 0 4px;font-size:12px;color:#dc2626}
+      .rd-noaccess-actions{display:flex;gap:10px}
+      .rd-btn-link{display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
+      .rd-btn-ghost{background:#eef2f7;color:#334153}
+      .rd-btn-ghost:hover{background:#e2e8f0}
+    `;
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  function showNoAccess(message) {
+    lockPage();
+    applyMode();
+    ensureAuthStyles();
+    const key = currentModuleKey();
+    const label = MODULE_LABELS[key] || '该';
+    const text = message || `当前账号没有「${label}」模块的访问权限，请联系管理员在「员工管理 → 权限管理」中开通。`;
+    if (deniedOverlay) {
+      deniedOverlay.querySelector('.rd-noaccess-desc').textContent = text;
+      deniedOverlay.style.display = 'flex';
+      return;
+    }
+    const mask = document.createElement('div');
+    mask.className = 'rd-mask';
+    mask.innerHTML = `<div class="rd-card" role="dialog" aria-modal="true" aria-label="暂无访问权限">
+      <h2 class="rd-title">暂无访问权限</h2>
+      <p class="rd-desc rd-noaccess-desc"></p>
+      <div class="rd-noaccess-actions">
+        <a class="rd-btn rd-btn-link" href="./">返回工作台</a>
+        <button class="rd-btn rd-btn-ghost" type="button">切换账号</button>
+      </div>
+    </div>`;
+    document.body.appendChild(mask);
+    deniedOverlay = mask;
+    mask.querySelector('.rd-noaccess-desc').textContent = text;
+    mask.querySelector('.rd-btn-ghost').addEventListener('click', async () => {
+      try { await originalFetch(apiUrl(`${API}/auth/logout`), { method: 'POST', credentials: 'same-origin' }); } catch {}
+      location.replace('./');
+    });
+  }
+
+  // 应用权限：隐藏无权菜单 + 拦截当前页；返回 true 表示当前页无权访问（页面保持锁定）
+  function applyPermissions() {
+    applyMenuPermissions();
+    const key = currentModuleKey();
+    if (STATE.enabled && STATE.mode === 'real' && STATE.user && key && !canAccess(key)) {
+      showNoAccess();
+      return true;
+    }
+    return false;
+  }
+
   // 在线预览平台要求同源请求携带 sharecode，统一附加到所有数据接口
   function apiUrl(path) {
     let sc = '';
@@ -147,21 +293,7 @@
       loginOverlay.style.display = 'flex';
       return;
     }
-    const style = document.createElement('style');
-    style.textContent = `
-      .rd-mask{position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#eef6ff 0,#f7f9fd 45%,#f4f7fc 100%);display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-      .rd-card{width:360px;max-width:calc(100vw - 32px);background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(15,23,42,.25);padding:28px 28px 24px;color:#1e293b}
-      .rd-title{font-size:18px;font-weight:700;margin:0 0 6px;color:#0f172a}
-      .rd-desc{font-size:12px;line-height:1.6;color:#64748b;margin:0 0 18px}
-      .rd-label{display:block;font-size:12px;font-weight:600;color:#475569;margin:0 0 6px}
-      .rd-input{width:100%;box-sizing:border-box;height:38px;border:1px solid #cbd5e1;border-radius:8px;padding:0 12px;font-size:14px;outline:none;margin-bottom:14px}
-      .rd-input:focus{border-color:#2d6cdf;box-shadow:0 0 0 3px rgba(45,108,223,.12)}
-      .rd-btn{width:100%;height:40px;border:0;border-radius:8px;background:#2d6cdf;color:#fff;font-size:14px;font-weight:600;cursor:pointer}
-      .rd-btn:hover{background:#2258b8}
-      .rd-btn:disabled{opacity:.6;cursor:wait}
-      .rd-err{min-height:18px;margin:0 0 4px;font-size:12px;color:#dc2626}
-    `;
-    document.head.appendChild(style);
+    ensureAuthStyles();
 
     const mask = document.createElement('div');
     mask.className = 'rd-mask';
@@ -196,10 +328,17 @@
         STATE.user = json.user;
         STATE.mode = 'real';
         await loadBootstrap();
-        mask.style.display = 'none';
         renderTopUser();
-        unlockPage();
         ensureLogoutButton();
+        const pageKey = currentModuleKey();
+        mask.style.display = 'none';
+        if (pageKey && !canAccess(pageKey)) {
+          whenDomReady(() => showNoAccess());
+        } else {
+          if (deniedOverlay) deniedOverlay.style.display = 'none';
+          unlockPage();
+          applyPermissions();
+        }
         if (loginResolve) { const fn = loginResolve; loginResolve = null; fn(); }
       } catch (e) {
         errEl.textContent = e.message || '登录失败，请重试';
@@ -226,7 +365,7 @@
 
   function installRealCoffeeDb() {
     const cache = {
-      Expenses: [], Materials: [], Products: [], Sales: [], StockMovements: [], Inventory: [], Types: [],
+      Expenses: [], Materials: [], Products: [], Sales: [], StockMovements: [], Inventory: [], Types: [], Staff: [],
     };
     let readyPromise = null;
 
@@ -240,6 +379,7 @@
         StockMovements: STATE.bootstrap.StockMovements || [],
         Inventory: STATE.bootstrap.Inventory || [],
         Types: STATE.bootstrap.Types || [],
+        Staff: STATE.bootstrap.Staff || [],
       });
     };
 
@@ -295,6 +435,14 @@
       upsertProducts: async rows => { await mutate('upsertProducts', { records: rows }); await loadBootstrap(); },
       removeProduct: async id => { await mutate('removeProduct', { id }); await loadBootstrap(); },
       replaceSales: async rows => { await mutate('replaceSales', { records: rows }); await loadBootstrap(); return rows.length; },
+      listStaff: async () => { await ensureReady(); return cache.Staff.slice(); },
+      saveStaff: async staff => { const r = await mutate('saveStaff', staff || {}); await loadBootstrap(); return r; },
+      removeStaff: async id => { await mutate('removeStaff', { id }); await loadBootstrap(); },
+      setStaffPermissions: async (id, permissions) => {
+        const r = await mutate('setStaffPermissions', { id, permissions });
+        await loadBootstrap();
+        return r;
+      },
       resetPreview: async () => { await ensureReady(); },
       clearPreview: async () => { await ensureReady(); },
       getBootstrap: async () => { await ensureReady(); return STATE.bootstrap; },
@@ -338,8 +486,19 @@
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureLogoutButton, { once: true });
         else ensureLogoutButton();
       };
-      try { await loadBootstrap(); renderTopUser(); unlockPage(); mountLogout(); }
-      catch {
+      try {
+        await loadBootstrap();
+        renderTopUser();
+        mountLogout();
+        const pageKey = currentModuleKey();
+        if (pageKey && !canAccess(pageKey)) {
+          whenDomReady(() => showNoAccess());
+        } else {
+          unlockPage();
+          whenDomReady(() => applyPermissions());
+          window.addEventListener('load', () => applyPermissions(), { once: true });
+        }
+      } catch {
         STATE.authenticated = false;
         showLogin('真实数据加载失败，请重新登录');
       }
