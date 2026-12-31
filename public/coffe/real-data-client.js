@@ -349,6 +349,24 @@
     }
   })();
 
+  // 树形侧边菜单：点击父分类展开 / 收起子项
+  (function bindSidebarGroups() {
+    const bind = () => {
+      document.querySelectorAll('.nav-group-title').forEach(btn => {
+        if (btn.__treeBound) return;
+        btn.__treeBound = true;
+        btn.addEventListener('click', () => {
+          const group = btn.closest('.nav-group');
+          if (!group) return;
+          const collapsed = group.classList.toggle('collapsed');
+          btn.setAttribute('aria-expanded', String(!collapsed));
+        });
+      });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, { once: true });
+    else bind();
+  })();
+
   // 拦截前端对 data/*.json 的只读请求，转为受登录保护的接口
   window.fetch = function (input, init) {
     const urlStr = typeof input === 'string' ? input : (input && input.url) || '';
