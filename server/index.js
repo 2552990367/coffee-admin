@@ -4,6 +4,7 @@ const http = require('node:http');
 const { loadConfig } = require('./config');
 const { createBaiduOcrService } = require('./baidu-ocr-service');
 const { createBaiduSpeechService } = require('./baidu-speech-service');
+const { createLocalSpeechService } = require('./local-speech-service');
 const { createOcrController } = require('./ocr-controller');
 const { createSpeechController } = require('./speech-controller');
 const { createDataStore } = require('./data-store');
@@ -17,7 +18,12 @@ const { log } = require('./logger');
 function createServer(cfg) {
   const service = createBaiduOcrService(cfg.ocr);
   const ocrController = createOcrController(cfg, service);
-  const speechService = createBaiduSpeechService(cfg.speech);
+  // 语音识别引擎：优先百度短语音（配置了密钥时）；否则使用服务器本地离线模型（SenseVoice）
+  let speechService = createBaiduSpeechService(cfg.speech);
+  if (!speechService.enabled) {
+    const localSpeech = createLocalSpeechService(cfg.speech);
+    if (localSpeech.enabled) speechService = localSpeech;
+  }
   const speechController = createSpeechController(cfg, speechService);
   const speechLimit = rateLimit(cfg.speech.rateLimitPerMin);
   const ctx = requestContext(cfg);
@@ -53,6 +59,7 @@ function createServer(cfg) {
           service: 'coffee-admin',
           ocrEnabled: service.enabled,
           speechEnabled: speechService.enabled,
+          speechEngine: speechService.enabled ? (speechService.engine || 'baidu') : 'none',
           realDataEnabled: Boolean(dataController),
           uptimeSec: Math.round(process.uptime()),
         });

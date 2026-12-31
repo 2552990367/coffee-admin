@@ -112,6 +112,10 @@ function loadConfig(env = process.env) {
       timeoutMs: intEnv(env, 'BAIDU_SPEECH_TIMEOUT_MS', 20000, 1000, 120000),
       rateLimitPerMin: intEnv(env, 'BAIDU_SPEECH_RATE_LIMIT_PER_MIN', 30, 1, 600),
       maxAudioSeconds: intEnv(env, 'BAIDU_SPEECH_MAX_SECONDS', 30, 1, 60),
+      // 本地离线语音识别（sherpa-onnx + SenseVoice）：未配置百度语音密钥时自动启用，无需任何云端 Key
+      localEnabled: String(env.SPEECH_LOCAL_ENABLED ?? 'true').trim() !== 'false',
+      localDir: path.resolve(rootDir, env.SPEECH_LOCAL_DIR || 'private/asr/sense-voice'),
+      localThreads: intEnv(env, 'SPEECH_LOCAL_THREADS', 2, 1, 8),
     },
     corsOrigins,
     rootDir,

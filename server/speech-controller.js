@@ -6,13 +6,13 @@ const { Errors } = require('./errors');
 function createSpeechController(cfg, service) {
   const getConfig = (req, res) => sendJson(res, 200, {
     enabled: Boolean(service.enabled),
-    engine: service.enabled ? 'baidu' : 'none',
+    engine: service.enabled ? (service.engine || 'baidu') : 'none',
     maxSeconds: cfg.speech.maxAudioSeconds,
   });
 
   const recognize = async (req, res, body) => {
     if (!service.enabled) {
-      throw Errors.notConfigured('语音识别服务尚未开通，请先配置百度语音识别密钥', 'SPEECH_NOT_CONFIGURED');
+      throw Errors.notConfigured('语音识别服务尚未开通，请先在服务器配置语音识别模型或密钥', 'SPEECH_NOT_CONFIGURED');
     }
     const audio = typeof body?.audio === 'string' ? body.audio : '';
     if (!audio) throw Errors.badRequest('缺少音频数据');

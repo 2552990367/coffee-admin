@@ -112,7 +112,7 @@ function createBaiduSpeechService(cfg) {
     return Array.isArray(payload?.result) ? payload.result.join('').trim() : '';
   }
 
-  return { enabled: cfg.enabled, recognize, fetchToken };
+  return { enabled: cfg.enabled, engine: cfg.enabled ? 'baidu' : 'none', recognize, fetchToken };
 }
 
 module.exports = { createBaiduSpeechService };

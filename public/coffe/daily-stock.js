@@ -21,6 +21,43 @@
     lastAddedIds: [],
   };
 
+  /* ---------- 语音识别文本规整：中文数字转阿拉伯数字、中文标点转空格 ---------- */
+  function cnIntToNumber(str) {
+    const d = { 零: 0, 〇: 0, 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+    let total = 0, num = 0;
+    for (const ch of str) {
+      if (ch in d) num = d[ch];
+      else if (ch === '十') { total += (num || 1) * 10; num = 0; }
+      else if (ch === '百') { total += (num || 1) * 100; num = 0; }
+      else if (ch === '千') { total += (num || 1) * 1000; num = 0; }
+      else return null;
+    }
+    return total + num;
+  }
+  function cnNumberToken(intPart, fracPart) {
+    const n = cnIntToNumber(intPart);
+    if (n === null) return null;
+    if (fracPart === undefined || fracPart === null) return String(n);
+    const map = { 零: '0', 〇: '0', 一: '1', 二: '2', 两: '2', 三: '3', 四: '4', 五: '5', 六: '6', 七: '7', 八: '8', 九: '9' };
+    const frac = [...fracPart].map(c => map[c] || '').join('');
+    return frac ? `${n}.${frac}` : String(n);
+  }
+  function normalizeSpokenText(raw) {
+    let text = String(raw || '');
+    // 中文标点 → 空格：避免识别结果里的逗号把「入库牛奶2瓶，单价6.95元」拆成两条
+    text = text.replace(/[，,。；;、！!？?：:]/g, ' ');
+    const unitPat = '千克|毫升|克|升|瓶|袋|盒|份|个|杯|箱|包|桶|罐|支|把|斤|组|件|提|条|块|片|元|kg|KG|g|ml|mL|L';
+    // 中文数字 + 单位/元，如「两瓶」「四点九元」「二十五克」→ 2瓶 / 4.9元 / 25克
+    text = text.replace(new RegExp(`([零〇一二两三四五六七八九十百千]+)(?:点([零〇一二三四五六七八九]+))?(?=(?:${unitPat}))`, 'g'),
+      (m, i, f) => cnNumberToken(i, f) ?? m);
+    // 「单价四点九」「数量两」等后接无单位数字
+    text = text.replace(/((?:单价|价格|进价|售价|数量)\s*)([零〇一二两三四五六七八九十百千]+)(?:点([零〇一二三四五六七八九]+))?/g,
+      (m, pre, i, f) => pre + (cnNumberToken(i, f) ?? i));
+    // 日期：十二月三十号 → 12-30
+    text = text.replace(/(\d{1,2})\s*月\s*(\d{1,2})\s*[日号]?/g, '$1-$2');
+    return text.replace(/\s+/g, ' ').trim();
+  }
+
   // 每日出入库「收货人」自动取当前登录人，不可修改：普通员工用员工名称，内置管理员用登录手机号
   function currentReceiver() {
     const u = window.__COFFEE_REAL_DATA && window.__COFFEE_REAL_DATA.user;
@@ -813,7 +850,7 @@
           });
           const json = await res.json().catch(() => ({}));
           if (!res.ok) throw new Error(json?.error?.message || '语音识别失败，请重试');
-          const text = String(json.text || '').trim();
+          const text = normalizeSpokenText(json.text || '');
           if (!text) throw new Error('没有识别到语音，请再说一次');
           hideTip();
           $('sentenceInput').value = text;
@@ -840,7 +877,7 @@
       btn.textContent = '⏹ 停止';
       toast('正在聆听，请说出出入库内容…');
       recognition.onresult = event => {
-        const transcript = String(event.results?.[0]?.[0]?.transcript || '').trim();
+        const transcript = normalizeSpokenText(event.results?.[0]?.[0]?.transcript || '');
         if (transcript) {
           hideTip();
           $('sentenceInput').value = transcript;
@@ -899,7 +936,7 @@
 
     speechCfgPromise.then(cfg => {
       if (cfg && cfg.enabled) {
-        btn.title = `点击开始说话，自动转成文字（最长 ${cfg.maxSeconds || 30} 秒）`;
+        btn.title = `点击开始说话，自动转成文字（${cfg.engine === 'local' ? '服务器本地离线识别' : '云端识别'}，最长 ${cfg.maxSeconds || 30} 秒）`;
         if (isMobile) hideTip();
       } else if (inWeChat) {
         btn.title = '微信内置浏览器不支持网页语音识别，请用键盘语音或到系统浏览器打开';
