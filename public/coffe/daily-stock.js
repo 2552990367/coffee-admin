@@ -253,7 +253,13 @@
       setDisplay();
       if (opts.onChange) opts.onChange(current, byId.get(current) || null);
     }
-    input.addEventListener('focus', () => { openMenu(); try { input.select(); } catch (e) {} });
+    // 程序化静默聚焦（如弹窗刚打开时）只聚焦输入框，不自动展开下拉列表
+    let silentFocus = false;
+    input.addEventListener('focus', () => {
+      if (silentFocus) { silentFocus = false; return; }
+      openMenu();
+      try { input.select(); } catch (e) {}
+    });
     input.addEventListener('click', () => openMenu());
     input.addEventListener('input', () => {
       if (!opened) {
@@ -302,7 +308,17 @@
       value: () => current,
       setValue(id) { current = id ? String(id) : ''; setDisplay(); },
       setLow(flag) { wrap.classList.toggle('low', Boolean(flag)); },
-      focus() { input.focus(); },
+      focus(silent) {
+        if (!silent) {
+          // 已聚焦时再调用不会触发 focus 事件，这里直接展开，保证校验失败时的引导有效
+          if (document.activeElement === input) openMenu();
+          else input.focus();
+          return;
+        }
+        silentFocus = true;
+        input.focus();
+        silentFocus = false;
+      },
       destroy() { closeMenu(false); menu.remove(); document.removeEventListener('mousedown', onDocDown, true); },
     };
   }
@@ -371,7 +387,8 @@
     $('fReceiver').value = record ? (record.receiver || currentReceiver()) : currentReceiver();
     $('fNote').value = record ? record.note || '' : '';
     $('stockModal').classList.add('show');
-    setTimeout(() => { if (state.formSelect) state.formSelect.focus(); }, 30);
+    // 弹窗打开时静默聚焦产品名称输入框：可直接键入搜索，但不自动弹出下拉列表
+    setTimeout(() => { if (state.formSelect) state.formSelect.focus(true); }, 30);
   }
 
   function closeModal() { $('stockModal').classList.remove('show'); state.editingId = null; }
