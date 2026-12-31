@@ -41,6 +41,24 @@
   let realDb = null;
   let logoutBtn = null;
 
+  // 顶部统一展示当前登录的手机号/账号（即登录用户名）
+  function renderTopUser() {
+    const header = document.querySelector('header.topbar');
+    if (!header) return;
+    const actions = header.querySelector('.top-actions');
+    const host = actions || header;
+    if (actions) header.querySelectorAll(':scope > .top-icon').forEach(el => el.remove());
+    let chip = host.querySelector('.user-chip');
+    if (!chip) {
+      chip = document.createElement('span');
+      chip.className = 'user-chip';
+      host.insertBefore(chip, host.firstChild);
+    }
+    const name = STATE.user && (STATE.user.username || STATE.user.displayName);
+    if (name) chip.textContent = name;
+    chip.title = name ? `当前登录账号：${name}` : '当前登录账号';
+  }
+
   // 右上角「退出登录」按钮：登录后出现，点击注销并回到登录层
   function ensureLogoutButton() {
     if (logoutBtn && document.body && document.body.contains(logoutBtn)) return logoutBtn;
@@ -179,6 +197,7 @@
         STATE.mode = 'real';
         await loadBootstrap();
         mask.style.display = 'none';
+        renderTopUser();
         unlockPage();
         ensureLogoutButton();
         if (loginResolve) { const fn = loginResolve; loginResolve = null; fn(); }
@@ -319,7 +338,7 @@
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureLogoutButton, { once: true });
         else ensureLogoutButton();
       };
-      try { await loadBootstrap(); unlockPage(); mountLogout(); }
+      try { await loadBootstrap(); renderTopUser(); unlockPage(); mountLogout(); }
       catch {
         STATE.authenticated = false;
         showLogin('真实数据加载失败，请重新登录');
