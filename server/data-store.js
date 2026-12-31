@@ -451,7 +451,7 @@ function createDataStore(dbPath) {
     return records;
   }
 
-  function mutate(op, payload) {
+  function mutate(op, payload, user) {
     const now = new Date().toISOString();
     const records = payload?.records;
     const id = payload?.id;
@@ -578,9 +578,16 @@ function createDataStore(dbPath) {
           specification=excluded.specification,unit=excluded.unit,quantity=excluded.quantity,
           unit_price=excluded.unit_price,amount=excluded.amount,receiver=excluded.receiver,
           note=excluded.note,inventory_id=excluded.inventory_id,updated_at=excluded.updated_at`);
+        // 收货人强制为当前登录人（忽略前端传入值）；编辑已有记录时保留原收货人，同样不可修改
+        const forcedReceiver = user && user.receiverName ? String(user.receiverName) : '';
+        const prevReceiverStmt = db.prepare('select receiver from coffee_stock_movements where id = ?');
         db.exec('begin immediate;');
         try {
           for (const r of rows) {
+            if (forcedReceiver) {
+              const prev = prevReceiverStmt.get(r.id);
+              r.receiver = prev && prev.receiver ? prev.receiver : forcedReceiver;
+            }
             let inv = null;
             if (r.inventory_id) {
               inv = invStmt.get(r.inventory_id) || null;

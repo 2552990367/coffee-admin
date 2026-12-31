@@ -21,6 +21,13 @@
     lastAddedIds: [],
   };
 
+  // 每日出入库「收货人」自动取当前登录人，不可修改：普通员工用员工名称，内置管理员用登录手机号
+  function currentReceiver() {
+    const u = window.__COFFEE_REAL_DATA && window.__COFFEE_REAL_DATA.user;
+    if (!u) return '';
+    return u.receiverName || ((!u.isAdmin && u.displayName) ? u.displayName : (u.username || ''));
+  }
+
   function toast(msg) {
     const el = $('toast');
     el.textContent = msg;
@@ -324,7 +331,7 @@
     $('fAmount').value = '';
     autoAmount();
     if (!$('fAmount').value && record && record.amount) $('fAmount').value = record.amount;
-    $('fReceiver').value = record ? record.receiver || '' : '';
+    $('fReceiver').value = record ? (record.receiver || currentReceiver()) : currentReceiver();
     $('fNote').value = record ? record.note || '' : '';
     $('stockModal').classList.add('show');
     setTimeout(() => { if (state.formSelect) state.formSelect.focus(); }, 30);
@@ -467,7 +474,7 @@
         <td><input type="number" data-f="quantity" min="0" step="0.001" value="${p.quantity}"></td>
         <td class="num unit-price">${p.unitPrice ? money(p.unitPrice) : '<span style="color:#b8c2cf">—</span>'}</td>
         <td class="num amount">${money(p.amount)}</td>
-        <td><input data-f="receiver" value="${esc(p.receiver || '')}" placeholder="选填"></td>
+        <td class="receiver-cell">${esc(p.receiver || currentReceiver())}</td>
         <td><button type="button" class="text-btn danger" data-drop="${idx}">忽略</button></td>
       </tr>`;
     }).join('');
@@ -562,7 +569,8 @@
         bestItem: top ? top.item : null,
         quantity, unitPrice,
         amount: Math.round(quantity * unitPrice * 100) / 100,
-        receiver: r.receiver || '',
+        // 收货人固定为当前登录人，忽略语句中识别到的「收货人XXX」
+        receiver: currentReceiver() || r.receiver || '',
       };
     });
     state.lastAddedIds = [];
@@ -582,7 +590,6 @@
       if (!p) return;
       const f = e.target.dataset.f;
       if (f === 'date') p.date = e.target.value;
-      else if (f === 'receiver') p.receiver = e.target.value;
       else if (f === 'quantity') {
         p.quantity = Number(e.target.value) || 0;
         p.amount = Math.round(p.quantity * p.unitPrice * 100) / 100;
@@ -629,7 +636,7 @@
         quantity: p.quantity,
         unitPrice: inventoryDefaultPrice(item),
         amount: Math.round(p.quantity * inventoryDefaultPrice(item) * 100) / 100,
-        receiver: p.receiver || '',
+        receiver: p.receiver || currentReceiver(),
         note: p.note || '一句话录入',
       });
     }
@@ -939,7 +946,7 @@
         quantity: Number($('fQuantity').value),
         unitPrice: inventoryDefaultPrice(item),
         amount: Math.round((Number($('fQuantity').value) || 0) * inventoryDefaultPrice(item) * 100) / 100,
-        receiver: $('fReceiver').value.trim(),
+        receiver: $('fReceiver').value.trim() || currentReceiver(),
         note: $('fNote').value.trim(),
       };
       if (!rec.date || !Number.isFinite(rec.quantity) || rec.quantity <= 0) {

@@ -63,6 +63,8 @@ function userPayload(db, row) {
     permissions: perms,
     // 内置管理员（服务端环境变量账号）固定拥有全部权限，受保护不可删改
     isAdmin: builtin,
+    // 每日出入库「收货人」：自动取当前登录人（普通员工用员工名称，内置账号用登录手机号）
+    receiverName: (!builtin && (row.display_name || '').trim()) ? row.display_name.trim() : row.username,
   };
 }
 

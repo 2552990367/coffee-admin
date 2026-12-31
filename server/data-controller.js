@@ -66,7 +66,8 @@ function createDataController(cfg, auth, store) {
   const mutate = (req, res, body) => {
     const op = String(body?.op || '');
     if (OP_MODULES[op]) assert(req.user, OP_MODULES[op]);
-    const result = store.mutate(op, body?.payload || {});
+    // 传入当前登录用户，供服务端强制「收货人=当前登录人」等字段约束
+    const result = store.mutate(op, body?.payload || {}, req.user);
     sendJson(res, 200, result);
   };
 

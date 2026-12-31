@@ -31,15 +31,15 @@
       <header><h2>一句话 / 语音快速录入</h2><span id="todayLine"></span></header>
       <div class="quick-entry-row">
         <button class="btn" id="voiceBtn" type="button" title="点击开始语音输入">🎙 语音输入</button>
-        <textarea id="sentenceInput" rows="1" placeholder="输入或说出：12-30 入库 牛奶 2瓶 单价4.9 收货人吕庆庆；名称需先在「库存与成本」中维护，可换行一次录多笔"></textarea>
+        <textarea id="sentenceInput" rows="1" placeholder="输入或说出：12-30 入库 牛奶 2瓶 单价4.9；名称需先在「库存与成本」中维护，可换行一次录多笔；收货人自动取当前登录人"></textarea>
         <button class="btn primary" id="parseBtn" type="button">识别并录入</button>
       </div>
       <div class="voice-tip" id="voiceTip" hidden></div>
       <div class="quick-examples">
         <span>示例：</span>
-        <button class="chip" type="button" data-example="今天入库牛奶2瓶单价4.9收货人吕庆庆">今天入库牛奶2瓶单价4.9收货人吕庆庆</button>
-        <button class="chip" type="button" data-example="出库牛奶1瓶收货人吕庆庆">出库牛奶1瓶收货人吕庆庆</button>
-        <button class="chip" type="button" data-example="12-30 入库 牛奶 2瓶 单价4.9 金额9.8 收货人吕庆庆">带金额</button>
+        <button class="chip" type="button" data-example="今天入库牛奶2瓶单价4.9">今天入库牛奶2瓶单价4.9</button>
+        <button class="chip" type="button" data-example="出库牛奶1瓶">出库牛奶1瓶</button>
+        <button class="chip" type="button" data-example="12-30 入库 牛奶 2瓶 单价4.9 金额9.8">带金额</button>
       </div>
       <div class="quick-feedback" id="voiceFeedback" hidden></div>
     </section>
@@ -88,7 +88,7 @@
 <div class="manage-modal" id="stockModal">
   <div class="manage-modal-panel small">
     <header>
-      <div><h2 id="modalTitle">新增出入库记录</h2><p>产品名称 / 编码 / 规格型号 / 单位 / 单价自动取自「库存与成本」，不可修改；金额按数量 × 单价自动计算</p></div>
+      <div><h2 id="modalTitle">新增出入库记录</h2><p>产品名称 / 编码 / 规格型号 / 单位 / 单价自动取自「库存与成本」，不可修改；金额按数量 × 单价自动计算；收货人自动为当前登录人，不可修改</p></div>
       <button type="button" class="modal-x" id="closeModalBtn">×</button>
     </header>
     <form id="stockForm">
@@ -102,7 +102,7 @@
         <label>数量 *<input id="fQuantity" type="number" min="0" step="0.01" required></label>
         <label>单价（元）<input id="fUnitPrice" readonly tabindex="-1" placeholder="选择产品后自动带出（库存进货价）"></label>
         <label>金额（元）<input id="fAmount" readonly tabindex="-1" placeholder="按数量 × 单价自动计算"></label>
-        <label>收货人<input id="fReceiver" placeholder="例如：吕庆庆"></label>
+        <label>收货人（当前登录人，不可修改）<input id="fReceiver" readonly tabindex="-1" placeholder="自动填入当前登录人" title="收货人自动取当前登录人，不可修改"></label>
         <label class="full">备注<input id="fNote" placeholder="选填"></label>
       </div>
       <footer>
@@ -117,6 +117,6 @@
 <script src="../vendor/supabase-2.112.3.js"></script>
 <script src="coffee-database.js?v=20260908c"></script>
 <script src="daily-stock-parser.js?v=20261231e"></script>
-<script src="daily-stock.js?v=20261231h"></script>
+<script src="daily-stock.js?v=20261231i"></script>
 </body>
 </html>
