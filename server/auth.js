@@ -82,7 +82,7 @@ function createAuth(db, cfg) {
       db.prepare('update app_users set password_hash = ? where id = ?').run(hashPassword(password), row.id);
     }
     // 旧库账号补齐来源与角色标记，保证内置管理员始终拥有全部权限且不可在员工管理中被删改
-    db.prepare("update app_users set source = 'env', role = 'super_admin', phone = coalesce(phone, ?) where id = ?").run(phone, row.id);
+    db.prepare("update app_users set source = 'env', role = 'super_admin', phone = coalesce(phone, ?), display_name = ? where id = ?").run(phone, displayName, row.id);
   }
 
   function ensureUser() {

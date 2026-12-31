@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="coffee-card-analysis.css?v=20260924a">
 <link rel="stylesheet" href="cost-management.css?v=20260907a">
 <link rel="stylesheet" href="inventory.css?v=20261231a">
-<link rel="stylesheet" href="staff.css?v=20261231c">
+<link rel="stylesheet" href="staff.css?v=20261231d">
 </head>
 <body>
 <header class="topbar"><div class="brand"><span class="brand-mark">☕</span>日出咖啡馆管理平台</div><div class="top-actions"><span class="user-chip" id="topUserChip" title="当前登录账号">已登录</span></div></header>
@@ -23,10 +23,9 @@
 
     <section class="card-kpis staff-kpis">
       <article><span>员工总数</span><strong id="kpiStaffTotal">0</strong><small id="kpiStaffSub">内置管理员 0 · 普通员工 0</small></article>
-      <article><span>超级管理员</span><strong id="kpiRoleSuper">0</strong><small>内置管理员，固定全部权限</small></article>
+      <article><span>超级管理员</span><strong id="kpiRoleSuper">0</strong><small>内置管理员账号，固定全部权限</small></article>
       <article><span>管理员</span><strong id="kpiRoleAdmin">0</strong><small>可管理员工与全部业务模块</small></article>
       <article><span>吧台</span><strong id="kpiRoleBarista">0</strong><small>出入库与库存成本维护</small></article>
-      <article><span>老师</span><strong id="kpiRoleTeacher">0</strong><small>查看经营分析报表</small></article>
     </section>
 
     <div class="toolbar staff-toolbar">
@@ -86,6 +85,6 @@
 <div class="toast" id="toast"></div>
 <script src="../vendor/supabase-2.112.3.js"></script>
 <script src="coffee-database.js?v=20261231b"></script>
-<script src="staff.js?v=20261231b"></script>
+<script src="staff.js?v=20261231c"></script>
 </body>
 </html>

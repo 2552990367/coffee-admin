@@ -7,8 +7,8 @@
 .staff-toolbar>div{display:flex;align-items:center;gap:9px}
 .stock-count{color:#8a96a3;font-size:12px;margin-right:4px}
 
-/* 员工列表 KPI：5 个角色卡片 */
-.card-kpis.staff-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+/* 员工列表 KPI：4 个角色卡片 */
+.card-kpis.staff-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
 .staff-kpis article small{display:block;margin-top:8px;color:#94a3b8;font-size:12px;line-height:1.5}
 
 /* 员工表格：结构复用 .inv-table，仅补充本页单元格内容 */
@@ -28,7 +28,6 @@
 .role-badge.role-super_admin,.role-badge.admin{background:#fff3e5;color:#c2680f}
 .role-badge.role-admin{background:#edf3ff;color:#2d6cdf}
 .role-badge.role-barista,.role-badge.staff{background:#e9f8f1;color:#17865b}
-.role-badge.role-teacher{background:#f3e8ff;color:#7e22ce}
 
 /* 权限标签 */
 .perm-tags{display:flex;flex-wrap:wrap;gap:6px;max-width:420px}
@@ -51,7 +50,6 @@
 .perm-role-icon{width:38px;height:38px;flex:0 0 38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#e6f1ff,#f1f7ff);color:#1769dc;font-weight:700;font-size:15px}
 .perm-role-icon.role-super_admin{background:linear-gradient(145deg,#fff1e0,#fff7ee);color:#c2680f}
 .perm-role-icon.role-barista{background:linear-gradient(145deg,#e7f8f0,#f1fbf6);color:#17865b}
-.perm-role-icon.role-teacher{background:linear-gradient(145deg,#f3e8ff,#faf5ff);color:#7e22ce}
 .perm-card-title h3{margin:0;font-size:15px;color:#18314b;font-weight:600;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;line-height:1.5}
 .perm-card-title h3 small{flex-basis:100%;font-weight:400;color:#7b8794;font-size:12.5px;line-height:1.5}
 .perm-role-desc{margin:0 0 12px;color:#5b6b80;font-size:13px;line-height:1.6}

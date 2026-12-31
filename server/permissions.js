@@ -38,11 +38,6 @@ const ROLE_DEFS = [
     description: '负责吧台每日出入库与库存成本维护',
     defaultPermissions: ['dashboard', 'daily-stock', 'inventory', 'cost-management'],
   },
-  {
-    key: 'teacher', name: '老师', fixed: false,
-    description: '查看经营分析报表，不参与库存与员工管理',
-    defaultPermissions: ['dashboard', 'sales-analysis', 'coupon-analysis', 'order-analysis', 'recharge-analysis', 'coffee-card-analysis', 'bar-marketing-analysis'],
-  },
 ];
 const ROLE_KEYS = new Set(ROLE_DEFS.map(r => r.key));
 // 可分配给普通员工的角色（超级管理员仅限内置账号）

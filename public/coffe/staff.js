@@ -13,7 +13,7 @@
     'order-analysis': '课消/吧消分析', 'recharge-analysis': '充值数据分析', 'coffee-card-analysis': '咖啡卡分析',
     'bar-marketing-analysis': '吧台店庆营销分析', staff: '员工管理',
   };
-  const ROLE_KPI = { super_admin: 'kpiRoleSuper', admin: 'kpiRoleAdmin', barista: 'kpiRoleBarista', teacher: 'kpiRoleTeacher' };
+  const ROLE_KPI = { super_admin: 'kpiRoleSuper', admin: 'kpiRoleAdmin', barista: 'kpiRoleBarista' };
 
   const state = { list: [], roles: [], keyword: '', roleFilter: '' };
   let editingId = null;
@@ -92,7 +92,7 @@
     filter.innerHTML = '<option value="">全部</option>' + roles.map(r => `<option value="${esc(r.key)}">${esc(r.name)}</option>`).join('');
     filter.value = roles.some(r => r.key === currentFilter) ? currentFilter : '';
     state.roleFilter = filter.value;
-    // 表单角色下拉：仅可分配角色（管理员 / 吧台 / 老师）
+    // 表单角色下拉：仅可分配角色（管理员 / 吧台）
     const select = $('fStaffRole');
     const current = select.value;
     select.innerHTML = assignableRoles().map(r => `<option value="${esc(r.key)}">${esc(r.name)}</option>`).join('');
@@ -162,7 +162,7 @@
       const password = $('fStaffPassword').value;
       if (!displayName) { toast('请填写员工名称'); $('fStaffName').focus(); return; }
       if (!PHONE_RE.test(phone)) { toast('请填写正确的 11 位手机号'); $('fStaffPhone').focus(); return; }
-      if (!assignableRoles().some(r => r.key === role)) { toast('请选择角色（管理员 / 吧台 / 老师）'); $('fStaffRole').focus(); return; }
+      if (!assignableRoles().some(r => r.key === role)) { toast('请选择角色（管理员 / 吧台）'); $('fStaffRole').focus(); return; }
       if (!editingId && !password) { toast('请填写登录密码'); $('fStaffPassword').focus(); return; }
       if (password && password.length < 6) { toast('密码长度至少 6 位'); $('fStaffPassword').focus(); return; }
       const payload = { displayName, phone, role, password };

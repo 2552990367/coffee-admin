@@ -142,6 +142,16 @@ function createDataStore(dbPath) {
       insertRole.run(def.key, def.name, def.description, def.defaultPermissions === null ? null : JSON.stringify(def.defaultPermissions),
         def.fixed ? 1 : 0, index, nowSeed);
     });
+    // 下线已移除的角色（如原「老师」）：其员工改回「吧台」并强制重新登录
+    const roleKeys = ROLE_DEFS.map(r => r.key);
+    const removed = db.prepare(`select key from app_roles where key not in (${roleKeys.map(() => '?').join(',')})`).all(...roleKeys);
+    if (removed.length) {
+      const keys = removed.map(r => r.key);
+      const ph = keys.map(() => '?').join(',');
+      db.prepare(`update app_users set role = 'barista', updated_at = ? where role in (${ph})`).run(nowSeed, ...keys);
+      db.prepare(`delete from sessions where user_id in (select id from app_users where role in (${ph}))`).run(...keys);
+      db.prepare(`delete from app_roles where key in (${ph})`).run(...keys);
+    }
     // 旧账号补齐角色：环境变量账号 → 超级管理员；其他历史员工 → 管理员（保持原有全部权限体验）
     db.exec("update app_users set role = 'super_admin' where source = 'env' and (role is null or role = '');");
     db.exec("update app_users set role = 'admin' where coalesce(source, '') <> 'env' and (role is null or role = '');");
@@ -639,7 +649,7 @@ function createDataStore(dbPath) {
         const roleInput = str(payload?.role).trim();
         const requireAssignableRole = value => {
           if (!ROLE_KEYS.has(value) || !ASSIGNABLE_ROLE_KEYS.includes(value)) {
-            throw Errors.badRequest('请选择有效的角色（管理员 / 吧台 / 老师）');
+            throw Errors.badRequest('请选择有效的角色（管理员 / 吧台）');
           }
           return value;
         };
