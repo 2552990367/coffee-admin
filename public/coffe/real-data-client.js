@@ -28,6 +28,7 @@
   const PAGE_MODULES = {
     '': 'dashboard', 'index.html': 'dashboard',
     'daily-stock.html': 'daily-stock',
+    'stock-analysis.html': 'daily-stock',
     'inventory.html': 'inventory',
     'cost-management.html': 'cost-management', 'product-form.html': 'cost-management',
     'purchase-analysis.html': 'purchase-analysis', 'expense-type-management.html': 'purchase-analysis',

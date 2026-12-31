@@ -1,0 +1,75 @@
+/* 每日出入库分析（数据分析 > 每日出入库）· 页面样式（复用全站筛选栏 / 指标卡 / 面板风格，本文件仅补充本页专属样式） */
+
+.sa-preset-bar{gap:12px}
+.sa-preset-bar .sa-tilde{color:#94a3b8;font-size:13px}
+.sa-pills{display:flex;flex-wrap:wrap;gap:6px}
+.sa-pills button{border:1px solid #dce5ef;background:#fff;color:#4b5662;font-size:13px;line-height:1;padding:9px 13px;border-radius:999px;cursor:pointer;transition:.15s}
+.sa-pills button:hover{border-color:#9dc4ec;color:#1769dc}
+.sa-pills button.active{background:linear-gradient(90deg,#e6f1ff,#f1f7ff);border-color:#a9ccf7;color:#0969d7;font-weight:600}
+
+.sa-kpis small{display:block;margin-top:8px;color:#94a3b8;font-size:12px;line-height:1.5}
+.sa-kpis strong.sa-pair{font-size:22px;letter-spacing:0}
+.sa-kpis strong.neg{color:#c2410c}
+
+.sa-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;background:#f1f5f9;border-radius:9px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:#5b6b80;font-size:12.5px;line-height:1;padding:7px 11px;border-radius:7px;cursor:pointer;transition:.15s}
+.seg button:hover{color:#1769dc}
+.seg button.active{background:#fff;color:#0969d7;font-weight:600;box-shadow:0 1px 4px rgba(23,50,77,.12)}
+
+.panel header h2{margin:0}
+.panel header p{margin:3px 0 0}
+.panel header select.sa-mini-select{height:36px;font-size:13px;min-width:118px}
+
+.sa-top-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sa-top-col h3{margin:0 0 10px;font-size:13px;color:#64748b;font-weight:600}
+.rank-list{display:flex;flex-direction:column;gap:9px}
+.rank-row{display:grid;grid-template-columns:22px minmax(90px,1.25fr) minmax(80px,2fr) auto;gap:10px;align-items:center;font-size:13px}
+.rank-no{width:20px;height:20px;border-radius:6px;background:#f1f5f9;color:#64748b;display:grid;place-items:center;font-size:11.5px;font-weight:600}
+.rank-no.top{background:#e6f1ff;color:#1769dc}
+.rank-out .rank-no.top{background:#fff1dd;color:#c2680f}
+.rank-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#273c55}
+.rank-name small{color:#94a3b8;font-size:11.5px;margin-left:4px}
+.rank-bar{height:8px;border-radius:999px;background:#eef3f9;overflow:hidden}
+.rank-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#3da8ff,#1877e8)}
+.rank-out .rank-bar i{background:linear-gradient(90deg,#ffc46b,#f3931e)}
+.rank-val{font-variant-numeric:tabular-nums;color:#18314b;font-weight:600;white-space:nowrap}
+.rank-empty{color:#94a3b8;font-size:13px;padding:20px 0;text-align:center}
+
+.sa-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.sa-badge.ok{background:#e9f8f1;color:#17865b}
+.sa-badge.warn{background:#fff3e5;color:#c2680f}
+.alert-list{display:flex;flex-direction:column;gap:10px}
+.alert-item{border:1px solid #fde3c3;background:#fffaf2;border-radius:10px;padding:11px 14px}
+.alert-item.info{border-color:#d6e6fb;background:#f5f9ff}
+.alert-item h4{margin:0 0 5px;font-size:13.5px;color:#9a5b0b;display:flex;align-items:center;gap:6px}
+.alert-item.info h4{color:#1d5fb8}
+.alert-item .alert-desc{margin:0 0 5px;color:#7b8794;font-size:12px;line-height:1.6}
+.alert-item ul{margin:0;padding-left:18px;color:#4b5d72;font-size:12.5px;line-height:1.85}
+.alert-ok{padding:14px 16px;border-radius:10px;color:#16724f;background:#f0faf5;border:1px solid #c6ecda;font-size:13px}
+
+.sa-count{color:#8a96a3;font-size:12.5px;white-space:nowrap}
+.table-wrap table{min-width:860px}
+.table-wrap th.num,.table-wrap td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.table-wrap th[data-sort]{cursor:pointer;user-select:none}
+.table-wrap th[data-sort]:hover{color:#1769dc}
+.table-wrap th[data-sort]::after{content:' ⇅';font-size:11px;color:#a8b6c8}
+.table-wrap th[data-sort].asc::after{content:' ↑';color:#1769dc}
+.table-wrap th[data-sort].desc::after{content:' ↓';color:#1769dc}
+.sa-money{color:#1762c4;font-weight:600;font-variant-numeric:tabular-nums}
+.sa-pos{color:#16724f;font-weight:600;font-variant-numeric:tabular-nums}
+.sa-neg{color:#c2410c;font-weight:600;font-variant-numeric:tabular-nums}
+.sa-dim{color:#94a3b8;font-weight:400}
+.sa-empty{text-align:center;color:#94a3b8;padding:34px 12px !important}
+.sa-chip{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;margin-left:6px;vertical-align:middle}
+.sa-chip.in{background:#e6f1ff;color:#1769dc}
+.sa-chip.out{background:#fff1dd;color:#c2680f}
+
+@media(max-width:900px){
+  .sa-top-grid{grid-template-columns:1fr}
+  .sa-preset-bar{gap:8px}
+}
+@media(max-width:640px){
+  .sa-kpis strong.sa-pair{font-size:18px}
+  .panel header{flex-wrap:wrap;gap:8px}
+}

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><script src="select-skin.js?v=20261231a"></script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script src="real-data-client.js"></script>
+<script src="config.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日出入库分析 - 日出咖啡馆管理平台</title>
+<link rel="stylesheet" href="styles.css?v=20261231f">
+<link rel="stylesheet" href="coffee-card-analysis.css?v=20260924a">
+<link rel="stylesheet" href="recharge-analysis.css?v=20261231a">
+<link rel="stylesheet" href="stock-analysis.css?v=20261231a">
+</head>
+<body>
+<script src="visitor-tracker.js?v=20260924a"></script>
+<header class="topbar"><div class="brand"><span class="brand-mark">☕</span>日出咖啡馆管理平台</div><div class="top-actions"><span class="user-chip" id="topUserChip" title="当前登录账号">已登录</span></div></header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-title">管理中心</div><a class="nav-link" href="./"><span class="nav-link-icon">⌂</span><span>工作台</span></a><div class="nav-group"><button type="button" class="nav-group-title" aria-expanded="true"><svg class="nav-group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5Z"/><path d="M8 21v-6h8v6"/></svg><span class="nav-group-label">仓库管理</span><svg class="nav-group-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-group-children"><a class="nav-link" href="daily-stock.html"><span>每日出入库</span></a><a class="nav-link" href="inventory.html"><span>库存与成本</span></a><a class="nav-link" href="cost-management.html"><span>单品成本</span></a></div></div><div class="nav-group"><button type="button" class="nav-group-title" aria-expanded="true"><svg class="nav-group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 8.2 12 11.7l3-3.5"/><path d="M9 12.2h6M9 15h6M12 11.7V17"/></svg><span class="nav-group-label">财务管理</span><svg class="nav-group-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-group-children"><a class="nav-link" href="purchase-analysis.html"><span>采购管理</span></a></div></div><div class="nav-group"><button type="button" class="nav-group-title" aria-expanded="true"><svg class="nav-group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11"/><path d="M10 20V4"/><path d="M16 20v-6"/><path d="M3 21h18"/></svg><span class="nav-group-label">数据分析</span><svg class="nav-group-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-group-children"><a class="nav-link active" href="stock-analysis.html"><span>每日出入库</span></a><a class="nav-link" href="sales-analysis.html"><span>商品销量分析</span></a><a class="nav-link" href="coupon-analysis.html"><span>优惠券及消费分析</span></a><a class="nav-link" href="order-analysis.html"><span>课消/吧消分析</span></a><a class="nav-link" href="recharge-analysis.html"><span>充值数据分析</span></a><a class="nav-link" href="coffee-card-analysis.html"><span>咖啡卡分析</span></a><a class="nav-link" href="bar-marketing-analysis.html"><span>吧台店庆营销分析</span></a></div></div><div class="nav-group" data-group="staff"><button type="button" class="nav-group-title" aria-expanded="true"><svg class="nav-group-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="nav-group-label">员工管理</span><svg class="nav-group-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-group-children"><a class="nav-link" href="staff.html"><span>员工列表</span></a><a class="nav-link" href="permissions.html"><span>权限管理</span></a></div></div></aside>
+  <main class="main">
+    <div class="page-head">
+      <div><h1>每日出入库分析</h1><p>基于「每日出入库」流水，按时间、商品、分类、收货人统计入库 / 出库趋势与异常提醒</p></div>
+      <a class="btn" href="daily-stock.html">去录入明细 →</a>
+    </div>
+
+    <section class="filter-bar sa-preset-bar">
+      <div class="sa-pills" id="saPresets" role="group" aria-label="快捷时间范围">
+        <button type="button" data-preset="month" class="active">本月</button>
+        <button type="button" data-preset="lastMonth">上月</button>
+        <button type="button" data-preset="30d">近30天</button>
+        <button type="button" data-preset="year">本年</button>
+        <button type="button" data-preset="all">全部</button>
+      </div>
+      <label>开始日期<input type="date" id="saFrom"></label>
+      <span class="sa-tilde">至</span>
+      <label>结束日期<input type="date" id="saTo"></label>
+    </section>
+
+    <section class="filter-bar">
+      <label>分区<select id="saZone"><option value="">全部分区</option></select></label>
+      <label>分类<select id="saCategory"><option value="">全部分类</option></select></label>
+      <label>商品<select id="saProduct"><option value="">全部商品</option></select></label>
+      <label>收货人<select id="saReceiver"><option value="">全部收货人</option></select></label>
+      <button id="saReset" class="btn" type="button">重置筛选</button>
+    </section>
+    <div id="saSummary" class="filter-summary"></div>
+
+    <section class="card-kpis sa-kpis">
+      <article><span>入库金额</span><strong id="kpiInAmount">¥0.00</strong><small id="kpiInSub">数量 0 · 0 笔</small></article>
+      <article><span>出库金额</span><strong id="kpiOutAmount">¥0.00</strong><small id="kpiOutSub">数量 0 · 0 笔</small></article>
+      <article><span>净流入金额（入库 - 出库）</span><strong id="kpiNetAmount">¥0.00</strong><small id="kpiNetSub">数量净流入 0</small></article>
+      <article><span>日均入库 / 出库</span><strong id="kpiAvg" class="sa-pair">¥0.00 / ¥0.00</strong><small id="kpiAvgSub">统计 0 天 · 共 0 笔</small></article>
+    </section>
+
+    <section class="chart-grid">
+      <article class="panel">
+        <header>
+          <div><h2>出入库趋势</h2><p id="trendNote">按日统计入库与出库</p></div>
+          <div class="sa-controls">
+            <div class="seg" id="trendMetric"><button type="button" data-metric="amount" class="active">金额</button><button type="button" data-metric="qty">数量</button></div>
+            <div class="seg" id="trendGran"><button type="button" data-gran="auto" class="active">自动</button><button type="button" data-gran="day">日</button><button type="button" data-gran="week">周</button><button type="button" data-gran="month">月</button></div>
+          </div>
+        </header>
+        <div class="chart-box"><canvas id="trendChart"></canvas></div>
+      </article>
+      <article class="panel">
+        <header>
+          <div><h2>分类占比</h2><p id="catNote">按入库金额占比</p></div>
+          <select id="catDim" class="sa-mini-select" aria-label="统计维度">
+            <option value="zone">库存分区</option>
+            <option value="category">物料分类</option>
+            <option value="brand">品牌</option>
+            <option value="supplier">供货商</option>
+          </select>
+        </header>
+        <div class="chart-box"><canvas id="categoryChart"></canvas></div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <header>
+        <div><h2>商品 TOP 10</h2><p id="topNote">按金额排序：入库与出库排行</p></div>
+        <div class="seg" id="topMetric"><button type="button" data-top="amount" class="active">金额</button><button type="button" data-top="qty">数量</button></div>
+      </header>
+      <div class="sa-top-grid">
+        <div class="sa-top-col"><h3>入库 TOP 10</h3><div id="topInList" class="rank-list"></div></div>
+        <div class="sa-top-col"><h3>出库 TOP 10</h3><div id="topOutList" class="rank-list"></div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <header>
+        <div><h2>数据体检 · 异常提醒</h2><p>重复录入、出库大于入库、零金额、未关联库存商品</p></div>
+        <span id="alertBadge" class="sa-badge ok">未发现异常</span>
+      </header>
+      <div id="alertList" class="alert-list"></div>
+    </section>
+
+    <section class="panel">
+      <header>
+        <div><h2>商品出入库汇总</h2><p>按筛选条件汇总各商品入库 / 出库 / 净变动，点击表头可排序</p></div>
+        <button id="exportSummaryBtn" class="btn" type="button">导出汇总 CSV</button>
+      </header>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th data-sort="name">商品名称</th><th>规格</th><th>单位</th>
+            <th data-sort="inQty" class="num">入库数量</th><th data-sort="inAmount" class="num">入库金额</th>
+            <th data-sort="outQty" class="num">出库数量</th><th data-sort="outAmount" class="num">出库金额</th>
+            <th data-sort="netQty" class="num">净变动数量</th><th data-sort="netAmount" class="num">净变动金额</th>
+          </tr></thead>
+          <tbody id="productSummaryRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <header>
+        <div><h2>收货人汇总</h2><p>按员工名称（收货人）统计经手的入库与出库；员工改名后历史记录会自动同步</p></div>
+        <span id="receiverCount" class="sa-count"></span>
+      </header>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>收货人</th><th class="num">入库笔数</th><th class="num">入库数量</th><th class="num">入库金额</th>
+            <th class="num">出库笔数</th><th class="num">出库数量</th><th class="num">出库金额</th><th class="num">合计金额</th>
+          </tr></thead>
+          <tbody id="receiverRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="loading" class="loading show"><div class="spinner"></div><span>正在读取出入库数据…</span></div>
+<script src="../vendor/chart.umd.min.js"></script>
+<script src="coffee-database.js?v=20261231b"></script>
+<script src="stock-analysis.js?v=20261231a"></script>
+</body>
+</html>
