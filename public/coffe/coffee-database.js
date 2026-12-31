@@ -38,10 +38,10 @@ async function replaceSales(records){await requireSession();const{data,error}=aw
 document.addEventListener('DOMContentLoaded',()=>{
  const nav=document.querySelector('.sidebar');if(!nav)return;
  const links=[
-  ['./','⌂　工作台'],['daily-stock.html','▤　每日出入库'],['inventory.html','◈　库存与成本'],['purchase-analysis.html','▣　采购管理'],
-  ['sales-analysis.html','▥　商品销量分析'],['coupon-analysis.html','◇　优惠券及消费分析'],
-  ['order-analysis.html','▤　课消/吧消分析'],['recharge-analysis.html','▤　充值数据分析'],
-  ['coffee-card-analysis.html','▦　咖啡卡分析'],['bar-marketing-analysis.html','◆　吧台店庆营销分析']
+  ['./','⌂　工作台'],['daily-stock.html','每日出入库'],['inventory.html','库存与成本'],['cost-management.html','单品成本'],['purchase-analysis.html','采购管理'],
+  ['sales-analysis.html','商品销量分析'],['coupon-analysis.html','优惠券及消费分析'],
+  ['order-analysis.html','课消/吧消分析'],['recharge-analysis.html','充值数据分析'],
+  ['coffee-card-analysis.html','咖啡卡分析'],['bar-marketing-analysis.html','吧台店庆营销分析']
  ];
  const pending=nav.querySelector('[data-pending]');
  for(const [href,label] of links){
