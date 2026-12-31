@@ -167,37 +167,89 @@
   function initVoice() {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     const btn = $('voiceBtn');
-    if (!SR) {
-      btn.title = '当前浏览器不支持语音输入，请使用文字一句话或点击新增填写';
-      btn.onclick = () => { toast('当前浏览器不支持语音输入，请用文字一句话或点击新增填写'); $('sentenceInput').focus(); };
+    const tip = $('voiceTip');
+    const ua = navigator.userAgent || '';
+    const inWeChat = /MicroMessenger/i.test(ua);
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(ua);
+
+    const say = (kind, html) => {
+      if (!tip) { toast(html.replace(/<[^>]+>/g, '')); return; }
+      tip.hidden = false;
+      tip.className = 'voice-tip' + (kind === 'info' ? ' info' : '');
+      tip.innerHTML = html;
+    };
+    const hideTip = () => { if (tip) tip.hidden = true; };
+    const focusInput = () => $('sentenceInput').focus();
+    const keyHint = '直接点下方输入框，用手机键盘上的 🎤 语音键把话「说」成文字（微信和所有手机都支持），再点「识别并录入」。';
+
+    // 手机端常驻轻提示：键盘语音始终可用
+    if (isMobile) say('info', `<b>手机端语音录入：</b>${keyHint}`);
+
+    // 微信内置浏览器（iOS 为 WKWebView）不允许网页调用语音识别，直接给出可用路径
+    if (inWeChat) {
+      btn.title = '微信内置浏览器不支持网页语音识别，请用键盘语音或到系统浏览器打开';
+      btn.onclick = () => {
+        say('warn', `<b>当前在微信内置浏览器，微信不支持网页直接调用语音识别。</b><br>请任选一种：<br>① ${keyHint}<br>② 点右上角「···」→「在浏览器打开」，在 Safari / 系统浏览器里再点 🎙 语音输入。`);
+        focusInput();
+      };
       return;
     }
+
+    if (!SR) {
+      btn.title = '当前浏览器不支持网页语音识别，请用键盘语音输入';
+      btn.onclick = () => {
+        say('warn', `<b>当前浏览器不支持网页语音识别。</b><br>${keyHint}`);
+        focusInput();
+      };
+      return;
+    }
+
     let recognition = null;
+    const stopUi = () => {
+      recognition = null;
+      btn.classList.remove('recording');
+      btn.textContent = '🎙 语音输入';
+    };
     btn.onclick = () => {
-      if (recognition) { recognition.stop(); return; }
+      if (recognition) { try { recognition.stop(); } catch { stopUi(); } return; }
       recognition = new SR();
       recognition.lang = 'zh-CN';
       recognition.interimResults = false;
       recognition.maxAlternatives = 1;
       btn.classList.add('recording');
-      btn.textContent = '⏹';
+      btn.textContent = '⏹ 停止';
       toast('正在聆听，请说出出入库内容…');
       recognition.onresult = event => {
-        const transcript = event.results[0][0].transcript.trim();
+        const transcript = String(event.results?.[0]?.[0]?.transcript || '').trim();
         if (transcript) {
+          hideTip();
           $('sentenceInput').value = transcript;
           handleParse();
         }
       };
       recognition.onerror = event => {
-        toast(event.error === 'not-allowed' ? '麦克风权限被拒绝，请允许后重试或直接输入文字' : '语音识别未成功，请改用文字输入');
+        const code = event.error || '';
+        if (code === 'aborted') return;
+        if (code === 'no-speech') { toast('没有听到声音，请靠近麦克风再试一次'); return; }
+        if (code === 'not-allowed') {
+          say('warn', `<b>麦克风权限被拒绝。</b><br>请在浏览器地址栏允许麦克风权限后重试；也可以${keyHint}`);
+          return;
+        }
+        if (code === 'audio-capture') {
+          say('warn', `<b>没有检测到麦克风。</b><br>请检查设备麦克风，或${keyHint}`);
+          return;
+        }
+        if (code === 'network') {
+          say('warn', `<b>浏览器语音服务连接失败（国内网络常无法访问该服务）。</b><br>${keyHint}`);
+          return;
+        }
+        say('warn', `<b>当前环境无法使用网页语音识别（${esc(code || '未知原因')}）。</b><br>${keyHint}`);
       };
-      recognition.onend = () => {
-        recognition = null;
-        btn.classList.remove('recording');
-        btn.textContent = '🎙';
-      };
-      try { recognition.start(); } catch { toast('语音识别启动失败，请改用文字输入'); }
+      recognition.onend = stopUi;
+      try { recognition.start(); } catch {
+        stopUi();
+        say('warn', `<b>语音识别启动失败。</b><br>${keyHint}`);
+      }
     };
   }
 

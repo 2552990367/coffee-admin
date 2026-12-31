@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="styles.css?v=20261231e">
 <link rel="stylesheet" href="coffee-card-analysis.css?v=20260924a">
 <link rel="stylesheet" href="cost-management.css?v=20260907a">
-<link rel="stylesheet" href="daily-stock.css?v=20261231b">
+<link rel="stylesheet" href="daily-stock.css?v=20261231c">
 </head>
 <body>
 <header class="topbar"><div class="brand"><span class="brand-mark">☕</span>日出咖啡馆管理平台</div><div class="top-actions"><span class="user-chip" id="topUserChip" title="当前登录账号">已登录</span></div></header>
@@ -34,6 +34,7 @@
         <textarea id="sentenceInput" rows="1" placeholder="输入或说出：12-30 入库 鲜牛奶 20瓶 单价6.95 收货人吕庆庆；也可换行一次录多笔"></textarea>
         <button class="btn primary" id="parseBtn" type="button">识别并录入</button>
       </div>
+      <div class="voice-tip" id="voiceTip" hidden></div>
       <div class="quick-examples">
         <span>示例：</span>
         <button class="chip" type="button" data-example="今天入库鲜牛奶20瓶单价6.95收货人吕庆庆">今天入库鲜牛奶20瓶单价6.95收货人吕庆庆</button>
@@ -98,6 +99,6 @@
 <script src="../vendor/supabase-2.112.3.js"></script>
 <script src="coffee-database.js?v=20260908c"></script>
 <script src="daily-stock-parser.js?v=20261231a"></script>
-<script src="daily-stock.js?v=20261231b"></script>
+<script src="daily-stock.js?v=20261231c"></script>
 </body>
 </html>
