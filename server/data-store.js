@@ -44,7 +44,7 @@ create table if not exists coffee_sales_records(
 create table if not exists coffee_stock_movements(
   id text primary key, moved_on text not null, direction text not null,
   product_code text, product_name text not null, specification text, unit text,
-  quantity real not null, unit_price real, amount real, receiver text, note text,
+  quantity real not null, unit_price real, amount real, receiver text, receiver_id text, note text,
   inventory_id text,
   created_at text, updated_at text
 );
@@ -125,9 +125,16 @@ function createDataStore(dbPath) {
   const db = new DatabaseSync(file);
   db.exec('pragma foreign_keys = on;');
   db.exec(SCHEMA);
-  // 旧库迁移：每日出入库增加「关联库存商品」字段
+  // 旧库迁移：每日出入库增加「关联库存商品」与「收货人员工ID」字段
   const stockCols = db.prepare('pragma table_info(coffee_stock_movements)').all().map(c => c.name);
   if (!stockCols.includes('inventory_id')) db.exec('alter table coffee_stock_movements add column inventory_id text;');
+  if (!stockCols.includes('receiver_id')) db.exec('alter table coffee_stock_movements add column receiver_id text;');
+  // 旧记录回填收货人员工ID：仅当收货人文本与某账号登录名完全一致时绑定，避免同名误绑
+  db.exec(`update coffee_stock_movements
+    set receiver_id = (select id from app_users u where u.username = coffee_stock_movements.receiver)
+    where (receiver_id is null or receiver_id = '')
+      and receiver is not null and receiver <> ''
+      and exists (select 1 from app_users u where u.username = coffee_stock_movements.receiver);`);
   // 旧库迁移：员工管理（手机号、角色、权限、来源）
   const userCols = db.prepare('pragma table_info(app_users)').all().map(c => c.name);
   for (const [col, def] of [['phone', 'text'], ['role', 'text'], ['permissions', 'text'], ['source', 'text'], ['updated_at', 'text']]) {
@@ -218,6 +225,14 @@ function createDataStore(dbPath) {
   });
 
   // 已关联库存商品的出入库记录：编码/名称/规格/单位以库存与成本（coffee_inventory_items）为准
+  // 收货人：保存了员工 ID（receiver_id）的记录实时读取该员工当前「员工名称」，员工改名后历史记录自动同步；
+  // 未保存 ID 的旧记录（如历史手填「吕庆庆」）保持原收货人文本
+  const receiverDisplayName = x => {
+    if (x.receiver_id && x.recv_username !== null && x.recv_username !== undefined) {
+      return String(x.recv_display_name || '').trim() || x.recv_username;
+    }
+    return x.receiver || '';
+  };
   const stockFromDb = x => {
     const linked = Boolean(x.inventory_id) && x.inv_name !== null && x.inv_name !== undefined;
     return {
@@ -228,7 +243,7 @@ function createDataStore(dbPath) {
       spec: linked ? (x.inv_spec || '') : (x.specification || ''),
       unit: linked ? (x.inv_unit || '') : (x.unit || ''),
       quantity: num(x.quantity), unitPrice: num(x.unit_price),
-      amount: num(x.amount), receiver: x.receiver || '', note: x.note || '',
+      amount: num(x.amount), receiverId: x.receiver_id || '', receiver: receiverDisplayName(x), note: x.note || '',
     };
   };
   const stockToDb = x => ({
@@ -404,8 +419,10 @@ function createDataStore(dbPath) {
     const materials = db.prepare('select * from coffee_materials order by created_at asc').all().map(materialFromDb);
     const products = db.prepare('select * from coffee_products order by created_at asc').all().map(productFromDb);
     const sales = db.prepare('select * from coffee_sales_records order by sales_month asc').all().map(saleFromDb);
-    const stockMovements = db.prepare(`select m.*, i.name as inv_name, i.barcode as inv_barcode, i.spec as inv_spec, i.unit as inv_unit
+    const stockMovements = db.prepare(`select m.*, i.name as inv_name, i.barcode as inv_barcode, i.spec as inv_spec, i.unit as inv_unit,
+        ru.username as recv_username, ru.display_name as recv_display_name
       from coffee_stock_movements m left join coffee_inventory_items i on i.id = m.inventory_id
+      left join app_users ru on ru.id = m.receiver_id
       order by m.moved_on desc, m.created_at desc`).all().map(stockFromDb);
     const inventory = listInventory();
     const types = listTypes();
@@ -571,22 +588,42 @@ function createDataStore(dbPath) {
         const invStmt = db.prepare('select id,name,spec,unit,barcode,purchase_price,sale_price from coffee_inventory_items where id = ?');
         const invByName = db.prepare('select id,name,spec,unit,barcode,purchase_price,sale_price from coffee_inventory_items where name = ? order by sort_order asc nulls last limit 1');
         const stmt = db.prepare(`insert into coffee_stock_movements(
-          id,moved_on,direction,product_code,product_name,specification,unit,quantity,unit_price,amount,receiver,note,inventory_id,created_at,updated_at
-        ) values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+          id,moved_on,direction,product_code,product_name,specification,unit,quantity,unit_price,amount,receiver,receiver_id,note,inventory_id,created_at,updated_at
+        ) values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         on conflict(id) do update set moved_on=excluded.moved_on,direction=excluded.direction,
           product_code=excluded.product_code,product_name=excluded.product_name,
           specification=excluded.specification,unit=excluded.unit,quantity=excluded.quantity,
           unit_price=excluded.unit_price,amount=excluded.amount,receiver=excluded.receiver,
-          note=excluded.note,inventory_id=excluded.inventory_id,updated_at=excluded.updated_at`);
-        // 收货人强制为当前登录人（忽略前端传入值）；编辑已有记录时保留原收货人，同样不可修改
-        const forcedReceiver = user && user.receiverName ? String(user.receiverName) : '';
-        const prevReceiverStmt = db.prepare('select receiver from coffee_stock_movements where id = ?');
+          receiver_id=excluded.receiver_id,note=excluded.note,inventory_id=excluded.inventory_id,updated_at=excluded.updated_at`);
+        // 收货人：新记录保存当前登录员工的 ID（同时存一份姓名快照兜底），显示时按员工 ID 实时读取员工名称（改名自动同步）；
+        // 编辑已有记录保留原收货人（有员工 ID 保留 ID 并刷新姓名快照；无 ID 的历史记录保留原文本），不可修改
+        const forcedUserId = user && user.id ? String(user.id) : '';
+        const forcedReceiverName = user && user.receiverName ? String(user.receiverName) : '';
+        const prevReceiverStmt = db.prepare('select receiver, receiver_id from coffee_stock_movements where id = ?');
+        const receiverUserStmt = db.prepare('select username, display_name from app_users where id = ?');
         db.exec('begin immediate;');
         try {
           for (const r of rows) {
-            if (forcedReceiver) {
-              const prev = prevReceiverStmt.get(r.id);
-              r.receiver = prev && prev.receiver ? prev.receiver : forcedReceiver;
+            const prev = prevReceiverStmt.get(r.id);
+            if (prev) {
+              if (prev.receiver_id) {
+                r.receiver_id = prev.receiver_id;
+                const ru = receiverUserStmt.get(prev.receiver_id);
+                r.receiver = ru ? ((String(ru.display_name || '').trim()) || ru.username) : (prev.receiver || '');
+              } else if (prev.receiver) {
+                r.receiver_id = null;
+                r.receiver = prev.receiver;
+              } else if (forcedUserId) {
+                r.receiver_id = forcedUserId;
+                r.receiver = forcedReceiverName || r.receiver;
+              } else {
+                r.receiver_id = null;
+              }
+            } else if (forcedUserId) {
+              r.receiver_id = forcedUserId;
+              r.receiver = forcedReceiverName || r.receiver;
+            } else {
+              r.receiver_id = null;
             }
             let inv = null;
             if (r.inventory_id) {
@@ -610,7 +647,7 @@ function createDataStore(dbPath) {
             }
             stmt.run(r.id, r.moved_on, r.direction, r.product_code,
               r.product_name, r.specification, r.unit, r.quantity, r.unit_price, r.amount,
-              r.receiver, r.note, r.inventory_id || null, now, now);
+              r.receiver, r.receiver_id || null, r.note, r.inventory_id || null, now, now);
           }
           db.exec('commit;');
         } catch (e) { db.exec('rollback;'); throw e; }
