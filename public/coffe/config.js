@@ -8,7 +8,7 @@ if(!window.COFFEE_URL){
  const save=(k,v)=>localStorage.setItem(prefix+k,JSON.stringify(v));
  const exists=k=>localStorage.getItem(prefix+k)!==null;
  const db=window.__demoCoffeeDB={requireSession:async()=>true};
- for(const [key,one] of Object.entries({Expenses:'Expense',Materials:'Material',Products:'Product',Sales:'Sale',StockMovements:'StockMovement',Types:'Type'})){
+ for(const [key,one] of Object.entries({Expenses:'Expense',Materials:'Material',Products:'Product',Sales:'Sale',StockMovements:'StockMovement',Inventory:'Inventory',Types:'Type'})){
   db['list'+key]=async()=>read(key);
   db['replace'+key]=async rows=>{save(key,rows);return rows};
   db['upsert'+key]=async rows=>{const map=new Map(read(key).map(x=>[String(x.id),x]));for(const x of rows)map.set(String(x.id),x);save(key,[...map.values()])};

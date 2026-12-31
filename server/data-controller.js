@@ -23,7 +23,7 @@ function createDataController(cfg, auth, store) {
   const bootstrap = (req, res) => sendJson(res, 200, store.bootstrap());
 
   const table = (req, res, name) => {
-    const allowed = new Set(['Expenses', 'Materials', 'Products', 'Sales', 'StockMovements', 'Types']);
+    const allowed = new Set(['Expenses', 'Materials', 'Products', 'Sales', 'StockMovements', 'Inventory', 'Types']);
     if (!allowed.has(name)) return sendJson(res, 404, { error: { code: 'NOT_FOUND', message: '数据表不存在' } });
     const data = store.bootstrap();
     return sendJson(res, 200, data[name]);

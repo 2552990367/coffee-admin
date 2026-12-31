@@ -207,7 +207,7 @@
 
   function installRealCoffeeDb() {
     const cache = {
-      Expenses: [], Materials: [], Products: [], Sales: [], StockMovements: [], Types: [],
+      Expenses: [], Materials: [], Products: [], Sales: [], StockMovements: [], Inventory: [], Types: [],
     };
     let readyPromise = null;
 
@@ -219,6 +219,7 @@
         Products: STATE.bootstrap.Products || [],
         Sales: STATE.bootstrap.Sales || [],
         StockMovements: STATE.bootstrap.StockMovements || [],
+        Inventory: STATE.bootstrap.Inventory || [],
         Types: STATE.bootstrap.Types || [],
       });
     };
@@ -261,6 +262,9 @@
       listStockMovements: async () => { await ensureReady(); return cache.StockMovements.slice(); },
       upsertStockMovements: async rows => { await mutate('upsertStockMovements', { records: rows }); await loadBootstrap(); return rows; },
       removeStockMovement: async id => { await mutate('removeStockMovement', { id }); await loadBootstrap(); },
+      listInventory: async () => { await ensureReady(); return cache.Inventory.slice(); },
+      upsertInventory: async rows => { await mutate('upsertInventory', { records: rows }); await loadBootstrap(); return rows; },
+      removeInventory: async id => { await mutate('removeInventory', { id }); await loadBootstrap(); },
       listTypes: async () => { await ensureReady(); return cache.Types; },
       upsertExpenses: async rows => { await mutate('upsertExpenses', { records: rows }); await loadBootstrap(); return rows; },
       saveExpense: async row => { await mutate('saveExpense', { record: row }); await loadBootstrap(); return row; },

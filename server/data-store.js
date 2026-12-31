@@ -46,6 +46,46 @@ create table if not exists coffee_stock_movements(
   created_at text, updated_at text
 );
 create index if not exists idx_stock_movements_moved_on on coffee_stock_movements(moved_on);
+create table if not exists coffee_inventory_items(
+  id text primary key,
+  sort_order integer,
+  zone text not null,
+  name text not null,
+  material_category text,
+  barcode text,
+  spec text,
+  min_sale_qty text,
+  unit text,
+  quantity real,
+  quantity_unit text,
+  purchase_price real,
+  sale_price real,
+  stock_value real,
+  wholesale_price real,
+  member_price text,
+  member_discount text,
+  points_item text,
+  stock_max real,
+  stock_min real,
+  label_print text,
+  brand text,
+  supplier text,
+  production_date text,
+  shelf_life text,
+  pinyin_code text,
+  custom1 text,
+  custom2 text,
+  is_weighed text,
+  is_scaled text,
+  is_counted text,
+  scale_code text,
+  product_status text,
+  description text,
+  no_stock text,
+  created_at text,
+  updated_at text
+);
+create index if not exists idx_inventory_zone on coffee_inventory_items(zone);
 create table if not exists report_documents(
   name text primary key, payload text not null, updated_at text not null
 );
@@ -160,6 +200,97 @@ function createDataStore(dbPath) {
     note: str(x.note || x.source),
   });
 
+  const inventoryFromDb = x => ({
+    id: x.id,
+    sortOrder: x.sort_order === null || x.sort_order === undefined ? null : Number(x.sort_order),
+    zone: x.zone || '',
+    name: x.name || '',
+    materialCategory: x.material_category || '',
+    barcode: x.barcode || '',
+    spec: x.spec || '',
+    minSaleQty: x.min_sale_qty || '',
+    unit: x.unit || '',
+    quantity: x.quantity === null || x.quantity === undefined ? null : Number(x.quantity),
+    quantityUnit: x.quantity_unit || '',
+    purchasePrice: x.purchase_price === null || x.purchase_price === undefined ? null : Number(x.purchase_price),
+    salePrice: x.sale_price === null || x.sale_price === undefined ? null : Number(x.sale_price),
+    stockValue: x.stock_value === null || x.stock_value === undefined ? null : Number(x.stock_value),
+    wholesalePrice: x.wholesale_price === null || x.wholesale_price === undefined ? null : Number(x.wholesale_price),
+    memberPrice: x.member_price || '',
+    memberDiscount: x.member_discount || '',
+    pointsItem: x.points_item || '',
+    stockMax: x.stock_max === null || x.stock_max === undefined ? null : Number(x.stock_max),
+    stockMin: x.stock_min === null || x.stock_min === undefined ? null : Number(x.stock_min),
+    labelPrint: x.label_print || '',
+    brand: x.brand || '',
+    supplier: x.supplier || '',
+    productionDate: x.production_date || '',
+    shelfLife: x.shelf_life || '',
+    pinyinCode: x.pinyin_code || '',
+    custom1: x.custom1 || '',
+    custom2: x.custom2 || '',
+    isWeighed: x.is_weighed || '',
+    isScaled: x.is_scaled || '',
+    isCounted: x.is_counted || '',
+    scaleCode: x.scale_code || '',
+    productStatus: x.product_status || '',
+    description: x.description || '',
+    noStock: x.no_stock || '',
+    updatedAt: x.updated_at || '',
+  });
+  const optionalNum = v => (v === '' || v === null || v === undefined || !Number.isFinite(Number(v)) ? null : Number(v));
+  const inventoryToDb = x => ({
+    id: String(x.id || crypto.randomUUID()),
+    sort_order: optionalNum(x.sortOrder),
+    zone: str(x.zone) || '吧台库存',
+    name: str(x.name) || '未命名',
+    material_category: str(x.materialCategory),
+    barcode: str(x.barcode),
+    spec: str(x.spec),
+    min_sale_qty: str(x.minSaleQty),
+    unit: str(x.unit),
+    quantity: optionalNum(x.quantity),
+    quantity_unit: str(x.quantityUnit),
+    purchase_price: optionalNum(x.purchasePrice),
+    sale_price: optionalNum(x.salePrice),
+    stock_value: optionalNum(x.stockValue),
+    wholesale_price: optionalNum(x.wholesalePrice),
+    member_price: str(x.memberPrice),
+    member_discount: str(x.memberDiscount),
+    points_item: str(x.pointsItem),
+    stock_max: optionalNum(x.stockMax),
+    stock_min: optionalNum(x.stockMin),
+    label_print: str(x.labelPrint),
+    brand: str(x.brand),
+    supplier: str(x.supplier),
+    production_date: str(x.productionDate),
+    shelf_life: str(x.shelfLife),
+    pinyin_code: str(x.pinyinCode),
+    custom1: str(x.custom1),
+    custom2: str(x.custom2),
+    is_weighed: str(x.isWeighed),
+    is_scaled: str(x.isScaled),
+    is_counted: str(x.isCounted),
+    scale_code: str(x.scaleCode),
+    product_status: str(x.productStatus),
+    description: str(x.description),
+    no_stock: str(x.noStock),
+  });
+
+  const INVENTORY_COLUMNS = [
+    'id', 'sort_order', 'zone', 'name', 'material_category', 'barcode', 'spec', 'min_sale_qty',
+    'unit', 'quantity', 'quantity_unit', 'purchase_price', 'sale_price', 'stock_value',
+    'wholesale_price', 'member_price', 'member_discount', 'points_item', 'stock_max', 'stock_min',
+    'label_print', 'brand', 'supplier', 'production_date', 'shelf_life', 'pinyin_code', 'custom1',
+    'custom2', 'is_weighed', 'is_scaled', 'is_counted', 'scale_code', 'product_status',
+    'description', 'no_stock', 'created_at', 'updated_at',
+  ];
+  const inventoryValues = (r, now) => INVENTORY_COLUMNS.map(col => (col === 'created_at' || col === 'updated_at' ? now : r[col]));
+
+  function listInventory() {
+    return db.prepare('select * from coffee_inventory_items order by sort_order asc nulls last, created_at asc').all().map(inventoryFromDb);
+  }
+
   function listTypes() {
     const rows = db.prepare('select * from coffee_expense_types order by sort_order asc, level asc').all();
     const roots = rows.filter(x => x.level === 1);
@@ -186,6 +317,7 @@ function createDataStore(dbPath) {
     const products = db.prepare('select * from coffee_products order by created_at asc').all().map(productFromDb);
     const sales = db.prepare('select * from coffee_sales_records order by sales_month asc').all().map(saleFromDb);
     const stockMovements = db.prepare('select * from coffee_stock_movements order by moved_on desc, created_at desc').all().map(stockFromDb);
+    const inventory = listInventory();
     const types = listTypes();
     const rawTypes = listRawTypes();
     const audit = db.prepare('select imported_at,origin,exported_at,counts_json from import_audit order by id desc limit 1').get();
@@ -196,6 +328,7 @@ function createDataStore(dbPath) {
       Products: products,
       Sales: sales,
       StockMovements: stockMovements,
+      Inventory: inventory,
       Types: types,
       rawTypes,
       audit: audit ? {
@@ -361,6 +494,36 @@ function createDataStore(dbPath) {
         db.prepare('delete from coffee_stock_movements where id = ?').run(String(id || ''));
         return { ok: true };
       }
+      case 'upsertInventory': {
+        const rows = requireRecords(records, 2000).map(inventoryToDb);
+        const updates = INVENTORY_COLUMNS.filter(col => col !== 'id' && col !== 'created_at')
+          .map(col => `${col}=excluded.${col}`).join(',');
+        const stmt = db.prepare(`insert into coffee_inventory_items(${INVENTORY_COLUMNS.join(',')})
+          values(${INVENTORY_COLUMNS.map(() => '?').join(',')})
+          on conflict(id) do update set ${updates}`);
+        db.exec('begin immediate;');
+        try {
+          for (const r of rows) stmt.run(...inventoryValues(r, now));
+          db.exec('commit;');
+        } catch (e) { db.exec('rollback;'); throw e; }
+        return { ok: true, count: rows.length };
+      }
+      case 'removeInventory': {
+        db.prepare('delete from coffee_inventory_items where id = ?').run(String(id || ''));
+        return { ok: true };
+      }
+      case 'replaceInventory': {
+        const rows = requireRecords(records, 5000).map(inventoryToDb);
+        const stmt = db.prepare(`insert into coffee_inventory_items(${INVENTORY_COLUMNS.join(',')})
+          values(${INVENTORY_COLUMNS.map(() => '?').join(',')})`);
+        db.exec('begin immediate;');
+        try {
+          db.exec('delete from coffee_inventory_items;');
+          for (const r of rows) stmt.run(...inventoryValues(r, now));
+          db.exec('commit;');
+        } catch (e) { db.exec('rollback;'); throw e; }
+        return { ok: true, count: rows.length };
+      }
       default:
         throw Errors.badRequest('不支持的数据操作');
     }
@@ -369,4 +532,4 @@ function createDataStore(dbPath) {
   return { db, bootstrap, getReport, reportNames, mutate, listTypes, listRawTypes, close: () => db.close() };
 }
 
-module.exports = { createDataStore, REPORT_NAMES };
+module.exports = { createDataStore, REPORT_NAMES, SCHEMA };

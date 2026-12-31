@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script src="real-data-client.js"></script>
+<script src="config.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>库存管理 - 日出咖啡馆管理平台</title>
+<link rel="stylesheet" href="styles.css?v=20260908a">
+<link rel="stylesheet" href="coffee-card-analysis.css?v=20260924a">
+<link rel="stylesheet" href="cost-management.css?v=20260907a">
+<link rel="stylesheet" href="inventory.css?v=20261231a">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark">☕</span>日出咖啡馆管理平台</div><div class="top-actions"><span class="user-chip">库存管理</span></div></header>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="nav-title">管理中心</div>
+    <a class="nav-link" href="./">⌂　工作台</a>
+    <a class="nav-link" href="daily-stock.html">▤　每日出入库</a>
+    <a class="nav-link" href="cost-management.html">￥　成本管理</a>
+    <a class="nav-link" href="purchase-analysis.html">▣　采购管理</a>
+    <a class="nav-link active" href="inventory.html">□　库存管理</a>
+  </aside>
+  <main class="main">
+    <div class="page-head">
+      <div><h1>库存管理</h1><p>华侨城门店盘点 · 吧台 / 厨房 / 仓库三区库存数量与成本统计</p></div>
+    </div>
+
+    <section class="card-kpis">
+      <article><span>库存品种</span><strong id="kpiTotal">0</strong><small id="kpiTotalSub">吧台 0 · 厨房 0 · 仓库 0</small></article>
+      <article><span>库存总金额</span><strong id="kpiAmount">¥0.00</strong><small>吧台 + 厨房库存金额合计</small></article>
+      <article><span>有库存品种</span><strong id="kpiInStock">0</strong><small>库存量 &gt; 0</small></article>
+      <article><span>零库存 / 缺货</span><strong id="kpiOutStock">0</strong><small>库存量 ≤ 0</small></article>
+    </section>
+
+    <div class="zone-tabs" id="zoneTabs" role="tablist" aria-label="库存分区">
+      <button class="zone-tab active" type="button" data-zone="" role="tab">全部<span id="tabAll">0</span></button>
+      <button class="zone-tab" type="button" data-zone="吧台库存" role="tab">吧台库存<span id="tabBatai">0</span></button>
+      <button class="zone-tab" type="button" data-zone="厨房库存" role="tab">厨房库存<span id="tabChufang">0</span></button>
+      <button class="zone-tab" type="button" data-zone="仓库库存" role="tab">仓库库存<span id="tabCangku">0</span></button>
+    </div>
+
+    <div class="toolbar inventory-toolbar">
+      <input class="search" id="filterKeyword" placeholder="搜索名称 / 规格 / 品牌 / 供货商 / 条码">
+      <label>物料分类<select id="filterCategory"><option value="">全部</option></select></label>
+      <label>供货商<select id="filterSupplier"><option value="">全部</option></select></label>
+      <button class="btn" id="clearFilterBtn" type="button">重置</button>
+      <div><span id="recordCount" class="stock-count"></span><button class="btn" id="exportBtn" type="button">导出 CSV</button><button class="btn primary" id="addBtn" type="button">＋ 新增库存</button></div>
+    </div>
+
+    <div class="table-card inv-table-wrap">
+      <table class="inv-table">
+        <thead><tr id="invHead"></tr></thead>
+        <tbody id="invRows"></tbody>
+      </table>
+      <div class="empty" id="invEmpty" hidden>暂无库存记录，点击右上角「＋ 新增库存」添加第一条</div>
+    </div>
+  </main>
+</div>
+
+<div class="manage-modal" id="invModal">
+  <div class="manage-modal-panel inv-modal-panel">
+    <header>
+      <div>
+        <h2 id="invModalTitle">新增库存</h2>
+        <p>字段与门店盘点表一致，带 <span class="req">*</span> 为必填；价格与金额留空表示未维护</p>
+      </div>
+      <button type="button" class="modal-x" id="invCloseBtn">×</button>
+    </header>
+    <form id="invForm" class="inv-form" novalidate>
+      <fieldset>
+        <legend>基础信息</legend>
+        <div class="modal-form-grid">
+          <label>分区 <span class="req">*</span>
+            <select id="fZone" required>
+              <option value="吧台库存">吧台库存</option>
+              <option value="厨房库存">厨房库存</option>
+              <option value="仓库库存">仓库库存</option>
+            </select>
+          </label>
+          <label>名称 <span class="req">*</span><input id="fName" required placeholder="例如：胎菊" autocomplete="off"></label>
+          <label>物料分类<input id="fCategory" list="invCategoryList" placeholder="例如：冷藏食品 / 包材耗材" autocomplete="off"><datalist id="invCategoryList"></datalist></label>
+          <label>条码<input id="fBarcode" placeholder="选填" autocomplete="off"></label>
+          <label>规格<input id="fSpec" placeholder="例如：250g / 4个" autocomplete="off"></label>
+          <label>起售量<input id="fMinSaleQty" placeholder="例如：5g / 1个" autocomplete="off"></label>
+          <label>主单位<input id="fUnit" list="invUnitList" placeholder="例如：克 / 个 / 包" autocomplete="off"><datalist id="invUnitList"></datalist></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>库存与价格</legend>
+        <div class="modal-form-grid">
+          <label>库存量 <span class="req">*</span>
+            <input id="fQuantity" type="number" step="0.001" min="0" placeholder="例如：350">
+            <small>只填数字；带单位的原始写法用右侧「库存单位」补充（如 g、个、包）</small>
+          </label>
+          <label>库存单位<input id="fQuantityUnit" list="invQtyUnitList" placeholder="例如：g / 个 / 包（可留空）" autocomplete="off"><datalist id="invQtyUnitList"><option value="g"><option value="kg"><option value="ml"><option value="个"><option value="包"><option value="瓶"><option value="盒"><option value="袋"><option value="罐"><option value="条"><option value="杯"><option value="片"><option value="块"><option value="颗"><option value="根"><option value="斤"><option value="只"></datalist></label>
+          <label>进货价（元）<input id="fPurchasePrice" type="number" step="0.0001" min="0" placeholder="按规格整包采购价"></label>
+          <label>销售价（元）<input id="fSalePrice" type="number" step="0.0001" min="0" placeholder="单位用量成本/售价"></label>
+          <label>库存金额（元）<input id="fStockValue" type="number" step="0.01" min="0" placeholder="该行库存占用金额"></label>
+          <label>批发价（元）<input id="fWholesalePrice" type="number" step="0.01" min="0" placeholder="选填"></label>
+          <label>库存上限<input id="fStockMax" type="number" step="1" placeholder="例如：999999"></label>
+          <label>库存下限<input id="fStockMin" type="number" step="1" placeholder="例如：0"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>会员与标签</legend>
+        <div class="modal-form-grid">
+          <label>会员价<input id="fMemberPrice" list="invYesNoList" placeholder="是 / 否" autocomplete="off"></label>
+          <label>会员折扣<input id="fMemberDiscount" list="invYesNoList" placeholder="是 / 否" autocomplete="off"></label>
+          <label>积分商品<input id="fPointsItem" list="invYesNoList" placeholder="是 / 否" autocomplete="off"></label>
+          <label>标签打印<input id="fLabelPrint" list="invYesNoList" placeholder="是 / 否" autocomplete="off"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>来源与保质</legend>
+        <div class="modal-form-grid">
+          <label>品牌<input id="fBrand" list="invBrandList" placeholder="例如：赵家铺子" autocomplete="off"><datalist id="invBrandList"></datalist></label>
+          <label>供货商<input id="fSupplier" list="invSupplierList" placeholder="例如：淘宝 / 山姆 / 1688" autocomplete="off"><datalist id="invSupplierList"></datalist></label>
+          <label>生产日期<input id="fProductionDate" type="date"></label>
+          <label>保质期<input id="fShelfLife" placeholder="例如：18个月 / 不限" autocomplete="off"></label>
+          <label class="full">商品描述<input id="fDescription" placeholder="例如：常温 / 冷藏，选填" autocomplete="off"></label>
+        </div>
+      </fieldset>
+
+      <details class="inv-more">
+        <summary>更多设置（拼音码、自定义字段、称重与商品状态）</summary>
+        <small>通常留空即可；从收银系统导入的字段完整保留在库存记录中。</small>
+        <div class="modal-form-grid">
+          <label>拼音码<input id="fPinyinCode" autocomplete="off"></label>
+          <label>自定义1<input id="fCustom1" autocomplete="off"></label>
+          <label>自定义2<input id="fCustom2" autocomplete="off"></label>
+          <label>是否称重<input id="fIsWeighed" list="invYesNoList" autocomplete="off"></label>
+          <label>是否传秤<input id="fIsScaled" list="invYesNoList" autocomplete="off"></label>
+          <label>是否计数商品<input id="fIsCounted" list="invYesNoList" autocomplete="off"></label>
+          <label>称编码<input id="fScaleCode" autocomplete="off"></label>
+          <label>商品状态<input id="fProductStatus" autocomplete="off"></label>
+          <label>不计库存<input id="fNoStock" list="invYesNoList" autocomplete="off"></label>
+        </div>
+      </details>
+
+      <footer>
+        <button class="btn" id="invCancelBtn" type="button">取消</button>
+        <button class="btn primary" type="submit">保存记录</button>
+      </footer>
+    </form>
+  </div>
+</div>
+
+<datalist id="invYesNoList"><option value="是"></option><option value="否"></option></datalist>
+<div class="toast" id="toast"></div>
+
+<script src="../vendor/supabase-2.112.3.js"></script>
+<script src="coffee-database.js?v=20261231a"></script>
+<script src="inventory.js?v=20261231a"></script>
+</body>
+</html>
