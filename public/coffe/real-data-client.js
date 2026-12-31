@@ -39,6 +39,45 @@
   let loginResolve = null;
   let loginOverlay = null;
   let realDb = null;
+  let logoutBtn = null;
+
+  // 右上角「退出登录」按钮：登录后出现，点击注销并回到登录层
+  function ensureLogoutButton() {
+    if (logoutBtn && document.body && document.body.contains(logoutBtn)) return logoutBtn;
+    if (!document.body) return null;
+    const header = document.querySelector('header.topbar');
+    if (!header) return null;
+    let actions = header.querySelector('.top-actions');
+    if (!actions) {
+      actions = document.createElement('div');
+      actions.className = 'top-actions';
+      header.querySelectorAll(':scope > .user-chip, :scope > .top-icon').forEach(el => actions.appendChild(el));
+      header.appendChild(actions);
+    }
+    if (!document.getElementById('rd-logout-style')) {
+      const st = document.createElement('style');
+      st.id = 'rd-logout-style';
+      st.textContent = '.rd-logout{height:38px;padding:0 16px;margin:0;border:1px solid #e7edf5;border-radius:12px;background:#fff;color:#334153;font:600 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 3px 12px rgba(54,95,137,.06);transition:all .15s ease}.rd-logout:hover{color:#dc2626;border-color:#fecaca;background:#fff5f5}.rd-logout:disabled{opacity:.6;cursor:wait}';
+      (document.head || document.documentElement).appendChild(st);
+    }
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'rd-logout';
+    btn.textContent = '退出登录';
+    btn.title = '退出当前账号';
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      btn.textContent = '正在退出…';
+      try {
+        await originalFetch(apiUrl(`${API}/auth/logout`), { method: 'POST', credentials: 'same-origin' });
+      } catch (e) { /* 即使请求失败也回到登录层 */ }
+      try { sessionStorage.removeItem('wb_demo_mode'); } catch (e) {}
+      location.replace(location.pathname);
+    });
+    actions.appendChild(btn);
+    logoutBtn = btn;
+    return btn;
+  }
 
   // 在线预览平台要求同源请求携带 sharecode，统一附加到所有数据接口
   function apiUrl(path) {
@@ -108,13 +147,13 @@
 
     const mask = document.createElement('div');
     mask.className = 'rd-mask';
-    mask.innerHTML = `<div class="rd-card" role="dialog" aria-modal="true" aria-label="授权登录">
-      <h2 class="rd-title">日出咖啡馆 · 授权访问</h2>
-      <p class="rd-desc">真实业务数据包含顾客个人信息，仅限授权人员登录查看。报表与业务表均通过受保护接口读取，不会写入浏览器公开目录。</p>
-      <label class="rd-label" for="rd-user">账号</label><input class="rd-input" id="rd-user" autocomplete="username" placeholder="请输入授权账号">
+    mask.innerHTML = `<div class="rd-card" role="dialog" aria-modal="true" aria-label="登录后台">
+      <h2 class="rd-title">日出咖啡馆管理端</h2>
+      <p class="rd-desc">请输入账号密码登录后台</p>
+      <label class="rd-label" for="rd-user">账号</label><input class="rd-input" id="rd-user" autocomplete="username" placeholder="请输入账号">
       <label class="rd-label" for="rd-pass">密码</label><input class="rd-input" id="rd-pass" type="password" autocomplete="current-password" placeholder="请输入密码">
       <p class="rd-err"></p>
-      <button class="rd-btn" type="button">登录并加载真实数据</button>
+      <button class="rd-btn" type="button">登录后台</button>
     </div>`;
     document.body.appendChild(mask);
     loginOverlay = mask;
@@ -126,7 +165,7 @@
     const submit = async () => {
       errEl.textContent = '';
       btn.disabled = true;
-      btn.textContent = '正在验证…';
+      btn.textContent = '正在登录…';
       try {
         const res = await apiFetch(apiUrl(`${API}/auth/login`), {
           method: 'POST',
@@ -141,12 +180,13 @@
         await loadBootstrap();
         mask.style.display = 'none';
         unlockPage();
+        ensureLogoutButton();
         if (loginResolve) { const fn = loginResolve; loginResolve = null; fn(); }
       } catch (e) {
         errEl.textContent = e.message || '登录失败，请重试';
       } finally {
         btn.disabled = false;
-        btn.textContent = '登录并加载真实数据';
+        btn.textContent = '登录后台';
       }
     };
     btn.addEventListener('click', submit);
@@ -271,7 +311,11 @@
     STATE.authenticated = Boolean(info.authenticated);
     STATE.user = info.user || null;
     if (STATE.authenticated) {
-      try { await loadBootstrap(); unlockPage(); }
+      const mountLogout = () => {
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureLogoutButton, { once: true });
+        else ensureLogoutButton();
+      };
+      try { await loadBootstrap(); unlockPage(); mountLogout(); }
       catch {
         STATE.authenticated = false;
         showLogin('真实数据加载失败，请重新登录');
