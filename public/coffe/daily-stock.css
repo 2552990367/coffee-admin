@@ -75,3 +75,5 @@
 .pending-table .inv-cell .ss-host{min-width:280px}
 .pending-table .inv-cell .ss-input{height:36px;font-size:13px}
 .pending-table td{padding-top:12px}
+
+.pending-table select[data-f="direction"]:not([multiple]){height:36px;padding:0 26px 0 9px;font-size:13px;background-position:right 8px center}
