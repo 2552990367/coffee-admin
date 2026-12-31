@@ -3,7 +3,9 @@
 const http = require('node:http');
 const { loadConfig } = require('./config');
 const { createBaiduOcrService } = require('./baidu-ocr-service');
+const { createBaiduSpeechService } = require('./baidu-speech-service');
 const { createOcrController } = require('./ocr-controller');
+const { createSpeechController } = require('./speech-controller');
 const { createDataStore } = require('./data-store');
 const { createAuth } = require('./auth');
 const { createDataController } = require('./data-controller');
@@ -15,6 +17,9 @@ const { log } = require('./logger');
 function createServer(cfg) {
   const service = createBaiduOcrService(cfg.ocr);
   const ocrController = createOcrController(cfg, service);
+  const speechService = createBaiduSpeechService(cfg.speech);
+  const speechController = createSpeechController(cfg, speechService);
+  const speechLimit = rateLimit(cfg.speech.rateLimitPerMin);
   const ctx = requestContext(cfg);
   const ocrLimit = rateLimit(cfg.ocr.rateLimitPerMin);
   const ocrJsonBody = readJsonBody(cfg.ocr.maxBodyBytes);
@@ -47,6 +52,7 @@ function createServer(cfg) {
           ok: true,
           service: 'coffee-admin',
           ocrEnabled: service.enabled,
+          speechEnabled: speechService.enabled,
           realDataEnabled: Boolean(dataController),
           uptimeSec: Math.round(process.uptime()),
         });
@@ -65,6 +71,28 @@ function createServer(cfg) {
             });
           });
         });
+      }
+
+      // 语音识别：查询可用性（公开） + 提交音频识别（需登录，未登录时由 dataController 返回 401）
+      if (pathname === '/api/speech/config' && req.method === 'GET') {
+        return speechController.getConfig(req, res);
+      }
+      if (pathname === '/api/speech' && req.method === 'POST') {
+        const runSpeech = () => speechLimit(req, res, err2 => {
+          if (err2) return onError(err2, req, res, () => {});
+          dataJsonBody(req, res, err3 => {
+            if (err3) return onError(err3, req, res, () => {});
+            Promise.resolve()
+              .then(() => speechController.recognize(req, res, req.body))
+              .catch(e => onError(e, req, res, () => {}));
+          });
+        });
+        return dataController
+          ? dataController.requireAuth(req, res, err2 => {
+            if (err2) return onError(err2, req, res, () => {});
+            runSpeech();
+          })
+          : runSpeech();
       }
 
       if (pathname.startsWith('/api/') && dataController) {

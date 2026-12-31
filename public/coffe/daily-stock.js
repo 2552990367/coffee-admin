@@ -164,6 +164,42 @@
     }
   }
 
+  /* ---------- 语音识别辅助：采样率转换 / PCM 编码 ---------- */
+  function downsampleTo16k(input, inRate) {
+    if (!inRate || inRate <= 16000) return input;
+    const ratio = inRate / 16000;
+    const outLen = Math.floor(input.length / ratio);
+    const out = new Float32Array(outLen);
+    for (let i = 0; i < outLen; i++) {
+      const start = Math.floor(i * ratio);
+      const end = Math.min(Math.floor((i + 1) * ratio), input.length);
+      let sum = 0;
+      for (let j = start; j < end; j++) sum += input[j];
+      out[i] = sum / Math.max(1, end - start);
+    }
+    return out;
+  }
+  function floatToPcm16(f32) {
+    const out = new Int16Array(f32.length);
+    for (let i = 0; i < f32.length; i++) {
+      const x = Math.max(-1, Math.min(1, f32[i]));
+      out[i] = x < 0 ? Math.round(x * 0x8000) : Math.round(x * 0x7fff);
+    }
+    return out;
+  }
+  function pcmToBase64(pcm) {
+    const bytes = new Uint8Array(pcm.buffer, pcm.byteOffset, pcm.byteLength);
+    let binary = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+  // 语音识别服务是否已开通（服务端配置百度短语音后为 true）
+  const speechCfgPromise = fetch('/api/speech/config', { credentials: 'same-origin' })
+    .then(r => (r.ok ? r.json() : null)).catch(() => null);
+
   function initVoice() {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     const btn = $('voiceBtn');
@@ -181,37 +217,119 @@
     const hideTip = () => { if (tip) tip.hidden = true; };
     const focusInput = () => $('sentenceInput').focus();
     const keyHint = '直接点下方输入框，用手机键盘上的 🎤 语音键把话「说」成文字（微信和所有手机都支持），再点「识别并录入」。';
+    const resetBtn = () => { btn.classList.remove('recording'); btn.disabled = false; btn.textContent = '🎙 语音输入'; };
 
     // 手机端常驻轻提示：键盘语音始终可用
     if (isMobile) say('info', `<b>手机端语音录入：</b>${keyHint}`);
 
-    // 微信内置浏览器（iOS 为 WKWebView）不允许网页调用语音识别，直接给出可用路径
-    if (inWeChat) {
-      btn.title = '微信内置浏览器不支持网页语音识别，请用键盘语音或到系统浏览器打开';
-      btn.onclick = () => {
-        say('warn', `<b>当前在微信内置浏览器，微信不支持网页直接调用语音识别。</b><br>请任选一种：<br>① ${keyHint}<br>② 点右上角「···」→「在浏览器打开」，在 Safari / 系统浏览器里再点 🎙 语音输入。`);
-        focusInput();
+    let speechCfg = null;
+    let serverRec = null;   // 服务端语音录音中：{ finish(), cancel() }
+    let recognizing = false;
+
+    /* ----- 方式一：录音上传 → 服务端语音识别（微信内也可用，需服务端已开通） ----- */
+    async function startServerRecording() {
+      const maxSec = Math.max(5, Math.min(60, Number(speechCfg.maxSeconds) || 30));
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        say('warn', `<b>当前环境无法调用麦克风录音。</b><br>${keyHint}`);
+        return;
+      }
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      } catch (err) {
+        const name = err && err.name || '';
+        if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError') {
+          say('warn', `<b>麦克风权限被拒绝。</b><br>请在微信/浏览器弹出的提示里允许使用麦克风后重试；也可以${keyHint}`);
+        } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+          say('warn', `<b>没有检测到麦克风。</b><br>请检查设备麦克风，或${keyHint}`);
+        } else {
+          say('warn', `<b>当前环境无法调用麦克风录音（${esc(name || '未知原因')}）。</b><br>${keyHint}`);
+        }
+        return;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      let ctx, source, proc, mute;
+      try {
+        ctx = new AC();
+        if (ctx.state === 'suspended') await ctx.resume().catch(() => {});
+        source = ctx.createMediaStreamSource(stream);
+        proc = ctx.createScriptProcessor(4096, 1, 1);
+        mute = ctx.createGain();
+        mute.gain.value = 0;
+      } catch (err) {
+        stream.getTracks().forEach(t => t.stop());
+        if (ctx) { try { ctx.close(); } catch {} }
+        say('warn', `<b>当前环境无法录音。</b><br>${keyHint}`);
+        return;
+      }
+      const inRate = ctx.sampleRate;
+      const chunks = [];
+      let total = 0;
+      let ended = false;
+      const limitSamples = maxSec * inRate;
+      proc.onaudioprocess = ev => {
+        if (ended) return;
+        const data = ev.inputBuffer.getChannelData(0);
+        chunks.push(new Float32Array(data));
+        total += data.length;
+        if (total >= limitSamples) finish();
       };
-      return;
+      source.connect(proc);
+      proc.connect(mute);
+      mute.connect(ctx.destination);
+      btn.classList.add('recording');
+      btn.textContent = '⏹ 说完了';
+      toast(`正在录音（最长 ${maxSec} 秒），说完点「说完了」`);
+      serverRec = { finish, cancel: () => { cleanup(); resetBtn(); } };
+
+      function cleanup() {
+        ended = true;
+        try { proc.disconnect(); } catch {}
+        try { source.disconnect(); } catch {}
+        try { mute.disconnect(); } catch {}
+        stream.getTracks().forEach(t => t.stop());
+        try { ctx.close(); } catch {}
+        serverRec = null;
+      }
+
+      async function finish() {
+        if (ended) return;
+        cleanup();
+        if (total < inRate * 0.25) { resetBtn(); toast('录音太短，请说完整一句后再点「说完了」'); return; }
+        const all = new Float32Array(total);
+        let off = 0;
+        for (const c of chunks) { all.set(c, off); off += c.length; }
+        btn.disabled = true;
+        btn.textContent = '⏳ 识别中…';
+        try {
+          const pcm = floatToPcm16(downsampleTo16k(all, inRate));
+          const res = await fetch('/api/speech', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ audio: pcmToBase64(pcm), sampleRate: 16000 }),
+          });
+          const json = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(json?.error?.message || '语音识别失败，请重试');
+          const text = String(json.text || '').trim();
+          if (!text) throw new Error('没有识别到语音，请再说一次');
+          hideTip();
+          $('sentenceInput').value = text;
+          resetBtn();
+          await handleParse();
+        } catch (err) {
+          resetBtn();
+          toast(err.message || '语音识别失败，请重试');
+        }
+      }
     }
 
-    if (!SR) {
-      btn.title = '当前浏览器不支持网页语音识别，请用键盘语音输入';
-      btn.onclick = () => {
-        say('warn', `<b>当前浏览器不支持网页语音识别。</b><br>${keyHint}`);
-        focusInput();
-      };
-      return;
-    }
-
+    /* ----- 方式二：浏览器自带语音识别（Safari / Chrome 等，微信内不可用） ----- */
     let recognition = null;
-    const stopUi = () => {
-      recognition = null;
-      btn.classList.remove('recording');
-      btn.textContent = '🎙 语音输入';
-    };
-    btn.onclick = () => {
-      if (recognition) { try { recognition.stop(); } catch { stopUi(); } return; }
+    const stopWebSpeechUi = () => { recognition = null; resetBtn(); };
+    function startWebSpeech() {
+      if (recognition) { try { recognition.stop(); } catch { stopWebSpeechUi(); } return; }
+      if (recognizing) return;
       recognition = new SR();
       recognition.lang = 'zh-CN';
       recognition.interimResults = false;
@@ -245,13 +363,48 @@
         }
         say('warn', `<b>当前环境无法使用网页语音识别（${esc(code || '未知原因')}）。</b><br>${keyHint}`);
       };
-      recognition.onend = stopUi;
+      recognition.onend = stopWebSpeechUi;
       try { recognition.start(); } catch {
-        stopUi();
+        stopWebSpeechUi();
         say('warn', `<b>语音识别启动失败。</b><br>${keyHint}`);
       }
+    }
+
+    btn.onclick = async () => {
+      if (serverRec) { serverRec.finish(); return; }
+      if (recognizing) return;
+      if (!speechCfg) {
+        recognizing = true;
+        try { speechCfg = await speechCfgPromise; } finally { recognizing = false; }
+      }
+      if (speechCfg && speechCfg.enabled) {
+        await startServerRecording();
+        return;
+      }
+      // 服务端语音未开通：降级为微信提示 / 浏览器语音识别
+      if (inWeChat) {
+        say('warn', `<b>当前在微信内置浏览器，微信不支持网页直接调用语音识别。</b><br>请任选一种：<br>① ${keyHint}<br>② 点右上角「···」→「在浏览器打开」，在 Safari / 系统浏览器里再点 🎙 语音输入。`);
+        focusInput();
+        return;
+      }
+      if (!SR) {
+        say('warn', `<b>当前浏览器不支持网页语音识别。</b><br>${keyHint}`);
+        focusInput();
+        return;
+      }
+      startWebSpeech();
     };
+
+    speechCfgPromise.then(cfg => {
+      if (cfg && cfg.enabled) {
+        btn.title = `点击开始说话，自动转成文字（最长 ${cfg.maxSeconds || 30} 秒）`;
+        if (isMobile) hideTip();
+      } else if (inWeChat) {
+        btn.title = '微信内置浏览器不支持网页语音识别，请用键盘语音或到系统浏览器打开';
+      }
+    });
   }
+
 
   function exportCsv() {
     const rows = filteredRecords();

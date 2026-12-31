@@ -16,7 +16,7 @@ const Errors = {
   forbidden: (message = '无权访问该资源') => new AppError(403, 'FORBIDDEN', message),
   payloadTooLarge: (message = '图片过大，请压缩后重试') => new AppError(413, 'PAYLOAD_TOO_LARGE', message),
   tooManyRequests: () => new AppError(429, 'RATE_LIMITED', '识别请求过于频繁，请稍后重试'),
-  notConfigured: () => new AppError(503, 'OCR_NOT_CONFIGURED', '云端识别尚未配置密钥'),
+  notConfigured: (message = '云端识别尚未配置密钥', code = 'OCR_NOT_CONFIGURED') => new AppError(503, code, message),
   upstream: (message, code = 'UPSTREAM_ERROR') => new AppError(502, code, message),
   internal: () => new AppError(500, 'INTERNAL_ERROR', '服务暂时不可用，请稍后重试'),
 };

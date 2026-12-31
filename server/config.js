@@ -50,6 +50,13 @@ function loadConfig(env = process.env) {
     throw new Error('BAIDU_OCR_BASE_URL 必须使用 HTTPS（仅本机测试允许 http://127.0.0.1）');
   }
 
+  // 语音识别（百度短语音）：未配置时前端自动退回浏览器语音识别 / 键盘语音
+  const speechKey = clean(env.BAIDU_SPEECH_API_KEY);
+  const speechSecret = clean(env.BAIDU_SPEECH_SECRET_KEY);
+  if (Boolean(speechKey) !== Boolean(speechSecret)) {
+    throw new Error('BAIDU_SPEECH_API_KEY 与 BAIDU_SPEECH_SECRET_KEY 必须同时配置或同时留空');
+  }
+
   const corsOrigins = (env.CORS_ORIGINS || '')
     .split(',').map(x => x.trim()).filter(Boolean);
   if (corsOrigins.includes('*')) {
@@ -93,6 +100,18 @@ function loadConfig(env = process.env) {
       maxBodyBytes: intEnv(env, 'OCR_MAX_BODY_BYTES', 12 * 1024 * 1024, 1024, 40 * 1024 * 1024),
       maxImages: intEnv(env, 'OCR_MAX_IMAGES', 5, 1, 10),
       rateLimitPerMin: intEnv(env, 'OCR_RATE_LIMIT_PER_MIN', 30, 1, 600),
+    },
+    speech: {
+      enabled: Boolean(speechKey && speechSecret),
+      apiKey: speechKey,
+      secretKey: speechSecret,
+      // 1537=普通话（带标点） 1536=普通话（纯中文） 1737=英语 1637=粤语
+      devPid: intEnv(env, 'BAIDU_SPEECH_DEV_PID', 1537, 1, 99999),
+      tokenUrl: 'https://openapi.baidu.com/oauth/2.0/token',
+      recognizeUrl: (env.BAIDU_SPEECH_URL || 'https://vop.baidu.com/server_api').trim(),
+      timeoutMs: intEnv(env, 'BAIDU_SPEECH_TIMEOUT_MS', 20000, 1000, 120000),
+      rateLimitPerMin: intEnv(env, 'BAIDU_SPEECH_RATE_LIMIT_PER_MIN', 30, 1, 600),
+      maxAudioSeconds: intEnv(env, 'BAIDU_SPEECH_MAX_SECONDS', 30, 1, 60),
     },
     corsOrigins,
     rootDir,
