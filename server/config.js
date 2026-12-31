@@ -64,6 +64,19 @@ function loadConfig(env = process.env) {
     throw new Error('启用真实数据必须配置 COFFEE_ADMIN_USER 及至少 8 位的 COFFEE_ADMIN_PASSWORD');
   }
 
+  // 额外授权账号：逗号分隔的 账号:密码 对，同样由服务端环境变量管理
+  const extraAccounts = String(env.COFFEE_EXTRA_ACCOUNTS || '')
+    .split(',').map(x => x.trim()).filter(Boolean)
+    .map(pair => {
+      const i = pair.indexOf(':');
+      if (i <= 0) throw new Error('COFFEE_EXTRA_ACCOUNTS 格式应为 账号:密码,账号:密码');
+      const username = pair.slice(0, i).trim();
+      const password = pair.slice(i + 1);
+      if (!username) throw new Error('COFFEE_EXTRA_ACCOUNTS 中存在空账号');
+      if (password.length < 8) throw new Error(`COFFEE_EXTRA_ACCOUNTS 中 ${username} 的密码长度至少 8 位`);
+      return { username, password };
+    });
+
   return {
     port,
     host,
@@ -92,6 +105,7 @@ function loadConfig(env = process.env) {
     auth: {
       username: adminUser,
       password: adminPassword,
+      extraAccounts,
       sessionTtlMs: intEnv(env, 'AUTH_SESSION_TTL_MS', 24 * 60 * 60 * 1000, 60 * 1000, 7 * 24 * 60 * 60 * 1000),
       cookieSecure: String(env.COOKIE_SECURE || 'false').trim() === 'true',
       loginRateLimitPerMin: intEnv(env, 'AUTH_RATE_LIMIT_PER_MIN', 12, 1, 120),

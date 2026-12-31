@@ -38,16 +38,26 @@ function tokenHash(token) {
 function createAuth(db, cfg) {
   const sessionTtlMs = cfg.auth.sessionTtlMs;
 
-  function ensureUser() {
-    const row = db.prepare('select * from app_users where username = ?').get(cfg.auth.username);
+  function ensureAccount(username, password, displayName) {
+    const row = db.prepare('select * from app_users where username = ?').get(username);
     if (!row) {
       db.prepare('insert into app_users(id,username,password_hash,display_name,created_at) values(?,?,?,?,?)')
-        .run(crypto.randomUUID(), cfg.auth.username, hashPassword(cfg.auth.password), '咖啡馆管理员（授权）', new Date().toISOString());
+        .run(crypto.randomUUID(), username, hashPassword(password), displayName, new Date().toISOString());
       return;
     }
     // 凭据来自服务端环境变量，变更密码后重启即生效
-    if (!verifyPassword(cfg.auth.password, row.password_hash)) {
-      db.prepare('update app_users set password_hash = ? where id = ?').run(hashPassword(cfg.auth.password), row.id);
+    if (!verifyPassword(password, row.password_hash)) {
+      db.prepare('update app_users set password_hash = ? where id = ?').run(hashPassword(password), row.id);
+    }
+  }
+
+  function ensureUser() {
+    ensureAccount(cfg.auth.username, cfg.auth.password, '咖啡馆管理员（授权）');
+    const seen = new Set([cfg.auth.username]);
+    for (const account of cfg.auth.extraAccounts || []) {
+      if (seen.has(account.username)) continue;
+      seen.add(account.username);
+      ensureAccount(account.username, account.password, '授权账号');
     }
   }
 

@@ -4,6 +4,18 @@
   // 真实数据客户端：保持原有页面设计与业务逻辑不变，仅将数据来源切换到需登录的受保护接口
   // 报表原始 JSON 不放在 public/ 目录，全部通过 /api/reports/<name> 获取
   const API = '/api';
+
+  // 未登录时锁定页面：除登录层外的页面内容一律不可见，避免未授权时展示背面内容
+  (function installAuthLock() {
+    document.documentElement.setAttribute('data-coffee-locked', '1');
+    const style = document.createElement('style');
+    style.textContent = 'html[data-coffee-locked="1"]{overflow:hidden}html[data-coffee-locked="1"] body > :not(.rd-mask){visibility:hidden!important}';
+    (document.head || document.documentElement).appendChild(style);
+  })();
+
+  function lockPage() { document.documentElement.setAttribute('data-coffee-locked', '1'); }
+  function unlockPage() { document.documentElement.removeAttribute('data-coffee-locked'); }
+
   const STATE = window.__COFFEE_REAL_DATA = {
     enabled: false,
     authenticated: false,
@@ -71,6 +83,7 @@
   }
 
   function showLogin(message) {
+    lockPage();
     applyMode();
     if (loginOverlay) {
       if (message) loginOverlay.querySelector('.rd-err').textContent = message;
@@ -79,7 +92,7 @@
     }
     const style = document.createElement('style');
     style.textContent = `
-      .rd-mask{position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+      .rd-mask{position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#eef6ff 0,#f7f9fd 45%,#f4f7fc 100%);display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
       .rd-card{width:360px;max-width:calc(100vw - 32px);background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(15,23,42,.25);padding:28px 28px 24px;color:#1e293b}
       .rd-title{font-size:18px;font-weight:700;margin:0 0 6px;color:#0f172a}
       .rd-desc{font-size:12px;line-height:1.6;color:#64748b;margin:0 0 18px}
@@ -89,9 +102,7 @@
       .rd-btn{width:100%;height:40px;border:0;border-radius:8px;background:#2d6cdf;color:#fff;font-size:14px;font-weight:600;cursor:pointer}
       .rd-btn:hover{background:#2258b8}
       .rd-btn:disabled{opacity:.6;cursor:wait}
-      .rd-link{display:block;width:100%;margin-top:12px;background:none;border:0;color:#64748b;font-size:12px;cursor:pointer}
-      .rd-link:hover{color:#2d6cdf}
-      .rd-err{min-height:18px;margin:0 0 10px;font-size:12px;color:#dc2626}
+      .rd-err{min-height:18px;margin:0 0 4px;font-size:12px;color:#dc2626}
     `;
     document.head.appendChild(style);
 
@@ -104,7 +115,6 @@
       <label class="rd-label" for="rd-pass">密码</label><input class="rd-input" id="rd-pass" type="password" autocomplete="current-password" placeholder="请输入密码">
       <p class="rd-err"></p>
       <button class="rd-btn" type="button">登录并加载真实数据</button>
-      <button class="rd-link" type="button">仅查看演示数据（不含真实信息）</button>
     </div>`;
     document.body.appendChild(mask);
     loginOverlay = mask;
@@ -130,6 +140,7 @@
         STATE.mode = 'real';
         await loadBootstrap();
         mask.style.display = 'none';
+        unlockPage();
         if (loginResolve) { const fn = loginResolve; loginResolve = null; fn(); }
       } catch (e) {
         errEl.textContent = e.message || '登录失败，请重试';
@@ -141,12 +152,6 @@
     btn.addEventListener('click', submit);
     passInput.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
     userInput.addEventListener('keydown', e => { if (e.key === 'Enter') passInput.focus(); });
-    mask.querySelector('.rd-link').addEventListener('click', () => {
-      sessionStorage.setItem('wb_demo_mode', '1');
-      STATE.mode = 'demo';
-      mask.style.display = 'none';
-      window.location.reload();
-    });
     if (message) errEl.textContent = message;
     userInput.focus();
   }
@@ -246,22 +251,19 @@
       location.replace(url.toString());
       return;
     }
-    if (sessionStorage.getItem('wb_demo_mode') === '1') {
-      STATE.mode = 'demo';
-      applyMode();
-      return;
-    }
     let info;
     try {
       const res = await originalFetch(apiUrl(`${API}/auth/me`), { credentials: 'same-origin' });
-      if (!res.ok) return;
+      if (!res.ok) { unlockPage(); return; }
       info = await res.json();
     } catch {
+      unlockPage();
       return;
     }
     if (!info?.realDataEnabled) {
       STATE.mode = 'demo';
       applyMode();
+      unlockPage();
       return;
     }
     STATE.enabled = true;
@@ -269,7 +271,7 @@
     STATE.authenticated = Boolean(info.authenticated);
     STATE.user = info.user || null;
     if (STATE.authenticated) {
-      try { await loadBootstrap(); }
+      try { await loadBootstrap(); unlockPage(); }
       catch {
         STATE.authenticated = false;
         showLogin('真实数据加载失败，请重新登录');
