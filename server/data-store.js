@@ -488,8 +488,8 @@ function createDataStore(dbPath) {
       case 'upsertStockMovements': {
         const rows = requireRecords(records, 2000).map(r => ({ ...stockToDb(r), inventory_id: str(r.inventoryId ?? r.inventory_id) }));
         // 以库存与成本为准：关联了库存商品时，编码/名称/规格/单位全部取自库存表，忽略前端传入值
-        const invStmt = db.prepare('select id,name,spec,unit,barcode from coffee_inventory_items where id = ?');
-        const invByName = db.prepare('select id,name,spec,unit,barcode from coffee_inventory_items where name = ? order by sort_order asc nulls last limit 1');
+        const invStmt = db.prepare('select id,name,spec,unit,barcode,purchase_price,sale_price from coffee_inventory_items where id = ?');
+        const invByName = db.prepare('select id,name,spec,unit,barcode,purchase_price,sale_price from coffee_inventory_items where name = ? order by sort_order asc nulls last limit 1');
         const stmt = db.prepare(`insert into coffee_stock_movements(
           id,moved_on,direction,product_code,product_name,specification,unit,quantity,unit_price,amount,receiver,note,inventory_id,created_at,updated_at
         ) values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
@@ -514,6 +514,12 @@ function createDataStore(dbPath) {
               r.product_name = inv.name;
               r.specification = inv.spec || '';
               r.unit = inv.unit || '';
+              // 单价同样以库存与成本为准（优先进货价，其次销售价），金额按 数量 × 单价 计算
+              const invPrice = inv.purchase_price !== null && inv.purchase_price !== undefined
+                ? Number(inv.purchase_price)
+                : (inv.sale_price !== null && inv.sale_price !== undefined ? Number(inv.sale_price) : 0);
+              r.unit_price = Number.isFinite(invPrice) ? invPrice : 0;
+              r.amount = Math.round((Number(r.quantity) || 0) * r.unit_price * 100) / 100;
             }
             stmt.run(r.id, r.moved_on, r.direction, r.product_code,
               r.product_name, r.specification, r.unit, r.quantity, r.unit_price, r.amount,

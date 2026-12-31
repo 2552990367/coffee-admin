@@ -274,10 +274,8 @@
         state.formInventoryId = id || '';
         const item = selectedInventory();
         applyInventoryForm(item);
-        if (item && !Number($('fUnitPrice').value)) {
-          const autoPrice = inventoryDefaultPrice(item);
-          if (autoPrice) { $('fUnitPrice').value = autoPrice; autoAmount(); }
-        }
+        $('fUnitPrice').value = item ? (inventoryDefaultPrice(item) || '') : '';
+        autoAmount();
       },
     });
     return state.formSelect;
@@ -321,8 +319,11 @@
       $('fUnit').value = record.unit || '';
     } else applyInventoryForm(null);
     $('fQuantity').value = record ? record.quantity ?? '' : '';
-    $('fUnitPrice').value = record && record.unitPrice ? record.unitPrice : '';
-    $('fAmount').value = record ? record.amount ?? '' : '';
+    // 单价取自「库存与成本」的进货价，只读不可改；历史未匹配库存的记录先展示原价，重新选择商品后自动刷新
+    $('fUnitPrice').value = inv ? (inventoryDefaultPrice(inv) || '') : (record && record.unitPrice ? record.unitPrice : '');
+    $('fAmount').value = '';
+    autoAmount();
+    if (!$('fAmount').value && record && record.amount) $('fAmount').value = record.amount;
     $('fReceiver').value = record ? record.receiver || '' : '';
     $('fNote').value = record ? record.note || '' : '';
     $('stockModal').classList.add('show');
@@ -336,6 +337,8 @@
     const p = Number($('fUnitPrice').value);
     if (Number.isFinite(q) && Number.isFinite(p) && q > 0 && p > 0) {
       $('fAmount').value = (Math.round(q * p * 100) / 100).toFixed(2);
+    } else {
+      $('fAmount').value = '';
     }
   }
 
@@ -462,7 +465,7 @@
           <div class="match-line"><span class="raw-name">识别文本：${esc(p.rawName || '—')}</span>${badge}</div>
         </td>
         <td><input type="number" data-f="quantity" min="0" step="0.001" value="${p.quantity}"></td>
-        <td><input type="number" data-f="unitPrice" min="0" step="0.01" value="${p.unitPrice || ''}"></td>
+        <td class="num unit-price">${p.unitPrice ? money(p.unitPrice) : '<span style="color:#b8c2cf">—</span>'}</td>
         <td class="num amount">${money(p.amount)}</td>
         <td><input data-f="receiver" value="${esc(p.receiver || '')}" placeholder="选填"></td>
         <td><button type="button" class="text-btn danger" data-drop="${idx}">忽略</button></td>
@@ -506,10 +509,8 @@
     if (!p) return;
     p.inventoryId = id || '';
     const item = state.inventory.find(x => x.id === p.inventoryId) || null;
-    if (item && p.priceAuto) {
-      p.unitPrice = inventoryDefaultPrice(item);
-      p.amount = Math.round(p.quantity * p.unitPrice * 100) / 100;
-    }
+    p.unitPrice = item ? inventoryDefaultPrice(item) : 0;
+    p.amount = Math.round(p.quantity * p.unitPrice * 100) / 100;
     const tr = document.querySelector(`#pendingRows tr[data-idx="${idx}"]`);
     if (!tr) return;
     const matches = matchInventory(p.rawName, p.spec);
@@ -525,8 +526,8 @@
           : '✓ 已手动确认')
         : `请确认最接近的商品${p.bestItem ? '：' + p.bestItem.name : ''}`;
     }
-    const priceInput = tr.querySelector('input[data-f="unitPrice"]');
-    if (priceInput) priceInput.value = p.unitPrice || '';
+    const priceCell = tr.querySelector('td.unit-price');
+    if (priceCell) priceCell.innerHTML = p.unitPrice ? money(p.unitPrice) : '<span style="color:#b8c2cf">—</span>';
     const cell = tr.querySelector('td.amount');
     if (cell) cell.textContent = money(p.amount);
     if (item) p.bestScore = Math.max(p.bestScore || 0, score);
@@ -549,9 +550,8 @@
       const matches = matchInventory(r.name, r.spec);
       const top = matches[0] || null;
       const autoItem = top && top.score >= MATCH_AUTO_THRESHOLD ? top.item : null;
-      let unitPrice = Number(r.unitPrice) || 0;
-      const priceAuto = !(unitPrice > 0);
-      if (priceAuto && autoItem) unitPrice = inventoryDefaultPrice(autoItem);
+      // 单价固定取库存与成本的进货价（未匹配到商品时为 0），不支持手改
+      const unitPrice = autoItem ? inventoryDefaultPrice(autoItem) : 0;
       const quantity = Number(r.quantity) || 0;
       return {
         key: 'p' + i + '_' + Date.now(),
@@ -560,7 +560,7 @@
         inventoryId: autoItem ? autoItem.id : '',
         bestScore: top ? top.score : 0,
         bestItem: top ? top.item : null,
-        quantity, unitPrice, priceAuto,
+        quantity, unitPrice,
         amount: Math.round(quantity * unitPrice * 100) / 100,
         receiver: r.receiver || '',
       };
@@ -583,9 +583,8 @@
       const f = e.target.dataset.f;
       if (f === 'date') p.date = e.target.value;
       else if (f === 'receiver') p.receiver = e.target.value;
-      else if (f === 'quantity' || f === 'unitPrice') {
-        p[f] = Number(e.target.value) || 0;
-        if (f === 'unitPrice') p.priceAuto = false;
+      else if (f === 'quantity') {
+        p.quantity = Number(e.target.value) || 0;
         p.amount = Math.round(p.quantity * p.unitPrice * 100) / 100;
         const cell = tr.querySelector('td.amount');
         if (cell) cell.textContent = money(p.amount);
@@ -628,8 +627,8 @@
         date: p.date, direction: p.direction === '出库' ? '出库' : '入库',
         code: item.barcode || '', name: item.name, spec: item.spec || '', unit: item.unit || '',
         quantity: p.quantity,
-        unitPrice: Number(p.unitPrice) || 0,
-        amount: Math.round(p.quantity * (Number(p.unitPrice) || 0) * 100) / 100,
+        unitPrice: inventoryDefaultPrice(item),
+        amount: Math.round(p.quantity * inventoryDefaultPrice(item) * 100) / 100,
         receiver: p.receiver || '',
         note: p.note || '一句话录入',
       });
@@ -924,7 +923,6 @@
     $('stockModal').addEventListener('click', e => { if (e.target === $('stockModal')) closeModal(); });
     bindPendingEvents();
     $('fQuantity').addEventListener('input', autoAmount);
-    $('fUnitPrice').addEventListener('input', autoAmount);
     $('stockForm').addEventListener('submit', async e => {
       e.preventDefault();
       const item = selectedInventory();
@@ -939,8 +937,8 @@
         spec: item.spec || '',
         unit: item.unit || '',
         quantity: Number($('fQuantity').value),
-        unitPrice: Number($('fUnitPrice').value) || 0,
-        amount: Number($('fAmount').value) || 0,
+        unitPrice: inventoryDefaultPrice(item),
+        amount: Math.round((Number($('fQuantity').value) || 0) * inventoryDefaultPrice(item) * 100) / 100,
         receiver: $('fReceiver').value.trim(),
         note: $('fNote').value.trim(),
       };
@@ -948,7 +946,6 @@
         toast('请填写日期与有效数量');
         return;
       }
-      if (!rec.amount && rec.unitPrice) rec.amount = Math.round(rec.quantity * rec.unitPrice * 100) / 100;
       try {
         await CoffeeDB.upsertStockMovements([rec]);
         closeModal();

@@ -88,7 +88,7 @@
 <div class="manage-modal" id="stockModal">
   <div class="manage-modal-panel small">
     <header>
-      <div><h2 id="modalTitle">新增出入库记录</h2><p>产品名称 / 编码 / 规格型号 / 单位自动取自「库存与成本」，不可修改；金额可按数量 × 单价自动计算</p></div>
+      <div><h2 id="modalTitle">新增出入库记录</h2><p>产品名称 / 编码 / 规格型号 / 单位 / 单价自动取自「库存与成本」，不可修改；金额按数量 × 单价自动计算</p></div>
       <button type="button" class="modal-x" id="closeModalBtn">×</button>
     </header>
     <form id="stockForm">
@@ -100,8 +100,8 @@
         <label>规格型号<input id="fSpec" readonly tabindex="-1" placeholder="选择产品后自动带出"></label>
         <label>单位<input id="fUnit" readonly tabindex="-1" placeholder="选择产品后自动带出"></label>
         <label>数量 *<input id="fQuantity" type="number" min="0" step="0.01" required></label>
-        <label>单价（元）<input id="fUnitPrice" type="number" min="0" step="0.01"></label>
-        <label>金额（元）<input id="fAmount" type="number" min="0" step="0.01"></label>
+        <label>单价（元）<input id="fUnitPrice" readonly tabindex="-1" placeholder="选择产品后自动带出（库存进货价）"></label>
+        <label>金额（元）<input id="fAmount" readonly tabindex="-1" placeholder="按数量 × 单价自动计算"></label>
         <label>收货人<input id="fReceiver" placeholder="例如：吕庆庆"></label>
         <label class="full">备注<input id="fNote" placeholder="选填"></label>
       </div>
@@ -117,6 +117,6 @@
 <script src="../vendor/supabase-2.112.3.js"></script>
 <script src="coffee-database.js?v=20260908c"></script>
 <script src="daily-stock-parser.js?v=20261231c"></script>
-<script src="daily-stock.js?v=20261231g"></script>
+<script src="daily-stock.js?v=20261231h"></script>
 </body>
 </html>
