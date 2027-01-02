@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="coffee-card-analysis.css?v=20260924a">
 <link rel="stylesheet" href="cost-management.css?v=20260907a">
 <link rel="stylesheet" href="daily-stock.css?v=20261231f">
+<link rel="stylesheet" href="daily-stock-mobile.css?v=20270102a">
 </head>
 <body>
 <header class="topbar"><div class="brand"><span class="brand-mark">☕</span>日出咖啡馆管理平台</div><div class="top-actions"><span class="user-chip" id="topUserChip" title="当前登录账号">已登录</span></div></header>
@@ -19,6 +20,10 @@
     <div class="page-head">
       <div><h1>每日出入库</h1><p>进销存明细查询统计表 · 单位名称：麦达果-日出咖啡（华侨城店）</p></div>
     </div>
+    <nav class="ds-mobile-nav" aria-label="快捷导航">
+      <a href="./">⌂ 工作台</a>
+      <a href="stock-analysis.html">▤ 出入库分析</a>
+    </nav>
 
     <section class="card-kpis">
       <article><span>今日入库数</span><strong id="kpiTodayInCount">0</strong><small id="kpiTodayInAmount">¥0.00</small></article>
@@ -64,22 +69,27 @@
 
     <div class="toolbar stock-toolbar">
       <input class="search" id="filterKeyword" placeholder="搜索产品名称 / 编码 / 收货人">
-      <label>日期<input type="date" id="filterDate"></label>
-      <label>类型<select id="filterType"><option value="">全部</option><option value="入库">入库</option><option value="出库">出库</option></select></label>
-      <button class="btn" id="clearFilterBtn" type="button">重置</button>
-      <div><span id="recordCount" class="stock-count"></span><button class="btn" id="exportBtn" type="button">导出 CSV</button><button class="btn primary" id="addRecordBtn" type="button">＋ 新增记录</button></div>
+      <div class="stock-filters">
+        <label>日期<input type="date" id="filterDate"></label>
+        <label>类型<select id="filterType"><option value="">全部</option><option value="入库">入库</option><option value="出库">出库</option></select></label>
+        <button class="btn" id="clearFilterBtn" type="button">重置</button>
+      </div>
+      <div class="stock-actions"><span id="recordCount" class="stock-count"></span><button class="btn" id="exportBtn" type="button">导出 CSV</button><button class="btn primary" id="addRecordBtn" type="button">＋ 新增记录</button></div>
     </div>
 
     <div class="table-card stock-card">
-      <table>
-        <thead>
-          <tr>
-            <th>日期</th><th>入库/出库</th><th>产品编码</th><th>产品名称</th><th>规格型号</th>
-            <th>单位</th><th>数量</th><th>单价</th><th>金额</th><th>收货人</th><th>操作</th>
-          </tr>
-        </thead>
-        <tbody id="stockRows"></tbody>
-      </table>
+      <div class="stock-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th><th>入库/出库</th><th>产品编码</th><th>产品名称</th><th>规格型号</th>
+              <th>单位</th><th>数量</th><th>单价</th><th>金额</th><th>收货人</th><th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="stockRows"></tbody>
+        </table>
+      </div>
+      <div class="stock-cards" id="stockCards"></div>
       <div class="empty" id="stockEmpty" hidden>暂无出入库记录，可通过上方一句话录入或点击「新增记录」添加</div>
     </div>
   </main>
@@ -95,15 +105,15 @@
       <div class="modal-form-grid">
         <label>日期 *<input id="fDate" type="date" required></label>
         <label>入库/出库 *<select id="fDirection" required><option value="入库">入库</option><option value="出库">出库</option></select></label>
-        <label>产品编码<input id="fCode" readonly tabindex="-1" placeholder="选择产品后自动带出"></label>
-        <label>产品名称 *<div id="fNameBox" class="ss-host"></div></label>
-        <label>规格型号<input id="fSpec" readonly tabindex="-1" placeholder="选择产品后自动带出"></label>
-        <label>单位<input id="fUnit" readonly tabindex="-1" placeholder="选择产品后自动带出"></label>
-        <label>数量 *<input id="fQuantity" type="number" min="0" step="0.01" required></label>
-        <label>单价（元）<input id="fUnitPrice" readonly tabindex="-1" placeholder="选择产品后自动带出（库存进货价）"></label>
-        <label>金额（元）<input id="fAmount" readonly tabindex="-1" placeholder="按数量 × 单价自动计算"></label>
-        <label>收货人（当前登录人，不可修改）<input id="fReceiver" readonly tabindex="-1" placeholder="自动填入当前登录人" title="收货人自动取当前登录人，不可修改"></label>
-        <label class="full">备注<input id="fNote" placeholder="选填"></label>
+        <label class="mf-code">产品编码<input id="fCode" readonly tabindex="-1" placeholder="选择产品后自动带出"></label>
+        <label class="mf-name">产品名称 *<div id="fNameBox" class="ss-host"></div></label>
+        <label class="mf-spec">规格型号<input id="fSpec" readonly tabindex="-1" placeholder="选择产品后自动带出"></label>
+        <label class="mf-unit">单位<input id="fUnit" readonly tabindex="-1" placeholder="选择产品后自动带出"></label>
+        <label class="mf-qty">数量 *<input id="fQuantity" type="number" min="0" step="0.01" inputmode="decimal" required></label>
+        <label class="mf-price">单价（元）<input id="fUnitPrice" readonly tabindex="-1" placeholder="选择产品后自动带出（库存进货价）" data-ph-mobile="自动带出"></label>
+        <label class="mf-amount">金额（元）<input id="fAmount" readonly tabindex="-1" placeholder="按数量 × 单价自动计算" data-ph-mobile="自动计算"></label>
+        <label class="mf-receiver"><span class="lbl-long">收货人（当前登录人，不可修改）</span><span class="lbl-short">收货人</span><input id="fReceiver" readonly tabindex="-1" placeholder="自动填入当前登录人" title="收货人自动取当前登录人，不可修改"></label>
+        <label class="full mf-note">备注<input id="fNote" placeholder="选填"></label>
       </div>
       <footer>
         <button class="btn" id="cancelModalBtn" type="button">取消</button>
@@ -117,6 +127,6 @@
 <script src="../vendor/supabase-2.112.3.js"></script>
 <script src="coffee-database.js?v=20260908c"></script>
 <script src="daily-stock-parser.js?v=20261231e"></script>
-<script src="daily-stock.js?v=20261231k"></script>
+<script src="daily-stock.js?v=20270102a"></script>
 </body>
 </html>

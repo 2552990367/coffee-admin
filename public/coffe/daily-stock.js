@@ -131,6 +131,35 @@
         && (!kw || [x.code, x.name, x.spec, x.receiver, x.note].some(v => String(v || '').toLowerCase().includes(kw))));
   }
 
+  // 电脑端：表格行；手机端：卡片列表（两套布局分开渲染，由 CSS 按屏幕宽度切换）
+  function stockCardHtml(x) {
+    const isOut = x.direction === '出库';
+    const specQty = [x.spec, `${x.quantity}${x.unit || ''}`].filter(Boolean).join(' · ');
+    const priceText = Number(x.unitPrice) ? `${money(x.unitPrice)}${x.unit ? ' / ' + esc(x.unit) : ''}` : '';
+    const receiver = x.receiver ? esc(x.receiver) : '—';
+    const note = x.note ? `<p class="stock-item-note">备注：${esc(x.note)}</p>` : '';
+    return `<article class="stock-item ${isOut ? 'is-out' : 'is-in'}" data-id="${esc(x.id)}">
+      <div class="stock-item-top">
+        <span class="status ${isOut ? '' : 'active'}">${esc(x.direction)}</span>
+        <h3 class="stock-item-name">${esc(x.name)}</h3>
+        <span class="stock-item-amount">${money(x.amount)}</span>
+      </div>
+      <div class="stock-item-sub">
+        <span>${esc(specQty || '—')}</span>
+        <span>${priceText || '未维护单价'}</span>
+      </div>
+      <div class="stock-item-meta">
+        <span>${esc(x.date)}</span>
+        <span>收货人：${receiver}</span>
+      </div>
+      ${note}
+      <div class="stock-item-actions">
+        <button type="button" class="si-btn" data-edit="${esc(x.id)}">编辑</button>
+        <button type="button" class="si-btn danger" data-del="${esc(x.id)}">删除</button>
+      </div>
+    </article>`;
+  }
+
   function render() {
     renderKpis();
     const rows = filteredRecords();
@@ -148,6 +177,8 @@
       <td>${esc(x.receiver)}</td>
       <td class="actions"><button class="text-btn" data-edit="${esc(x.id)}">编辑</button><button class="text-btn danger" data-del="${esc(x.id)}">删除</button></td>
     </tr>`).join('');
+    const cards = $('stockCards');
+    if (cards) cards.innerHTML = rows.map(stockCardHtml).join('');
     $('stockEmpty').hidden = rows.length > 0;
     $('recordCount').textContent = `共 ${rows.length} 条`;
   }
@@ -363,6 +394,17 @@
     return state.inventory.find(x => x.id === state.formInventoryId) || null;
   }
 
+  // 手机端（≤768px）使用更短的输入框占位提示，电脑端保持完整说明
+  function syncPhonePlaceholders() {
+    const phone = window.matchMedia('(max-width: 768px)').matches;
+    ['fUnitPrice', 'fAmount'].forEach(id => {
+      const el = $(id);
+      if (!el || !el.dataset.phMobile) return;
+      if (el.dataset.phDesktop === undefined) el.dataset.phDesktop = el.getAttribute('placeholder') || '';
+      el.placeholder = phone ? el.dataset.phMobile : el.dataset.phDesktop;
+    });
+  }
+
   function openModal(record) {
     state.editingId = record ? record.id : null;
     $('modalTitle').textContent = record ? '编辑出入库记录' : '新增出入库记录';
@@ -519,17 +561,17 @@
             : '<span class="match-badge ok">✓ 已手动确认</span>')
         : `<span class="match-badge warn">${top ? `相似度 ${Math.round(top.score * 100)}%，请确认` : '未匹配，请手动选择'}</span>`;
       return `<tr data-idx="${idx}" class="${needConfirm ? 'need-confirm' : ''}">
-        <td><input type="date" data-f="date" value="${esc(p.date)}"></td>
-        <td><select data-f="direction"><option value="入库"${p.direction === '入库' ? ' selected' : ''}>入库</option><option value="出库"${p.direction === '出库' ? ' selected' : ''}>出库</option></select></td>
-        <td class="inv-cell">
+        <td data-label="日期"><input type="date" data-f="date" value="${esc(p.date)}"></td>
+        <td data-label="方向"><select data-f="direction"><option value="入库"${p.direction === '入库' ? ' selected' : ''}>入库</option><option value="出库"${p.direction === '出库' ? ' selected' : ''}>出库</option></select></td>
+        <td class="inv-cell" data-label="库存商品">
           <div class="ss-host" data-ss-idx="${idx}"></div>
           <div class="match-line"><span class="raw-name">识别文本：${esc(p.rawName || '—')}</span>${badge}</div>
         </td>
-        <td><input type="number" data-f="quantity" min="0" step="0.001" value="${p.quantity}"></td>
-        <td class="num unit-price">${p.unitPrice ? money(p.unitPrice) : '<span style="color:#b8c2cf">—</span>'}</td>
-        <td class="num amount">${money(p.amount)}</td>
-        <td class="receiver-cell">${esc(p.receiver || currentReceiver())}</td>
-        <td><button type="button" class="text-btn danger" data-drop="${idx}">忽略</button></td>
+        <td data-label="数量"><input type="number" data-f="quantity" inputmode="decimal" min="0" step="0.001" value="${p.quantity}"></td>
+        <td class="num unit-price" data-label="单价">${p.unitPrice ? money(p.unitPrice) : '<span style="color:#b8c2cf">—</span>'}</td>
+        <td class="num amount" data-label="金额">${money(p.amount)}</td>
+        <td class="receiver-cell" data-label="收货人">${esc(p.receiver || currentReceiver())}</td>
+        <td class="pending-op" data-label=""><button type="button" class="text-btn danger" data-drop="${idx}">忽略</button></td>
       </tr>`;
     }).join('');
     // 为每行挂载可搜索的库存商品选择框（相似候选排前，其余为全部库存）
@@ -1014,7 +1056,7 @@
         toast(state.editingId ? '记录已更新' : '记录已保存');
       } catch (err) { toast('保存失败：' + (err.message || '请重试')); }
     });
-    $('stockRows').addEventListener('click', async e => {
+    const onStockAction = async e => {
       const edit = e.target.closest('[data-edit]');
       const del = e.target.closest('[data-del]');
       if (edit) {
@@ -1023,12 +1065,16 @@
       } else if (del) {
         const rec = state.records.find(x => String(x.id) === del.dataset.del);
         if (rec && confirm(`确认删除 ${rec.date} ${rec.name} 这条出入库记录？`)) {
-          await CoffeeDB.removeStockMovement(rec.id);
-          await load();
-          toast('记录已删除');
+          try {
+            await CoffeeDB.removeStockMovement(rec.id);
+            await load();
+            toast('记录已删除');
+          } catch (err) { toast('删除失败：' + (err.message || '请重试')); }
         }
       }
-    });
+    };
+    $('stockRows').addEventListener('click', onStockAction);
+    if ($('stockCards')) $('stockCards').addEventListener('click', onStockAction);
     $('parseBtn').addEventListener('click', handleParse);
     $('sentenceInput').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleParse(); } });
     document.querySelectorAll('[data-example]').forEach(btn => btn.addEventListener('click', () => {
@@ -1048,6 +1094,10 @@
 
   (async function init() {
     bind();
+    syncPhonePlaceholders();
+    try {
+      window.matchMedia('(max-width: 768px)').addEventListener?.('change', syncPhonePlaceholders);
+    } catch (e) { /* 旧浏览器忽略 */ }
     try {
       await CoffeeDB.requireSession?.();
       await load();
