@@ -58,6 +58,18 @@
     return text.replace(/\s+/g, ' ').trim();
   }
 
+  // 语音识别结果追加到输入框：不覆盖已有内容，多次语音之间用一个空格分隔
+  function appendVoiceText(text) {
+    const input = $('sentenceInput');
+    const addition = String(text || '').trim();
+    if (!input || !addition) return input ? input.value : '';
+    const cur = input.value;
+    const next = cur.trim() ? cur.replace(/\s+$/, '') + ' ' + addition : addition;
+    input.value = next;
+    try { input.setSelectionRange(next.length, next.length); } catch (e) { /* 忽略 */ }
+    return next;
+  }
+
   // 每日出入库「收货人」自动取当前登录人，不可修改：普通员工用员工名称，内置管理员用登录手机号
   function currentReceiver() {
     const u = window.__COFFEE_REAL_DATA && window.__COFFEE_REAL_DATA.user;
@@ -912,7 +924,7 @@
           const text = normalizeSpokenText(json.text || '');
           if (!text) throw new Error('没有识别到语音，请再说一次');
           hideTip();
-          $('sentenceInput').value = text;
+          appendVoiceText(text);
           resetBtn();
           await handleParse();
         } catch (err) {
@@ -939,7 +951,7 @@
         const transcript = normalizeSpokenText(event.results?.[0]?.[0]?.transcript || '');
         if (transcript) {
           hideTip();
-          $('sentenceInput').value = transcript;
+          appendVoiceText(transcript);
           handleParse();
         }
       };
