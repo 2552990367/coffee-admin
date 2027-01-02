@@ -1019,7 +1019,23 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
+  // 手机端筛选工具栏：默认收起，点「筛选」才展开搜索/日期/类型/重置/导出；有筛选条件时收起态高亮提示
+  function syncFilterToggle() {
+    const tb = $('stockToolbar'), btn = $('filterToggleBtn'), label = $('filterToggleLabel');
+    if (!tb || !btn || !label) return;
+    const expanded = tb.classList.contains('expanded');
+    const active = Boolean($('filterKeyword').value.trim() || $('filterDate').value || $('filterType').value);
+    btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    btn.classList.toggle('active', !expanded && active);
+    label.textContent = expanded ? '收起' : (active ? '已筛选' : '筛选');
+  }
+
   function bind() {
+    const filterToggle = $('filterToggleBtn');
+    if (filterToggle) filterToggle.addEventListener('click', () => {
+      $('stockToolbar').classList.toggle('expanded');
+      syncFilterToggle();
+    });
     $('addRecordBtn').addEventListener('click', e => { e.preventDefault(); openModal(null); });
     $('closeModalBtn').addEventListener('click', closeModal);
     $('cancelModalBtn').addEventListener('click', closeModal);
@@ -1081,12 +1097,13 @@
       $('sentenceInput').value = btn.dataset.example;
       $('sentenceInput').focus();
     }));
-    ['filterDate', 'filterType', 'filterKeyword'].forEach(id => $(id).addEventListener('input', render));
+    ['filterDate', 'filterType', 'filterKeyword'].forEach(id => $(id).addEventListener('input', () => { render(); syncFilterToggle(); }));
     $('clearFilterBtn').addEventListener('click', () => {
       $('filterDate').value = '';
       $('filterType').value = '';
       $('filterKeyword').value = '';
       render();
+      syncFilterToggle();
     });
     $('exportBtn').addEventListener('click', exportCsv);
     initVoice();
@@ -1095,6 +1112,7 @@
   (async function init() {
     bind();
     syncPhonePlaceholders();
+    syncFilterToggle();
     try {
       window.matchMedia('(max-width: 768px)').addEventListener?.('change', syncPhonePlaceholders);
     } catch (e) { /* 旧浏览器忽略 */ }

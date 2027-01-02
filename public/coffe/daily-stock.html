@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="coffee-card-analysis.css?v=20260924a">
 <link rel="stylesheet" href="cost-management.css?v=20260907a">
 <link rel="stylesheet" href="daily-stock.css?v=20261231f">
-<link rel="stylesheet" href="daily-stock-mobile.css?v=20270102a">
+<link rel="stylesheet" href="daily-stock-mobile.css?v=20270102b">
 </head>
 <body>
 <header class="topbar"><div class="brand"><span class="brand-mark">☕</span>日出咖啡馆管理平台</div><div class="top-actions"><span class="user-chip" id="topUserChip" title="当前登录账号">已登录</span></div></header>
@@ -22,7 +22,6 @@
     </div>
     <nav class="ds-mobile-nav" aria-label="快捷导航">
       <a href="./">⌂ 工作台</a>
-      <a href="stock-analysis.html">▤ 出入库分析</a>
     </nav>
 
     <section class="card-kpis">
@@ -67,7 +66,8 @@
       </footer>
     </section>
 
-    <div class="toolbar stock-toolbar">
+    <div class="toolbar stock-toolbar" id="stockToolbar">
+      <button class="btn ds-filter-toggle" id="filterToggleBtn" type="button" aria-expanded="false"><span id="filterToggleLabel">筛选</span><span class="ft-caret" aria-hidden="true">▾</span></button>
       <input class="search" id="filterKeyword" placeholder="搜索产品名称 / 编码 / 收货人">
       <div class="stock-filters">
         <label>日期<input type="date" id="filterDate"></label>
@@ -127,6 +127,6 @@
 <script src="../vendor/supabase-2.112.3.js"></script>
 <script src="coffee-database.js?v=20260908c"></script>
 <script src="daily-stock-parser.js?v=20261231e"></script>
-<script src="daily-stock.js?v=20270102a"></script>
+<script src="daily-stock.js?v=20270102b"></script>
 </body>
 </html>

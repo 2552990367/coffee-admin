@@ -3,7 +3,7 @@
    手机端切换为「卡片列表 + 底部抽屉表单 + 大触控按钮」，与电脑端分开布局。 */
 
 /* 仅手机端显示的元素：电脑端隐藏 */
-.ds-mobile-nav,.stock-cards,.lbl-short{display:none}
+.ds-mobile-nav,.stock-cards,.lbl-short,.ds-filter-toggle{display:none}
 
 @media (max-width:768px){
   /* ---------- 顶部标题与快捷导航（手机端侧边栏隐藏，补两个常用入口） ---------- */
@@ -66,17 +66,25 @@
   .pending-actions #pendingSummary{flex:1 0 100%;margin:0 0 2px;font-size:12.5px}
   .pending-actions .btn{flex:1;height:46px;margin:0;font-size:15px;font-weight:600;border-radius:11px}
 
-  /* ---------- 筛选工具栏：搜索独占一行 + 日期/类型/重置一排 + 操作一排 ---------- */
-  .stock-toolbar{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0;align-items:stretch}
-  .stock-toolbar .search{max-width:none;width:100%;height:44px;font-size:16px;margin:0;padding:0 13px;border-radius:11px}
-  .stock-toolbar .stock-filters{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) auto;gap:8px;align-items:end;width:100%}
+  /* ---------- 筛选工具栏：默认收起，仅显示「筛选 / 条数 / 新增记录」；点「筛选」展开搜索、日期、类型、重置、导出 CSV ---------- */
+  .stock-toolbar{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"toggle actions" "search search" "filters filters";gap:8px;margin:12px 0;align-items:center}
+  .stock-toolbar:not(.expanded){grid-template-areas:"toggle actions";row-gap:0}
+  .stock-toolbar .ds-filter-toggle{grid-area:toggle;display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 13px;margin:0;font-size:13.5px;font-weight:600;border-radius:11px;color:#33526f;background:#fff;white-space:nowrap}
+  .stock-toolbar .ds-filter-toggle.active{border-color:#9dc4ec;color:#1769dc;background:#edf5ff}
+  .stock-toolbar .ds-filter-toggle .ft-caret{display:inline-block;font-size:11px;line-height:1;transition:transform .18s}
+  .stock-toolbar.expanded .ds-filter-toggle .ft-caret{transform:rotate(180deg)}
+  .stock-toolbar:not(.expanded) .search,
+  .stock-toolbar:not(.expanded) .stock-filters,
+  .stock-toolbar:not(.expanded) #exportBtn{display:none}
+  .stock-toolbar .search{grid-area:search;max-width:none;width:100%;height:44px;font-size:16px;margin:0;padding:0 13px;border-radius:11px}
+  .stock-toolbar .stock-filters{grid-area:filters;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) auto;gap:8px;align-items:end;width:100%}
   .stock-toolbar .stock-filters label{display:flex;flex-direction:column;align-items:stretch;gap:4px;font-size:12px;color:#7b8794;min-width:0}
   .stock-toolbar .stock-filters label input{width:100%;height:44px;font-size:16px;border-radius:10px;padding:0 10px;min-width:0}
   .stock-toolbar .stock-filters label select:not([multiple]){width:100%;height:44px;font-size:16px;border-radius:10px;padding:0 28px 0 10px;min-width:0}
   .stock-toolbar #clearFilterBtn{height:44px;padding:0 14px;font-size:14px;border-radius:10px}
-  .stock-toolbar .stock-actions{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;width:100%}
-  .stock-actions .stock-count{margin:0;font-size:12.5px;white-space:nowrap}
-  .stock-actions .btn{height:44px;padding:0 10px;font-size:14px;border-radius:11px;white-space:nowrap}
+  .stock-toolbar .stock-actions{grid-area:actions;display:flex;justify-content:flex-end;align-items:center;gap:6px;width:100%;min-width:0}
+  .stock-actions .stock-count{margin:0 auto 0 0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stock-actions .btn{height:44px;padding:0 11px;font-size:13.5px;border-radius:11px;white-space:nowrap}
 
   /* ---------- 出入库记录：电脑端表格隐藏，手机端渲染卡片列表 ---------- */
   .stock-card{background:transparent;border:0;box-shadow:none;border-radius:0;overflow:visible}
