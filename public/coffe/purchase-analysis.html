@@ -3,7 +3,7 @@
 <head><script src="select-skin.js?v=20261231a"></script><link rel="icon" href="../favicon.svg" type="image/svg+xml"><script src="real-data-client.js"></script><script src="ocr-order-formatter.js"></script><script src="config.js"></script>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>采购支出分析 - 日出咖啡馆管理平台</title>
-  <link rel="stylesheet" href="styles.css?v=20261231f"><link rel="stylesheet" href="purchase-analysis.css?v=20260909b"><link rel="stylesheet" href="expense-recognizer.css?v=20260920b"><link rel="stylesheet" href="expense-image-drop.css?v=20261002a">
+  <link rel="stylesheet" href="styles.css?v=20261231f"><link rel="stylesheet" href="purchase-analysis.css?v=20270102a"><link rel="stylesheet" href="expense-recognizer.css?v=20260920b"><link rel="stylesheet" href="expense-image-drop.css?v=20261002a">
 </head>
 <body>
 <script src="visitor-tracker.js?v=20260919a"></script>
@@ -25,7 +25,10 @@
       <div class="active-filter-summary" id="activeFilters"></div>
     </section>
 
-    <nav class="view-tabs"><button class="active" data-view="charts">图表展示</button><button data-view="details">支出明细</button></nav>
+    <div class="view-tabs-bar">
+      <nav class="view-tabs"><button class="active" data-view="charts">图表展示</button><button data-view="details">支出明细</button></nav>
+      <div class="view-tabs-actions"><button class="btn" id="bulkAddExpense" type="button">批量新增</button><button class="btn primary" id="addExpense" type="button">添加支出</button></div>
+    </div>
     <div class="analysis-view active" id="chartsView">
     <section class="kpi-grid four"><article class="kpi"><span>累计支出</span><strong id="totalAmount">¥0.00</strong><small id="totalTrend">较上一周期 --</small></article><article class="kpi"><span>环比上一周期</span><strong id="periodRate">--</strong><small id="periodText">暂无可比数据</small></article><article class="kpi"><span>月度平均支出</span><strong id="monthlyAvg">¥0.00</strong><small id="monthlyCount">按 0 个月计算</small></article><article class="kpi"><span>单笔平均支出</span><strong id="avgAmount">¥0.00</strong><small id="recordCount">0 条记录</small></article></section>
 
@@ -41,7 +44,7 @@
     </div>
 
     <section class="detail-card analysis-view" id="detailsView">
-      <header><div><h2>支出明细</h2><p id="detailCaption">当前筛选条件下的原始记录</p></div><div class="detail-tools"><input id="keyword" placeholder="搜索购买物品"><button class="btn" id="bulkAddExpense">批量新增</button><button class="btn primary" id="addExpense">添加支出</button><select id="pageSize"><option>20</option><option>50</option><option>100</option></select></div></header>
+      <header><div><h2>支出明细</h2><p id="detailCaption">当前筛选条件下的原始记录</p></div><div class="detail-tools"><input id="keyword" placeholder="搜索购买物品"><select id="pageSize"><option>20</option><option>50</option><option>100</option></select></div></header>
       <div class="detail-table"><table><thead id="detailHead"></thead><tbody id="detailFoot" class="subtotal-body"></tbody><tbody id="detailRows"></tbody></table></div>
       <footer class="pagination"><span id="pageInfo"></span><button id="prevPage">上一页</button><div id="pageNumbers"></div><button id="nextPage">下一页</button></footer>
     </section>
